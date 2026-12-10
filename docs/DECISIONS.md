@@ -42,3 +42,14 @@ Short record of design decisions. Each entry states the decision and the reason.
   findings file (`payload_share_range`) rather than quoted by hand. The public findings file holds counts and aliases only and is refused if any private vendor
   name or host would be written; the tool's own words (labels, check titles) are cut out before that search so that a
   short vendor name that is an ordinary word does not block it. The trace with real identifiers stays in the cache.
+- **D12 — Benchmark baseline is the reference tool's own output, and the tool is pinned, not shipped.** The
+  connectedhomeip `ota_image_tool.py` offers `create`, `show`, `extract` and `change_header`, but no verify command.
+  The baseline is therefore defined as what a careful user learns from `show` and `extract` alone (identifier, total
+  size, payload size and digest recomputed over the extracted payload), which is the most the tool can see without
+  the ledger. The tool imports the TLV module of connectedhomeip's Python controller, so that module is pinned at the
+  same commit; both are verified by SHA-256 before use and are not copied into this repository. The tool only accepts
+  digest names that `hashlib` provides, so the truncated SHA-256 variants are not used by the benchmark. When the
+  files are absent the benchmark falls back to a built-in writer of the same layout and reports `baseline: null`
+  instead of an empty baseline. Every benchmark case passes through the real fetcher and checks over an in-memory
+  transport, so the benchmark exercises the code that judged the live ledger. A first version counted dead-URL cases
+  as D10 misclassifications; they are now `not_classified` (no image, nothing to classify).

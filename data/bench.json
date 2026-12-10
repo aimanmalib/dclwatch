@@ -1,0 +1,56 @@
+{
+  "_comment": "Synthetic OTA benchmark (bench/). Every case is a ledger record + an OTA image built from scratch; one mutation operator breaks one property, controls break nothing. Edit this file to add seeds, operators or payload kinds; bench/run.py reads every value from here.",
+  "seeds_per_operator": 10,
+  "controls": 30,
+  "_controls_comment": "Controls break nothing; every second control also leaves out the optional header range (min/max applicable version), with 0 in the ledger, so optional fields do not trigger D7.",
+  "first_seed": 1000,
+  "workers": 4,
+  "_workers_comment": "Parallel reference-tool subprocesses (create, show, extract). Results do not depend on it.",
+  "payload_bytes": [8192, 65536],
+  "payload_kinds": ["text", "random", "gzip"],
+  "_payload_kinds_comment": "text = low-entropy firmware-like bytes (D10 plaintext), random = stands in for an encrypted payload (D10 encrypted), gzip = a gzip stream (D10 compressed). Expected D10 class per kind is in d10_expected.",
+  "d10_expected": {"text": "plaintext", "random": "encrypted", "gzip": "compressed_gzip"},
+  "vendor_ids": [65521, 65522, 65523, 65524],
+  "_vendor_ids_comment": "Matter test vendor IDs 0xFFF1-0xFFF4 only: no real vendor appears in the benchmark.",
+  "header_digest_types": ["sha256", "sha384", "sha512", "sha3_256"],
+  "url_base": "https://ota.bench.invalid/",
+  "positive_labels": ["CONFIRMED", "NEEDS-REVIEW"],
+  "scored_checks": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"],
+  "operators": {
+    "vid": {"expect": ["D5"], "what": "header vendor ID differs from the ledger vid"},
+    "pid": {"expect": ["D5"], "what": "header product ID differs from the ledger pid"},
+    "version": {"expect": ["D5"], "what": "header software version differs from the ledger softwareVersion"},
+    "version_string": {"expect": ["D5"], "what": "header version string differs from the ledger softwareVersionString"},
+    "ledger_size": {"expect": ["D2"], "what": "ledger otaFileSize differs from the served file"},
+    "ledger_checksum": {"expect": ["D3"], "what": "ledger otaChecksum is the digest of another file"},
+    "checksum_hex": {"expect": ["D3"], "what": "ledger otaChecksum holds the right SHA-256 written as hex, not base64"},
+    "checksum_missing": {"expect": ["D3"], "what": "ledger record has an otaUrl but no otaChecksum"},
+    "magic": {"expect": ["D4"], "what": "file identifier 0x1BEEF11E overwritten"},
+    "total_size": {"expect": ["D4"], "what": "fixed-header total size differs from the file length"},
+    "header_digest": {"expect": ["D6"], "what": "header payload digest does not match the payload"},
+    "range": {"expect": ["D7"], "what": "header min/max applicable version differs from the ledger"},
+    "plain_http": {"expect": ["D1"], "what": "ledger otaUrl uses plain http:"},
+    "dead_url": {"expect": ["D1"], "what": "otaUrl answers 404"},
+    "invalid_served": {"expect": ["D8"], "what": "softwareVersionValid is false but the URL still serves the same file"},
+    "compliance": {"expect": ["D9"], "what": "served version has no compliance record (even seeds) or a revoked one (odd seeds)"}
+  },
+  "compliance_ok_status": 2,
+  "compliance_revoked_status": 3,
+  "baseline": {
+    "name": "ota_image_tool.py show + extract",
+    "_comment": "The connectedhomeip reference tool has no verify command. The baseline is what a careful user can learn from the tool alone, without the ledger: 'show' must succeed, the printed magic must be 1beef11e, the printed total size must equal the file length, and the payload written by 'extract' must have the printed payload size and digest. Each signal maps to the DCLWatch check that covers the same property.",
+    "signal_to_check": {"tool_error": "D4", "magic": "D4", "total_size": "D4", "payload_size": "D4", "digest": "D6"},
+    "timeout_seconds": 30
+  },
+  "tool": {
+    "source": "project-chip/connectedhomeip, src/app/ota_image_tool.py and src/controller/python/matter/tlv/ (Apache-2.0)",
+    "commit": "e7fd3b2d03f55e91d1dd4785bd843231db891dd1",
+    "relative_path": "tools/chip/src/app/ota_image_tool.py",
+    "_relative_path_comment": "Relative to the dclwatch cache directory (policy.json cache.default_dir); the TLV module sits at tools/chip/src/controller/python/matter/tlv/, the layout the tool expects. Not shipped: see docs/NOTES.md.",
+    "sha256": {
+      "src/app/ota_image_tool.py": "6529984215e08e378449b06723cd649e90ad02a292c83d7e6ba7df4223ec3bd2",
+      "src/controller/python/matter/tlv/__init__.py": "05cc81c1fb1c04d8c6279242c1db466c185889e79195fe8a74bab74689ef4e51",
+      "src/controller/python/matter/tlv/tlvlist.py": "79abfe9308b4337535c9d93d70d73053c2320c76c587a1782ce418f4c40a78e6"
+    }
+  }
+}

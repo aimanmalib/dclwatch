@@ -28,6 +28,7 @@ uv run python -m unittest discover -s tests -t .
 | `dclwatch check --run N` | run checks D1–D13 and write findings as JSON |
 | `dclwatch report FILE` | render findings as Markdown or JSON |
 | `dclwatch diff OLD NEW` | compare two runs |
+| `python -m bench.run` | synthetic OTA benchmark: precision/recall per check and the reference-tool baseline ([docs/BENCH.md](docs/BENCH.md)) |
 
 Messages are available in English (default) and Malay (`--lang ms`).
 

@@ -44,6 +44,11 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   1 product id, 2 software version, 3 version string, 4 payload size, 5/6 min/max applicable version (optional),
   7 release notes URL (optional), 8 digest type, 9 digest. DCLWatch has its own small TLV reader
   (`dclwatch/otaheader.py`); the reference tool is not vendored.
+- Benchmark writer and baseline (`docs/BENCH.md`): the same commit of project-chip/connectedhomeip provides
+  `src/app/ota_image_tool.py` and its TLV module `src/controller/python/matter/tlv/` (`__init__.py`, `tlvlist.py`,
+  standard library only). Place them under `<cache>/tools/chip/` keeping the `src/...` layout the tool expects
+  (`src/app/` next to `src/controller/python/`); `data/bench.json` pins the SHA-256 of each file and the benchmark
+  uses the tool only when all three match.
 - Parse failures carry a reason code (`bad_magic`, `too_short`, `tlv_truncated`, `missing_field`,
   `unknown_digest_type`, ...); the checks decide how each reason is labelled.
 

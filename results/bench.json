@@ -1,0 +1,406 @@
+{
+  "baseline": {
+    "name": "ota_image_tool.py show + extract",
+    "signal_to_check": {
+      "digest": "D6",
+      "magic": "D4",
+      "payload_size": "D4",
+      "tool_error": "D4",
+      "total_size": "D4"
+    },
+    "tool_commit": "e7fd3b2d03f55e91d1dd4785bd843231db891dd1"
+  },
+  "baseline_checks": {
+    "D1": {
+      "covered": false,
+      "fn": 20,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D2": {
+      "covered": false,
+      "fn": 10,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D3": {
+      "covered": false,
+      "fn": 30,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D4": {
+      "covered": true,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 20
+    },
+    "D5": {
+      "covered": false,
+      "fn": 40,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D6": {
+      "covered": true,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    },
+    "D7": {
+      "covered": false,
+      "fn": 10,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D8": {
+      "covered": false,
+      "fn": 10,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "D9": {
+      "covered": false,
+      "fn": 10,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "cases": 190,
+  "checks": {
+    "D1": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 20
+    },
+    "D2": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    },
+    "D3": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 30
+    },
+    "D4": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 20
+    },
+    "D5": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 40
+    },
+    "D6": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    },
+    "D7": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    },
+    "D8": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    },
+    "D9": {
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 10
+    }
+  },
+  "config": "data/bench.json",
+  "control_cases": 30,
+  "controls": {
+    "any_positive": 0,
+    "baseline_any_signal": 0,
+    "baseline_fpr": 0.0,
+    "cases": 30,
+    "fpr": 0.0
+  },
+  "d10": {
+    "gzip": {
+      "accuracy": 1.0,
+      "cases": 56,
+      "correct": 56,
+      "expected": "compressed_gzip",
+      "not_classified": 7
+    },
+    "random": {
+      "accuracy": 1.0,
+      "cases": 58,
+      "correct": 58,
+      "expected": "encrypted",
+      "not_classified": 6
+    },
+    "text": {
+      "accuracy": 1.0,
+      "cases": 56,
+      "correct": 56,
+      "expected": "plaintext",
+      "not_classified": 7
+    }
+  },
+  "generated_by": "bench/run.py",
+  "mutated_cases": 160,
+  "not_seen_by_baseline": [
+    "checksum_hex",
+    "checksum_missing",
+    "compliance",
+    "dead_url",
+    "invalid_served",
+    "ledger_checksum",
+    "ledger_size",
+    "pid",
+    "plain_http",
+    "range",
+    "version",
+    "version_string",
+    "vid"
+  ],
+  "operators": {
+    "checksum_hex": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D3"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "ledger otaChecksum holds the right SHA-256 written as hex, not base64"
+    },
+    "checksum_missing": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D3"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "ledger record has an otaUrl but no otaChecksum"
+    },
+    "compliance": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D9"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "served version has no compliance record (even seeds) or a revoked one (odd seeds)"
+    },
+    "dead_url": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D1"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "otaUrl answers 404"
+    },
+    "header_digest": {
+      "baseline_detected": 10,
+      "baseline_recall": 1.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D6"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header payload digest does not match the payload"
+    },
+    "invalid_served": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D8"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "softwareVersionValid is false but the URL still serves the same file"
+    },
+    "ledger_checksum": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D3"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "ledger otaChecksum is the digest of another file"
+    },
+    "ledger_size": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D2"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "ledger otaFileSize differs from the served file"
+    },
+    "magic": {
+      "baseline_detected": 10,
+      "baseline_recall": 1.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D4"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "file identifier 0x1BEEF11E overwritten"
+    },
+    "pid": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D5"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header product ID differs from the ledger pid"
+    },
+    "plain_http": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D1"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "ledger otaUrl uses plain http:"
+    },
+    "range": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D7"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header min/max applicable version differs from the ledger"
+    },
+    "total_size": {
+      "baseline_detected": 10,
+      "baseline_recall": 1.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D4"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "fixed-header total size differs from the file length"
+    },
+    "version": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D5"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header software version differs from the ledger softwareVersion"
+    },
+    "version_string": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D5"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header version string differs from the ledger softwareVersionString"
+    },
+    "vid": {
+      "baseline_detected": 0,
+      "baseline_recall": 0.0,
+      "cases": 10,
+      "detected": 10,
+      "expected": [
+        "D5"
+      ],
+      "other_checks_fired": 0,
+      "recall": 1.0,
+      "what": "header vendor ID differs from the ledger vid"
+    }
+  },
+  "schema": 1,
+  "seeds": [
+    1000,
+    1189
+  ],
+  "writer": {
+    "kind": "tool",
+    "tool_commit": "e7fd3b2d03f55e91d1dd4785bd843231db891dd1",
+    "tool_verified": true
+  }
+}
