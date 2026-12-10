@@ -43,7 +43,7 @@
     "max_header_tlv_bytes": 65536
   },
   "payload": {
-    "_comment": "D10 payload class. Entropy is measured on block_bytes blocks at up to sample_blocks evenly spaced offsets; a block at or above block_entropy_random_min bits/byte counts as random (a random 4 KiB block measures about 7.95). Run 1 measured a bimodal split: plaintext images at 0-0.66 random share, encrypted ones at 0.94-1.0 (docs/DECISIONS.md D11).",
+    "_comment": "D10 payload class. Entropy is measured on block_bytes blocks at up to sample_blocks evenly spaced offsets; a block at or above block_entropy_random_min bits/byte counts as random (a random 4 KiB block measures about 7.95). Run 1 measured a bimodal split with a small gap: plaintext images at 0-0.83 random share, encrypted ones at 0.93-1.0 (results/run1_findings.json payload_share_range; docs/DECISIONS.md D11).",
     "block_bytes": 4096,
     "sample_blocks": 256,
     "block_entropy_random_min": 7.9,

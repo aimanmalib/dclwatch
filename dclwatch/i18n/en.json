@@ -40,6 +40,8 @@
   "report.labels_note": "Labels:",
   "report.risk_note": "The finding is {label} as a risk: whether a device can receive the image depends on the OTA provider.",
   "report.examples": "Examples ({label}):",
+  "report.col_share": "Random-block share (min–max)",
+  "report.share_note": "Share = fraction of sampled 4 KiB blocks at or above the random entropy threshold; a payload at or above {threshold} with no compression signature is encrypted.",
   "report.payload_title": "Payload classes (D10)",
   "report.alias_note": "Entries are named by alias only ({fmt}); vendor and product identities are not published.",
   "report.bad_input": "Cannot read findings file {path}: {error}",

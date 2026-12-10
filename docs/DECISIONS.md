@@ -38,6 +38,7 @@ Short record of design decisions. Each entry states the decision and the reason.
   content served instead); only 404/410 count as a dead URL, other refusals are NEEDS-REVIEW; a header vendor ID in the
   Matter test range is its own reason; D9 separates a product with no compliance record from a version without one and
   never claims the product was untested. D10 thresholds (share of near-random 4 KiB blocks, 0.9) come from the bimodal
-  split measured on run 1. The public findings file holds counts and aliases only and is refused if any private vendor
+  split measured on run 1; the gap is small (margin 0.07 and 0.03), so the measured range per class is written to the
+  findings file (`payload_share_range`) rather than quoted by hand. The public findings file holds counts and aliases only and is refused if any private vendor
   name or host would be written; the tool's own words (labels, check titles) are cut out before that search so that a
   short vendor name that is an ordinary word does not block it. The trace with real identifiers stays in the cache.

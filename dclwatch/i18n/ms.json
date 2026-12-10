@@ -40,6 +40,8 @@
   "report.labels_note": "Label:",
   "report.risk_note": "Dapatan ini {label} sebagai risiko: sama ada peranti boleh menerima imej bergantung pada penyedia OTA.",
   "report.examples": "Contoh ({label}):",
+  "report.col_share": "Bahagian blok rawak (min–maks)",
+  "report.share_note": "Bahagian = pecahan blok 4 KiB yang disampel pada atau melebihi ambang entropi rawak; muatan pada atau melebihi {threshold} tanpa tandatangan mampatan ialah tersulit.",
   "report.payload_title": "Kelas muatan (D10)",
   "report.alias_note": "Entri dinamakan dengan alias sahaja ({fmt}); identiti vendor dan produk tidak diterbitkan.",
   "report.bad_input": "Tidak dapat membaca fail dapatan {path}: {error}",

@@ -70,6 +70,10 @@ class D1Transport(Base):
         e.fetch["status"] = 502
         self.assertEqual(checks.d1_transport(e), ("NEEDS-REVIEW", "http_5xx"))
 
+    def test_too_large_is_reachable(self):
+        # the server answered with the file; only the download was stopped at the size limit
+        self.assertEqual(checks.d1_transport(self.served(b"", outcome="too_large")), ("NONE-FOUND", "reachable"))
+
     def test_robots_and_unfetched_are_unverifiable(self):
         self.assertEqual(checks.d1_transport(self.served(b"", outcome="robots_disallowed"))[0], "UNVERIFIABLE")
         e = self.served(b"")

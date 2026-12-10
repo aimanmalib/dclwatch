@@ -359,6 +359,28 @@
     "encrypted": 302,
     "plaintext": 87
   },
+  "payload_share_range": {
+    "classes": {
+      "compressed_xz": {
+        "entries": 4,
+        "max": 1.0,
+        "min": 1.0
+      },
+      "encrypted": {
+        "entries": 302,
+        "margin_to_threshold": 0.0272,
+        "max": 1.0,
+        "min": 0.9272
+      },
+      "plaintext": {
+        "entries": 87,
+        "margin_to_threshold": 0.0719,
+        "max": 0.8281,
+        "min": 0.0
+      }
+    },
+    "encrypted_random_share_min": 0.9
+  },
   "run": 1,
   "tool_version": "0.1.0",
   "unit": "OTA entry: a software-version record with a non-empty otaUrl"

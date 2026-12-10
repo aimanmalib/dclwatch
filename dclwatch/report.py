@@ -40,9 +40,15 @@ def markdown(findings: dict, msg: Messages) -> str:
         for label, names in c.get("examples", {}).items():
             lines += ["", f"{msg('report.examples', label=label)} " + ", ".join(f"`{n}`" for n in names)]
     if findings.get("payload_classes"):
-        lines += ["", f"## {msg('report.payload_title')}", "", f"| {msg('report.col_class')} | {msg('report.col_count')} |",
-                  "|---|---:|"]
-        lines += [f"| `{k}` | {n} |" for k, n in findings["payload_classes"].items()]
+        ranges = findings.get("payload_share_range", {}).get("classes", {})
+        lines += ["", f"## {msg('report.payload_title')}", "",
+                  f"| {msg('report.col_class')} | {msg('report.col_count')} | {msg('report.col_share')} |", "|---|---:|---|"]
+        for k, n in findings["payload_classes"].items():
+            r = ranges.get(k)
+            span = f"{r['min']:.2f}–{r['max']:.2f}" if r else ""
+            lines.append(f"| `{k}` | {n} | {span} |")
+        if ranges:
+            lines += ["", msg("report.share_note", threshold=findings["payload_share_range"]["encrypted_random_share_min"])]
     lines += ["", msg("report.alias_note", fmt=findings.get("alias_format", "")), ""]
     return "\n".join(lines)
 

@@ -9,7 +9,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from dclwatch import cli, findings, otaheader, summary
+from dclwatch import cli, config, findings, otaheader, summary
 from dclwatch.anon import AliasMap
 from dclwatch.dcl import write_json
 from dclwatch.fetch import url_key
@@ -86,6 +86,35 @@ class CachedRun(unittest.TestCase):
         public["note"] = f"served by {SECRET_HOST}"
         self.assertEqual(summary.leaks(public, aliases.secrets(), findings.vocabulary(), keys=True), [SECRET_HOST])
 
+    def test_write_refuses_and_writes_nothing_when_a_private_string_would_leak(self):
+        real_build = findings.build
+
+        def leaky_build(*args):
+            public, trace, aliases = real_build(*args)
+            public["note"] = "image from Secret Vendor Inc"
+            return public, trace, aliases
+
+        findings.build = leaky_build
+        self.addCleanup(setattr, findings, "build", real_build)
+        with self.assertRaises(ValueError):
+            findings.write(self.run_dir, 1, self.cache, self.out)
+        self.assertFalse(self.out.exists())
+        self.assertFalse((self.run_dir / "findings-trace.json").exists())
+
+    def test_payload_share_range_per_class(self):
+        public, trace, _ = findings.build(self.run_dir, 1, self.cache)
+        rng = public["payload_share_range"]
+        threshold = float(config.policy()["payload"]["encrypted_random_share_min"])
+        self.assertEqual(rng["encrypted_random_share_min"], threshold)
+        shares = [t["payload"]["random_block_share"] for t in trace if t["payload"]]
+        row = rng["classes"]["plaintext"]
+        self.assertEqual((row["entries"], row["min"], row["max"]), (len(shares), round(min(shares), 4), round(max(shares), 4)))
+        self.assertEqual(row["margin_to_threshold"], round(threshold - max(shares), 4))
+        ranges = findings.share_ranges({"plaintext": [0.0, 0.8281], "encrypted": [0.9272, 1.0], "compressed_gzip": [0.99]}, 0.9)
+        self.assertEqual(ranges["classes"]["plaintext"]["margin_to_threshold"], 0.0719)
+        self.assertEqual(ranges["classes"]["encrypted"], {"entries": 2, "min": 0.9272, "max": 1.0, "margin_to_threshold": 0.0272})
+        self.assertNotIn("margin_to_threshold", ranges["classes"]["compressed_gzip"])
+
     def test_short_vendor_name_inside_tool_vocabulary_is_not_a_leak(self):
         # regression: a 4-letter vendor name that is part of "NONE-FOUND" or a check title refused every findings file
         data = {"labels": ["NONE-FOUND"], "checks": {"D1": {"title": "OTA URL reachability and transport"}},
@@ -101,6 +130,8 @@ class CachedRun(unittest.TestCase):
         self.assertIn("| D1 OTA URL reachability and transport |", en)
         self.assertLess(en.index("## D2 "), en.index("## D10 "))  # catalogue order, not JSON key order
         self.assertIn("`vid_is_test_vendor`", en)
+        share = json.loads(self.out.read_text())["payload_share_range"]["classes"]["plaintext"]
+        self.assertIn(f"| `plaintext` | {share['entries']} | {share['min']:.2f}–{share['max']:.2f} |", en)
         rc, ms = self.cli("--lang", "ms", "report", str(self.out))
         self.assertEqual(rc, 0)
         self.assertIn("Dapatan DCLWatch", ms)

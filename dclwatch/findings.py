@@ -41,6 +41,7 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
     reasons: dict[str, Counter] = defaultdict(Counter)
     examples: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     payload_classes: Counter = Counter()
+    shares: dict[str, list[float]] = defaultdict(list)
     for e in entries:
         v = e.version
         key = (int(v["vid"]), int(v["pid"]), int(v["softwareVersion"]))
@@ -48,7 +49,9 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
         result = checks.evaluate(e)
         info = result.pop("payload")
         if info:
-            payload_classes[info["class"] if info["class"] != "compressed" else f"compressed_{info['format']}"] += 1
+            name = info["class"] if info["class"] != "compressed" else f"compressed_{info['format']}"
+            payload_classes[name] += 1
+            shares[name].append(float(info["random_block_share"]))
         for cid, res in result.items():
             labels[cid][res["label"]] += 1
             reasons[cid][f"{res['label']}:{res['reason']}"] += 1
@@ -78,9 +81,23 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
         "labels": list(LABELS),
         "checks": by_check,
         "payload_classes": dict(sorted(payload_classes.items())),
+        "payload_share_range": share_ranges(shares, float(config.policy()["payload"]["encrypted_random_share_min"])),
         "alias_format": "V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger",
     }
     return public, trace, aliases
+
+
+def share_ranges(shares: dict[str, list[float]], threshold: float) -> dict:
+    """Measured share of random blocks per payload class; for plaintext and encrypted also the margin of the class to
+    the encrypted threshold (compressed classes are decided by their signature, not by the share)."""
+    out: dict = {"encrypted_random_share_min": threshold, "classes": {}}
+    for name, values in sorted(shares.items()):
+        lo, hi = min(values), max(values)
+        row = {"entries": len(values), "min": round(lo, 4), "max": round(hi, 4)}
+        if name in ("plaintext", "encrypted"):
+            row["margin_to_threshold"] = round(threshold - hi if name == "plaintext" else lo - threshold, 4)
+        out["classes"][name] = row
+    return out
 
 
 def _alias_order(alias: str) -> tuple:

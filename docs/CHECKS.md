@@ -59,5 +59,7 @@ time of the run. It does not claim the product was never tested; certification m
 `data/policy.json` → `payload`: entropy is measured on `block_bytes` (4096) blocks at up to `sample_blocks` (256)
 evenly spaced offsets of the payload. A block at or above `block_entropy_random_min` (7.9 bits per byte) counts as
 random; a payload whose share of random blocks reaches `encrypted_random_share_min` (0.9) and starts with no known
-compression signature (`compressed_magics`) is `encrypted`. On run 1 the share was bimodal: plaintext images between 0
-and 0.66, encrypted ones between 0.94 and 1.0.
+compression signature (`compressed_magics`) is `encrypted`. The measured range per class is written to the findings
+file (`payload_share_range`, with each class's margin to the threshold). On run 1 the share was bimodal, but the gap is
+small: plaintext images between 0 and 0.83 (margin 0.07 below the threshold), encrypted ones between 0.93 and 1.0
+(margin 0.03 above it), so a different block size or threshold could move a few images across the line.

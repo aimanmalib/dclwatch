@@ -180,10 +180,12 @@ Examples (UNVERIFIABLE): `V004-P01/s2`, `V004-P03/s1`, `V005-P01/s2`, `V005-P01/
 
 ## Payload classes (D10)
 
-| Class | Entries |
-|---|---:|
-| `compressed_xz` | 4 |
-| `encrypted` | 302 |
-| `plaintext` | 87 |
+| Class | Entries | Random-block share (min–max) |
+|---|---:|---|
+| `compressed_xz` | 4 | 1.00–1.00 |
+| `encrypted` | 302 | 0.93–1.00 |
+| `plaintext` | 87 | 0.00–0.83 |
+
+Share = fraction of sampled 4 KiB blocks at or above the random entropy threshold; a payload at or above 0.9 with no compression signature is encrypted.
 
 Entries are named by alias only (V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger); vendor and product identities are not published.
