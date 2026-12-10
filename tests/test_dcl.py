@@ -40,7 +40,7 @@ def client(routes, ledger, retries=2):
     clock = FakeClock()
     t = FakeTransport(routes)
     g = PoliteGetter(t, RateLimiter(clock, clock.sleep), user_agent="ua", rate=2, timeout=5, absent_statuses=(501,))
-    return dcl.DclClient(g, ledger, base_url=B, page_limit=2, retries=retries, backoff=1, sleep=clock.sleep), t, clock
+    return dcl.DclClient(g, ledger, base_url=B, page_limit=2, retries=retries, backoff=1, max_bytes=10**6, sleep=clock.sleep), t, clock
 
 
 class Crawl(unittest.TestCase):

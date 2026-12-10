@@ -1,10 +1,12 @@
 {
   "_comment": "Request policy and thresholds. Code reads every value from here; change behaviour by editing this file.",
   "user_agent": "DCLWatch/0.1 (research)",
-  "_robots_comment": "robots.txt per RFC 9309: 4xx = no rules, 5xx/network = disallow. Statuses below are treated as 'no robots file' (the DCL REST gateway answers 501 Not Implemented).",
+  "_robots_comment": "robots.txt per RFC 9309: 4xx = no rules, 5xx/network = disallow. Statuses below are treated as 'no robots file' (the DCL REST gateway answers 501 Not Implemented). Redirects on robots.txt are followed up to robots_max_redirects hops (RFC 9309 2.3.1.2); more hops = unavailable (no rules).",
   "robots_absent_statuses": [
     501
   ],
+  "robots_max_bytes": 524288,
+  "robots_max_redirects": 5,
   "dcl": {
     "base_url": "https://on.dcl.csa-iot.org",
     "max_requests_per_second": 2,
@@ -12,7 +14,8 @@
     "timeout_seconds": 30,
     "retries": 4,
     "backoff_seconds": 2,
-    "source": "https://github.com/zigbee-alliance/distributed-compliance-ledger"
+    "source": "https://github.com/zigbee-alliance/distributed-compliance-ledger",
+    "max_json_bytes": 16777216
   },
   "vendor_hosts": {
     "max_requests_per_second_per_host": 1,
@@ -22,16 +25,22 @@
     "respect_robots_txt": true,
     "methods": [
       "GET"
+    ],
+    "retry_outcomes": [
+      "timeout",
+      "network"
     ]
   },
   "cache": {
     "default_dir": "~/.cache/dclwatch",
     "max_bytes": 2147483648,
-    "min_free_disk_bytes": 21474836480
+    "min_free_disk_bytes": 21474836480,
+    "_comment": "max_bytes caps the whole cache directory; once reached, images are hashed and parsed but not kept (records only)."
   },
   "ota_header": {
     "file_identifier": "0x1BEEF11E",
-    "source": "https://github.com/project-chip/connectedhomeip/blob/master/src/app/ota_image_tool.py"
+    "source": "https://github.com/project-chip/connectedhomeip/blob/master/src/app/ota_image_tool.py",
+    "max_header_tlv_bytes": 65536
   },
   "payload": {
     "_comment": "Thresholds for D10-D13 are filled in when those checks are implemented.",

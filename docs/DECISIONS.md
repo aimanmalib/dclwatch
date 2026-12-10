@@ -18,4 +18,7 @@ Short record of design decisions. Each entry states the decision and the reason.
   (which needs its Python controller package); the reference tool is used only to generate and cross-check test images.
 - **D8 — Large ledger pages.** Collection pages are requested 1000 items at a time (measured to work), which keeps the
   number of DCL requests low; per-model and per-version records still need one request each.
-
+- **D9 — Every limit is read from the policy and tested through the command.** Request rates, timeouts, response size
+  caps (ledger JSON, robots.txt, images), redirect limits, the cache size cap, the OTA file identifier and the header
+  size cap come from `data/policy.json`. Tests run `crawl`/`fetch` with recording fakes and assert the values used
+  equal the policy, so a hard-coded value in the code fails the suite.

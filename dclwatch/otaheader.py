@@ -20,9 +20,12 @@ import struct
 from dataclasses import dataclass, field
 from typing import BinaryIO
 
-MAGIC = 0x1BEEF11E
+from dclwatch import config
+
+_POLICY = config.policy()["ota_header"]
+MAGIC = int(str(_POLICY["file_identifier"]), 16)
 FIXED = struct.Struct("<IQI")
-MAX_HEADER_TLV = 64 * 1024  # far above any real header; guards against absurd sizes
+MAX_HEADER_TLV = int(_POLICY["max_header_tlv_bytes"])  # far above any real header; guards against absurd sizes
 
 # context tag -> field name, and the tags the specification makes mandatory
 FIELDS = {0: "vendor_id", 1: "product_id", 2: "software_version", 3: "software_version_string", 4: "payload_size",

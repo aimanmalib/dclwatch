@@ -3,14 +3,16 @@
 Each unique ``otaUrl`` gets one record in ``<cache>/runs/<n>/fetch/<sha256(url)>.json``: every redirect hop (status,
 scheme), the robots verdict, TLS/network errors, the final status, size, SHA-256 (hex and base64, the encoding the
 DCL uses for ``otaChecksum``) and the parsed OTA header with a payload verdict. Image bytes are stored once under
-``<cache>/ota/<sha256>``; when free disk is below the policy minimum the image is deleted after hashing and only the
-record is kept. Image content is only ever read and hashed, never executed.
+``<cache>/ota/<sha256>``; when free disk is below the policy minimum, or keeping the image would take the whole cache
+directory past ``cache.max_bytes``, the image is deleted after hashing and only the record is kept. Records whose
+outcome is transient (``retry_outcomes``, e.g. timeout) are fetched again on the next invocation. Image content is only ever read and hashed, never executed.
 """
 
 from __future__ import annotations
 
 import base64
 import hashlib
+import io
 import json
 import shutil
 from datetime import datetime, timezone
@@ -43,10 +45,13 @@ def ota_urls(versions: Iterable[dict]) -> list[str]:
 
 class Fetcher:
     def __init__(self, getter: PoliteGetter, cache: Path, *, max_bytes: int, max_redirects: int, min_free_bytes: int,
+                 cache_max_bytes: int, retry_outcomes: Iterable[str] = (),
                  disk_free: Callable[[Path], int] = lambda p: shutil.disk_usage(p).free) -> None:
         self.getter, self.cache = getter, Path(cache)
         self.max_bytes, self.max_redirects, self.min_free = max_bytes, max_redirects, min_free_bytes
+        self.cache_max, self.retry_outcomes = cache_max_bytes, frozenset(retry_outcomes)
         self.disk_free = disk_free
+        self.cache_used = dir_size(self.cache)
 
     def record_path(self, run_dir: Path, url: str) -> Path:
         return Path(run_dir) / "fetch" / f"{url_key(url)}.json"
@@ -97,16 +102,18 @@ class Fetcher:
         ota_dir = self.cache / "ota"
         ota_dir.mkdir(parents=True, exist_ok=True)
         path = ota_dir / rec["sha256"]
-        if not path.exists():
+        rec["ota"] = otaheader.inspect_file(io.BytesIO(body), len(body))
+        if path.exists():
+            rec["image_kept"] = True
+        elif self.cache_used + len(body) > self.cache_max:
+            rec.update(image_kept=False, not_kept_reason="cache_limit")
+        elif self.disk_free(self.cache) < self.min_free:
+            rec.update(image_kept=False, not_kept_reason="low_disk")
+        else:
             tmp = path.with_suffix(".part")
             tmp.write_bytes(body)
             tmp.replace(path)
-        with path.open("rb") as fh:
-            rec["ota"] = otaheader.inspect_file(fh, len(body))
-        if self.disk_free(self.cache) < self.min_free:
-            path.unlink(missing_ok=True)
-            rec["image_kept"] = False
-        else:
+            self.cache_used += len(body)
             rec["image_kept"] = True
 
     def run(self, run_dir: Path, urls: list[str], limit: int | None = None,
@@ -115,7 +122,7 @@ class Fetcher:
         todo = urls if limit is None else urls[:limit]
         for i, url in enumerate(todo, 1):
             target = self.record_path(run_dir, url)
-            if not target.is_file():
+            if not target.is_file() or self._transient(target):
                 write_json(target, self.fetch(url))
             if progress:
                 progress(i, len(todo))
@@ -126,6 +133,16 @@ class Fetcher:
                 outcome = json.loads(path.read_text(encoding="utf-8")).get("outcome", "?")
                 outcomes[outcome] = outcomes.get(outcome, 0) + 1
         return {"urls": len(todo), "outcomes": outcomes}
+
+
+    def _transient(self, path: Path) -> bool:
+        return json.loads(path.read_text(encoding="utf-8")).get("outcome") in self.retry_outcomes
+
+
+def dir_size(root: Path) -> int:
+    """Bytes used by regular files under ``root`` (0 when it does not exist yet)."""
+    root = Path(root)
+    return sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) if root.is_dir() else 0
 
 
 def _int(value: str | None) -> int | None:

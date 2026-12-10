@@ -26,7 +26,6 @@ from urllib.parse import urlencode
 
 from dclwatch.polite import PoliteGetter
 
-JSON_MAX_BYTES = 16 * 1024 * 1024
 PAGED = {  # kind -> (path, list key in the response)
     "vendors": ("/dcl/vendorinfo/vendors", "vendorInfo"),
     "models": ("/dcl/model/models", "model"),
@@ -62,8 +61,9 @@ class CrawlStats:
 
 class DclClient:
     def __init__(self, getter: PoliteGetter, ledger_dir: Path, *, base_url: str, page_limit: int, retries: int,
-                 backoff: float, sleep: Callable[[float], None] = time.sleep) -> None:
+                 backoff: float, max_bytes: int, sleep: Callable[[float], None] = time.sleep) -> None:
         self.getter, self.dir = getter, Path(ledger_dir)
+        self.max_bytes = max_bytes
         self.base_url = base_url.rstrip("/")
         self.page_limit, self.retries, self.backoff, self.sleep = page_limit, retries, backoff, sleep
 
@@ -77,7 +77,7 @@ class DclClient:
         for attempt in range(self.retries + 1):
             if attempt:
                 self.sleep(self.backoff * 2 ** (attempt - 1))
-            resp, verdict = self.getter.get(url, JSON_MAX_BYTES)
+            resp, verdict = self.getter.get(url, self.max_bytes)
             if resp is None:
                 raise TransientError(f"robots.txt: {verdict.reason} ({verdict.status})")
             if resp.status == 200:
@@ -161,7 +161,7 @@ class DclClient:
 
 def plan(base_url: str, page_limit: int, ledger_dir: Path, limit: int | None) -> list[str]:
     """Requests a crawl would make, without using the network (concrete per-model URLs when model pages are cached)."""
-    client = DclClient(None, ledger_dir, base_url=base_url, page_limit=page_limit, retries=0, backoff=0)  # type: ignore[arg-type]
+    client = DclClient(None, ledger_dir, base_url=base_url, page_limit=page_limit, retries=0, backoff=0, max_bytes=0)  # type: ignore[arg-type]
     lines = []
     for kind in PAGED:
         cached = sorted((Path(ledger_dir) / kind).glob("page-*.json")) if Path(ledger_dir).is_dir() else []

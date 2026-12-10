@@ -1,7 +1,10 @@
+import importlib
 import io
+import struct
 import unittest
+from unittest import mock
 
-from dclwatch import otaheader
+from dclwatch import config, otaheader
 from tests import otabuild
 
 
@@ -73,6 +76,26 @@ class Header(unittest.TestCase):
         import struct
         data = struct.pack("<IQI", otaheader.MAGIC, 16, 0)
         self.assertEqual(inspect(data)["reason"], "header_size_out_of_range")
+
+
+class PolicyValues(unittest.TestCase):
+    """The identifier and the TLV size cap come from data/policy.json, not from literals in the parser."""
+
+    def tearDown(self):
+        importlib.reload(otaheader)
+
+    def test_identifier_and_cap_are_read_from_policy(self):
+        with mock.patch.dict(config.policy()["ota_header"], {"file_identifier": "0x0A0B0C0D", "max_header_tlv_bytes": 100}):
+            mod = importlib.reload(otaheader)
+            self.assertEqual(mod.parse(otabuild.image(magic=0x0A0B0C0D)).fields["vendor_id"], 0xFFF1)
+            with self.assertRaises(mod.HeaderError) as err:
+                mod.parse(otabuild.image())
+            self.assertEqual(err.exception.reason, "bad_magic")
+            big = otabuild.image(magic=0x0A0B0C0D, notes="n" * 64)
+            self.assertGreater(struct.unpack_from("<I", big, 12)[0], 100)
+            with self.assertRaises(mod.HeaderError) as err:
+                mod.parse(big)
+            self.assertEqual(err.exception.reason, "header_size_out_of_range")
 
 
 if __name__ == "__main__":

@@ -30,6 +30,8 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   error = complete disallow (the image is then recorded as not fetched). `robots_absent_statuses` in
   `data/policy.json` lists statuses treated like 4xx: the DCL REST gateway answers 501 Not Implemented.
 - A TLS or network failure while reading robots.txt is recorded as a TLS/network failure of that image URL.
+  A robots.txt larger than `robots_max_bytes` counts as unreachable (disallow). Redirects on robots.txt are followed
+  up to `robots_max_redirects` hops (RFC 9309 2.3.1.2); more hops = unavailable, i.e. no rules.
 - Redirects are followed one hop at a time (each hop rate-limited, robots-checked and recorded), up to
   `max_redirects`.
 
@@ -50,4 +52,8 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   repository (default `~/.cache/dclwatch/`, configured in `data/policy.json`):
   `runs/<n>/ledger/` (raw DCL JSON, resumable), `runs/<n>/fetch/<sha256(url)>.json` (one record per OTA URL),
   `runs/<n>/meta.json` (`started_at` written once), `ota/<sha256>` (image bytes), `anon.json` (alias map, mode 0600).
-  When free disk is below `min_free_disk_bytes`, images are deleted after hashing and header parsing.
+  An image is hashed and its header parsed in memory first; it is written to the cache only when that keeps the
+  whole cache directory within `cache.max_bytes` and free disk stays above `min_free_disk_bytes`. Otherwise only the
+  record is kept (`image_kept: false`, `not_kept_reason: cache_limit | low_disk`).
+- A record whose outcome is listed in `vendor_hosts.retry_outcomes` (timeout, network) is fetched again by the next
+  `fetch` invocation; every other record is final for that run.

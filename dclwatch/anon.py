@@ -69,11 +69,11 @@ class AliasMap:
         if not self._dirty:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        # mkstemp creates the file O_EXCL with mode 0600 (owner only) before any name is written to it.
         fd, tmp = tempfile.mkstemp(prefix=".anon-", dir=self.path.parent)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
                 json.dump({"vendors": self.vendors}, fh, indent=1, sort_keys=True)
-            os.chmod(tmp, 0o600)
             os.replace(tmp, self.path)
         except BaseException:
             Path(tmp).unlink(missing_ok=True)

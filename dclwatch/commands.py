@@ -41,7 +41,8 @@ def update_meta(path: Path, stage: str, counters: dict, extra: dict) -> dict:
 def _getter(transport: Transport, limiter: RateLimiter, rate: float, timeout: float, robots: bool) -> PoliteGetter:
     pol = config.policy()
     return PoliteGetter(transport, limiter, user_agent=pol["user_agent"], rate=rate, timeout=timeout,
-                        respect_robots=robots, absent_statuses=tuple(pol.get("robots_absent_statuses", [])))
+                        respect_robots=robots, absent_statuses=tuple(pol.get("robots_absent_statuses", [])),
+                        robots_max_bytes=pol["robots_max_bytes"], robots_max_redirects=pol["robots_max_redirects"])
 
 
 def crawl(args: argparse.Namespace, msg: Messages) -> int:
@@ -56,7 +57,7 @@ def crawl(args: argparse.Namespace, msg: Messages) -> int:
     getter = _getter(transport_factory(config.policy()["user_agent"]), limiter_factory(), pol["max_requests_per_second"],
                      pol["timeout_seconds"], True)
     client = dcl.DclClient(getter, ledger, base_url=pol["base_url"], page_limit=pol["page_limit"],
-                           retries=pol["retries"], backoff=pol["backoff_seconds"])
+                           retries=pol["retries"], backoff=pol["backoff_seconds"], max_bytes=pol["max_json_bytes"])
     names: dict[int, str] = {}
     aliases = AliasMap(config.cache_dir(args.cache) / "anon.json")
 
@@ -101,7 +102,8 @@ def fetch(args: argparse.Namespace, msg: Messages) -> int:
     getter = _getter(transport_factory(pol["user_agent"]), limiter_factory(), vh["max_requests_per_second_per_host"],
                      vh["timeout_seconds"], vh["respect_robots_txt"])
     fetcher = Fetcher(getter, config.cache_dir(args.cache), max_bytes=vh["max_image_bytes"],
-                      max_redirects=vh["max_redirects"], min_free_bytes=pol["cache"]["min_free_disk_bytes"])
+                      max_redirects=vh["max_redirects"], min_free_bytes=pol["cache"]["min_free_disk_bytes"],
+                      cache_max_bytes=pol["cache"]["max_bytes"], retry_outcomes=vh["retry_outcomes"])
     urls = ota_urls(versions)
     summary = fetcher.run(rdir, urls, args.limit,
                           progress=lambda i, n: print(msg("fetch.progress", done=i, total=n), file=sys.stderr) if i % 25 == 0 else None)

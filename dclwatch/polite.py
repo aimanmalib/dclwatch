@@ -2,18 +2,18 @@
 
 robots.txt handling follows RFC 9309: a 4xx answer means "no rules" (allow all); a server or network error means
 "assume complete disallow". Status codes listed in ``robots_absent_statuses`` (policy) are treated like 4xx; the DCL
-REST gateway answers ``/robots.txt`` with 501 Not Implemented, i.e. it has no robots file (docs/NOTES.md).
+REST gateway answers ``/robots.txt`` with 501 Not Implemented, i.e. it has no robots file (docs/NOTES.md). Redirects on
+robots.txt are followed up to ``robots_max_redirects`` hops; beyond that the file counts as unavailable (no rules).
 """
 
 from __future__ import annotations
 
 import urllib.robotparser
 from dataclasses import dataclass, field
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
+from dclwatch import config
 from dclwatch.transport import RateLimiter, Response, Transport, host_of
-
-ROBOTS_MAX_BYTES = 512 * 1024
 
 
 @dataclass
@@ -46,11 +46,15 @@ class RobotsVerdict:
 
 class PoliteGetter:
     def __init__(self, transport: Transport, limiter: RateLimiter, *, user_agent: str, rate: float,
-                 timeout: float, respect_robots: bool = True, absent_statuses: tuple[int, ...] = ()) -> None:
+                 timeout: float, respect_robots: bool = True, absent_statuses: tuple[int, ...] = (),
+                 robots_max_bytes: int | None = None, robots_max_redirects: int | None = None) -> None:
         self.transport, self.limiter = transport, limiter
         self.user_agent, self.rate, self.timeout = user_agent, rate, timeout
         self.respect_robots = respect_robots
         self.absent_statuses = set(absent_statuses)
+        pol = config.policy()
+        self.robots_max_bytes = pol["robots_max_bytes"] if robots_max_bytes is None else robots_max_bytes
+        self.robots_max_redirects = pol["robots_max_redirects"] if robots_max_redirects is None else robots_max_redirects
         self.counters = Counters()
         self._robots: dict[str, tuple[urllib.robotparser.RobotFileParser | None, RobotsVerdict]] = {}
 
@@ -67,17 +71,15 @@ class PoliteGetter:
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin not in self._robots:
-            resp = self._raw_get(origin + "/robots.txt", ROBOTS_MAX_BYTES)
+            resp = self._robots_response(origin + "/robots.txt")
             parser = None
-            if 200 <= resp.status < 300:
+            if 200 <= resp.status < 300 and not resp.error:  # truncated / oversized = unreachable below
                 parser = urllib.robotparser.RobotFileParser()
                 parser.parse(resp.body.decode("utf-8", "replace").splitlines())
                 verdict = RobotsVerdict(True, "rules", resp.status)
             elif 400 <= resp.status < 500 or resp.status in self.absent_statuses:
                 verdict = RobotsVerdict(True, "no-robots", resp.status)
-            elif 300 <= resp.status < 400:
-                # Redirected robots.txt is not followed here; treat as no rules (RFC 9309 allows up to 5 hops,
-                # the conservative reading for a one-shot research crawl is: no explicit rules were served).
+            elif 300 <= resp.status < 400:  # more redirects than allowed: RFC 9309 2.3.1.2 "unavailable"
                 verdict = RobotsVerdict(True, "no-robots", resp.status)
             else:
                 verdict = RobotsVerdict(False, "robots-unreachable", resp.status, resp.error, resp.detail)
@@ -87,6 +89,19 @@ class PoliteGetter:
             return verdict
         ok = parser.can_fetch(self.user_agent, url)
         return RobotsVerdict(ok, "rules", verdict.status)
+
+    def _robots_response(self, url: str) -> Response:
+        """GET robots.txt following up to ``robots_max_redirects`` redirects (RFC 9309 2.3.1.2)."""
+        resp = self._raw_get(url, self.robots_max_bytes)
+        for _ in range(self.robots_max_redirects):
+            if not (300 <= resp.status < 400 and resp.location):
+                break
+            nxt = urljoin(resp.url or url, resp.location)
+            if urlsplit(nxt).scheme.lower() not in ("http", "https"):
+                break
+            url = nxt
+            resp = self._raw_get(url, self.robots_max_bytes)
+        return resp
 
     def get(self, url: str, max_bytes: int) -> tuple[Response | None, RobotsVerdict]:
         """GET ``url`` if robots.txt allows it; ``(None, verdict)`` when disallowed."""
