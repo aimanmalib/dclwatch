@@ -180,10 +180,12 @@ def clean_clone(repo: Path, results: Path, msg: Messages) -> int:
                                 text=True, check=True).stdout.splitlines()
         inner = clone / "safeiot" / "4_analysis_output" / TOOL / "latest" / "harness.json"
         quick_result = json.loads(inner.read_text(encoding="utf-8")) if inner.is_file() else {}
+        venv_in_clone = (clone / ".venv").is_dir()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     result = {"commit": commit, "rc": proc.returncode, "quick_seconds": seconds,
-              "clean_clone": {"fresh_environment": True, "tree_clean_after": not status, "dirty_paths": len(status)},
+              "clean_clone": {"uv": shutil.which("uv", path=env.get("PATH")) is not None, "venv_created_in_clone": venv_in_clone,
+                              "tree_clean_after": not status, "dirty_paths": len(status)},
               "quick": quick_result}
     write_json(results / "harness.json", result)
     print(msg("harness.clean_clone", rc=proc.returncode, seconds=seconds, clean=not status,
