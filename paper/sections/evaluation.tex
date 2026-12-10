@@ -119,3 +119,14 @@ from RQ2, not from here.
 The full run took \nRunMinutes{} minutes at the polite rates above and downloaded \nDownloadMB{}~MB of images plus
 \nLedgerMB{}~MB of ledger JSON. The harness \texttt{run.sh quick} reproduces \nQuickOk{} of \nQuickCases{} sample
 findings in \nQuickSeconds{}~s from a clean clone with a fresh virtual environment.
+
+\ifdefined\nRunTwoChanges
+\paragraph{Second run.}
+A second full run started \nRunTwoGapHours{}~h after the first (\nRunTwoStart). Matching software versions on vendor,
+product and version number, the ledger gained \nRunTwoVersionAdded{} versions (\nRunTwoOtaEntryAdded{} with a new OTA
+entry) and lost \nRunTwoVersionRemoved{}; \nRunTwoValidFlagCleared{} versions were newly marked invalid and
+\nRunTwoComplianceStatusChanged{} changed compliance status. Of the URLs listed in both runs, \nRunTwoUrlBecameUnreachable{}
+stopped serving the file, \nRunTwoUrlBecameReachable{} started serving it and \nRunTwoServedImageChanged{} served a
+different file under the same URL. Findings appeared for \nRunTwoFindingsNew{} and disappeared for
+\nRunTwoFindingsGone{} (version, check) pairs.
+\fi

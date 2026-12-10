@@ -18,8 +18,10 @@ answer may depend on region or client, hence \REV. \emph{Ledger semantics}: D9 r
 record for that exact vendor, product and version; certification under a related product is possible. D8 is a fact about
 what is served; whether a provider installs an invalid version depends on the provider, so the risk is \REV.
 \emph{Benchmark}: the operators come from the same specification as the checks, so the benchmark tests wiring, not
-completeness. \emph{Snapshot}: this paper reports one full run; repeated runs are what turn the tool into a monitor,
-and the cache layout is designed so that two runs can be compared record by record.
+completeness. \emph{Snapshot}: \ifdefined\nRunTwoChanges two runs \nRunTwoGapHours{}~h apart show how the ledger moves within a
+day, not over a release cycle; any later run can be compared in the same way.\else this paper reports one full run;
+repeated runs are what turn the tool into a monitor, and the cache layout is designed so that two runs can be compared
+record by record.\fi
 
 \paragraph{Ethics.}
 \tool reads only public data: the ledger through its public REST interface and files that vendors publish for download

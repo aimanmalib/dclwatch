@@ -23,9 +23,14 @@ gen = _module("gen_numbers")
 check = _module("check")
 
 
+# The two-run branch (\ifdefined\nRunTwoChanges ... \else|\fi) is checked by tests/test_run2_numbers.py against a
+# synthetic second run; here it is removed so the one-run text is checked against the committed results.
+RUN_TWO = re.compile(r"\\ifdefined\\nRunTwoChanges.*?(?=\\else|\\fi)", re.S)
+
+
 def _sources() -> dict[Path, str]:
     files = [PAPER / "main.tex", *sorted((PAPER / "sections").glob("*.tex"))]
-    return {p: p.read_text(encoding="utf-8") for p in files}
+    return {p: RUN_TWO.sub("", p.read_text(encoding="utf-8")) for p in files}
 
 
 class PaperNumbersTest(unittest.TestCase):

@@ -135,3 +135,10 @@ Short record of design decisions. Each entry states the decision and the reason.
   always reported, the ledger fields compared and the number of examples live in `data/policy.json` (`diff`); per-check
   finding changes (`finding_new:D<n>`, `finding_gone:D<n>`) and label transitions are added when they occur. The output
   passes the same private-string filter as the findings file.
+- **D22 — Second-run numbers switch on when `results/run2_diff.json` exists.** `paper/gen_numbers.py` adds `RunTwo*`
+  macros (interval, each change kind from `data/policy.json` `diff.kinds`, findings new/gone per (version, check) pair)
+  only when the diff file is present; the paper's two-run text sits inside `\ifdefined\nRunTwoChanges` with the one-run
+  text in the `\else` branch, and `docs/gen_readme.py` adds its second-run row on the same condition. The material is
+  therefore correct before and after the second run, and the switch is one regeneration. `changes_total` sums kinds,
+  field changes and finding changes, so it is used only as the presence flag, never printed. A trial build with a
+  synthetic diff (four-digit counts) kept the body at 5 pages.

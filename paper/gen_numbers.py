@@ -94,6 +94,28 @@ def run_macros(meta: dict, cov: dict) -> dict[str, str]:
     }
 
 
+def diff_macros(diff: dict, kinds: list[str]) -> dict[str, str]:
+    """Second-run comparison (results/run2_diff.json) -> RunTwo* macros; every unit is in the macro name.
+
+    Kinds are counted per matched software version; FindingsNew/Gone count (version, check) pairs; FieldChanges
+    counts (version, ledger field) pairs. changes_total adds all of these up and is only a presence flag.
+    """
+    changes = diff["changes"]
+    count = lambda k: changes.get(k, {}).get("count", 0)  # noqa: E731
+    out = {
+        "RunTwoStart": iso(diff["started_at"]["new"]).strftime("%Y-%m-%d %H:%M") + " UTC",
+        "RunTwoGapHours": num(round(diff["interval_seconds"] / 3600)),
+        "RunTwoChanges": num(diff["changes_total"]),
+        "RunTwoVersions": num(diff["versions"]["new"]),
+        "RunTwoOtaEntries": num(diff["ota_entries"]["new"]),
+        "RunTwoFindingsNew": num(sum(v["count"] for k, v in changes.items() if k.startswith("finding_new:"))),
+        "RunTwoFindingsGone": num(sum(v["count"] for k, v in changes.items() if k.startswith("finding_gone:"))),
+        "RunTwoFieldChanges": num(sum(v["count"] for k, v in changes.items() if k.startswith("field:"))),
+    }
+    out.update({"RunTwo" + camel(k): num(count(k)) for k in kinds})
+    return out
+
+
 def findings_macros(fnd: dict) -> dict[str, str]:
     out = {"Entries": num(fnd["entries"]), "EntriesDownloaded": num(fnd["entries_downloaded"])}
     for cid, check in fnd["checks"].items():
@@ -216,6 +238,9 @@ def collect(results: Path) -> dict[str, str]:
     macros: dict[str, str] = {}
     for part in (run_macros(meta, cov), findings_macros(fnd), bench_macros(bench), harness_macros(harness)):
         macros.update(part)
+    if (results / "run2_diff.json").exists():  # absent until the second run: the paper then prints its one-run text
+        kinds = load(ROOT / "data" / "policy.json")["diff"]["kinds"]
+        macros.update(diff_macros(load(results / "run2_diff.json"), kinds))
     return macros
 
 

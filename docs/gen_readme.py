@@ -101,9 +101,18 @@ def hero(m: dict[str, str]) -> str:
     return fill(HERO, m)
 
 
+# Rows that need results/run2_diff.json; until the second run exists the README shows the one-run table only.
+NUMBERS_RUN2 = [
+    ("Second full run, {RunTwoGapHours} h later ({RunTwoStart})",
+     "{RunTwoVersionAdded} versions added and {RunTwoVersionRemoved} removed; {RunTwoValidFlagCleared} newly marked "
+     "invalid; {RunTwoUrlBecameUnreachable} URLs stopped serving the file, {RunTwoServedImageChanged} serve a different "
+     "file; findings new on {RunTwoFindingsNew} and gone on {RunTwoFindingsGone} (version, check) pairs"),
+]
+
+
 def numbers_table(m: dict[str, str]) -> str:
     rows = ["| Measure | Result |", "| --- | --- |"]
-    rows += [f"| {fill(a, m)} | {fill(b, m)} |" for a, b in NUMBERS]
+    rows += [f"| {fill(a, m)} | {fill(b, m)} |" for a, b in NUMBERS + (NUMBERS_RUN2 if "RunTwoChanges" in m else [])]
     return "\n".join(rows)
 
 
