@@ -72,3 +72,13 @@ Short record of design decisions. Each entry states the decision and the reason.
   pinned by SHA-256. `paper/check.py` writes `results/paper_check.json` (page counts, embedded fonts, unresolved
   references); a test binds it to the committed PDF by SHA-256. Code-host references are written as `owner/repo`
   without a host URL, because the code host is also a download host in the measured ledger.
+- **D15 — Slides and narration from one source.** `slides/content.json` holds the slide text, the narration and the
+  chart choice; `slides/build_slides.py` fills the official SafeIoT template (its own five layouts only, sample slides
+  removed) and writes `video/narration.md` and `video/narration.json` with a time estimate at 150 words per minute
+  against a 270 s limit. Numbers are `{nMacro}` tokens resolved by `paper/gen_numbers.py` (`collect`), the same values
+  the paper prints; a test rejects any digit outside a token except check IDs, algorithm names and run ordinals. The
+  findings chart is a native PowerPoint bar chart built from `results/run1_findings.json`, so it stays editable and
+  sharp at 1080p. The 9.5 pt divider kicker is raised to 14 pt so every text on a 1920-pixel slide is at least 24 px.
+  `slides/dclwatch.pdf` is rendered by LibreOffice in a disposable machine (`slides/render.sh`); a test checks that its
+  page count and slide titles match the deck. The repository is named as `owner/repo` on the code host, for the same
+  reason as in D14.

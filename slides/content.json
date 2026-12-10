@@ -1,0 +1,196 @@
+{
+  "schema": "dclwatch.slides/1",
+  "title": "DCLWatch",
+  "author": "DCLWatch authors",
+  "template": "template.pptx",
+  "output": "dclwatch.pptx",
+  "script": "../video/narration.md",
+  "script_json": "../video/narration.json",
+  "words_per_minute": 150,
+  "pause_s": 1.0,
+  "max_seconds": 270,
+  "values": {
+    "repo": "aimanmalib/dclwatch on GitHub",
+    "track": "Track 1",
+    "gapHours": "24"
+  },
+  "chart": {
+    "font_pt": 16,
+    "bar": "2E6F7E",
+    "labels": {
+      "D1": "D1 dead URL",
+      "D2": "D2 size",
+      "D3": "D3 checksum",
+      "D4": "D4 header",
+      "D5": "D5 VID/PID/version",
+      "D6": "D6 header digest",
+      "D7": "D7 applicable range",
+      "D8": "D8 invalid but served",
+      "D9": "D9 not certified"
+    }
+  },
+  "segments": [
+    {
+      "id": "title",
+      "layout": "SAFE-IoT — Cover",
+      "text": {
+        "0": "DCLWatch",
+        "1": "Checks the Matter OTA images vendors serve against the ledger that lists them",
+        "2": "{presenter} · {track}"
+      },
+      "say": "Matter devices can be updated from a public ledger. DCLWatch, our {track} entry, checks whether what that ledger says matches what is actually served."
+    },
+    {
+      "id": "problem",
+      "layout": "SAFE-IoT — Dark Content",
+      "text": {
+        "0": "The ledger is part of every update's trust base",
+        "1": [
+          "An OTA provider looks up a version in the CSA Distributed Compliance Ledger",
+          "It downloads the image from the URL recorded there",
+          "Size, checksum, valid flag and version range come from the same record",
+          "Tools we found check the image or browse the ledger, never both"
+        ]
+      },
+      "say": "In Matter, an OTA provider, usually the home controller, looks up a software version in the Distributed Compliance Ledger run by the Connectivity Standards Alliance. It downloads the image from the URL recorded there and trusts the size, checksum, valid flag and version range in the same record. Existing tools parse the image or browse the ledger. None that we found checks one against the other."
+    },
+    {
+      "id": "flow",
+      "layout": "SAFE-IoT — Two Column",
+      "text": {
+        "0": "Compare the ledger record with the served file",
+        "1": "What the ledger says",
+        "2": [
+          "Vendor and product ID, version and version string",
+          "OTA URL, file size and checksum",
+          "Valid flag, applicable version range",
+          "Compliance record for that version"
+        ],
+        "3": "What the served file says",
+        "4": [
+          "HTTP status, TLS, redirects",
+          "Real size and SHA-256",
+          "OTA header: IDs, version, range, payload digest",
+          "Payload class: plain, compressed or encrypted"
+        ]
+      },
+      "say": "DCLWatch reads every model and version from the ledger's public interface, downloads each listed image politely, and parses its OTA header. Then it compares the two sides field by field: identifiers, version, size, checksum, applicable range, the valid flag and the compliance record."
+    },
+    {
+      "id": "checks",
+      "layout": "SAFE-IoT — Light Content",
+      "text": {
+        "0": "Checks D1–D10, one taxonomy, four labels",
+        "1": [
+          "D1–D3, D6, D8: insecure firmware update mechanisms",
+          "D4, D5, D7, D9: specification–implementation inconsistencies",
+          "D10 classifies the payload; D11–D13 scan plain payloads only",
+          "Every verdict: confirmed, needs review, unverifiable or none found, with a reason code"
+        ]
+      },
+      "say": "Each check maps to a class in the {track} taxonomy: insecure update mechanisms, or inconsistencies between the specification and what vendors deploy. Check D10 classifies the payload, and encrypted payloads are never guessed at. Every verdict is confirmed, needs review, unverifiable, or none found, and carries a reason code."
+    },
+    {
+      "id": "harness",
+      "screen": "terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample ({nQuickCases} cases)",
+      "say": "Here is the SafeIoT pipeline harness on its committed sample. From a clean clone it checks {nQuickCases} synthetic cases, one for each kind of defect plus clean controls, and flags {nQuickOk} of {nQuickCases} as expected in {nQuickSeconds} seconds. The same command with a live option reads the real ledger."
+    },
+    {
+      "id": "run-divider",
+      "layout": "SAFE-IoT — Section Divider",
+      "size_pt": {"1": 14},
+      "text": {
+        "1": "Run 1 · {nRunDate}",
+        "0": "The whole production ledger",
+        "2": "{nModelsCrawled} of {nModels} models · {nVersions} versions · {nOtaDownloaded} images from {nOtaHosts} hosts"
+      },
+      "say": "Then we ran it on the whole production ledger: {nModelsCrawled} of {nModels} models, {nVersions} software versions, and {nOtaDownloaded} images downloaded from {nOtaHosts} vendor hosts, at no more than one request per second per host."
+    },
+    {
+      "id": "findings",
+      "layout": "SAFE-IoT — Light Content",
+      "chart": "confirmed_by_check",
+      "text": {
+        "0": "{nEntriesAnyConfPct}% of OTA entries carry a confirmed defect",
+        "1": [
+          "{nEntriesAnyConf} of {nEntries} entries",
+          "{nVendorsAnyConf} of {nVendorsWithEntries} vendors",
+          "Vendors anonymised"
+        ]
+      },
+      "say": "{nEntriesAnyConf} of {nEntries} OTA entries, {nEntriesAnyConfPct} percent, from {nVendorsAnyConf} of {nVendorsWithEntries} vendors, carry at least one confirmed defect. Vendors are anonymised; the mapping never leaves the measuring machine."
+    },
+    {
+      "id": "examples",
+      "layout": "SAFE-IoT — Two Column",
+      "text": {
+        "0": "What the ledger let through",
+        "1": "Served but not trustworthy",
+        "2": [
+          "{nDNineConf} entries: version or product has no compliance record",
+          "{nDEightConfirmedInvalidServedSameArtifact} entries: marked invalid, same file still served",
+          "{nDFiveConfirmedVidIsTestVendor} images carry a test vendor ID"
+        ],
+        "3": "Records a provider must refuse",
+        "4": [
+          "{nDThreeConfirmedChecksumHexNotBaseSixFour} checksums written in hex, not base64",
+          "{nDThreeConfirmedChecksumMissing} entries with no checksum at all",
+          "{nDTwoConfirmedSizeFieldWrong} entries with a wrong size field"
+        ]
+      },
+      "say": "The largest group: {nDNineConf} entries serve a version or product with no compliance record. {nDEightConfirmedInvalidServedSameArtifact} are marked invalid while the same file is still served. {nDFiveConfirmedVidIsTestVendor} images carry a test vendor ID. And some records cannot be checked at all: {nDThreeConfirmedChecksumHexNotBaseSixFour} checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update."
+    },
+    {
+      "id": "baseline",
+      "layout": "SAFE-IoT — Dark Content",
+      "text": {
+        "0": "What the SDK's own tool cannot see",
+        "1": [
+          "{nBenchCases} synthetic images built with the Matter SDK tool, {nBenchOperators} defect operators, {nBenchControls} clean controls",
+          "DCLWatch: precision and recall {nBenchAllPerfect} on every check, false positive rate {nBenchFpr}",
+          "SDK tool without the ledger: sees {nBaselineOperators} of {nBenchOperators} defect kinds",
+          "The other {nBaselineMissedOperators} only show up against the ledger"
+        ]
+      },
+      "say": "To test the wiring we built {nBenchCases} synthetic images with the Matter SDK's own tool and planted {nBenchOperators} kinds of defect. DCLWatch finds all of them with no false positives on clean controls. The SDK tool alone sees {nBaselineOperators} kinds; the other {nBaselineMissedOperators} only show up when the image is compared with the ledger."
+    },
+    {
+      "id": "continuous",
+      "layout": "SAFE-IoT — Light Content",
+      "text": {
+        "0": "From snapshot to monitor",
+        "1": [
+          "Every run is a cached snapshot of ledger records and image digests",
+          "Run 2 starts at least {gapHours} hours after run 1",
+          "The diff: new versions, dead URLs, flag and checksum changes, findings gained or lost"
+        ]
+      },
+      "say": "One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least {gapHours} hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear."
+    },
+    {
+      "id": "limits",
+      "layout": "SAFE-IoT — Dark Content",
+      "text": {
+        "0": "Limits and ethics",
+        "1": [
+          "{nPayloadEncrypted} of {nPayloadClassified} payloads are encrypted: content checks say unverifiable",
+          "No signature verification; one vantage point; robots.txt exclusions reported",
+          "Public data only, GET only, no devices, no decryption, image content never run",
+          "Per-vendor results go to vendors and the CSA after the event"
+        ]
+      },
+      "say": "The limits are stated plainly. {nPayloadEncrypted} of {nPayloadClassified} payloads are encrypted, so content checks say unverifiable. We do not verify vendor signatures, and we measure from one vantage point. DCLWatch reads only public data, sends only GET requests, touches no device and never runs image content. Per-vendor results will go to the vendors and the Alliance after the event."
+    },
+    {
+      "id": "close",
+      "layout": "SAFE-IoT — Section Divider",
+      "size_pt": {"1": 14},
+      "text": {
+        "1": "Open source · MIT",
+        "0": "Try it in one command",
+        "2": "{repo}\nsafeiot/pipeline_harness/dclwatch/run.sh quick"
+      },
+      "say": "DCLWatch is open source under the MIT licence and ships as a SafeIoT pipeline stage. Clone the repository and run the quick harness to see every check fire."
+    }
+  ]
+}
