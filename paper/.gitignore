@@ -1,0 +1,8 @@
+# TeX build by-products (main.pdf is committed)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk

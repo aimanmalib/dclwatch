@@ -1,0 +1,21 @@
+\section{Reproducing the Results}
+\label{app:repro}
+
+All numbers in this paper are generated from the JSON files in \texttt{results/} by \texttt{paper/gen\_numbers.py};
+none is typed by hand.
+
+\begin{itemize}
+\item \texttt{uv sync}, then \texttt{bash} \path{safeiot/pipeline_harness/dclwatch/run.sh} \texttt{quick}: synthetic sample, no network,
+  checks and report in English and Malay.
+\item \texttt{uv run python -m bench.run --out} \path{results/bench.json}: the benchmark of Section~\ref{sec:eval} (uses the
+  pinned SDK tool when present, otherwise a built-in writer that follows the same layout).
+\item \texttt{dclwatch crawl --run N}, \texttt{dclwatch fetch --run N}, \texttt{dclwatch check --run N},
+  \texttt{dclwatch report results/runN\_findings.json}: a live run at the rates in \texttt{data/policy.json}. Results differ from ours because the
+  ledger changes; that difference is what continuous monitoring measures.
+\end{itemize}
+
+\paragraph{Adding a check.}
+Add an entry (ID, title, class, label) to \texttt{data/checks.json}, write a function that maps one OTA entry (ledger
+record, fetch record, header, payload) to a label and reason code, list each reason in \texttt{docs/CHECKS.md}, and add
+a benchmark operator (\texttt{bench/mutate.py}, \texttt{data/bench.json}) that seeds the defect. Tests fail when a reason is undocumented or when
+the committed harness example no longer matches a fresh run.

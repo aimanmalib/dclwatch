@@ -1,0 +1,26 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Secure software update frameworks.}
+Package-manager attacks showed that metadata, not only files, must be authenticated and kept fresh~\cite{cappos2008}.
+TUF answers with signed, role-separated metadata that survives key compromise~\cite{tuf2010}, and Uptane adapts it to
+vehicles with separate image and director repositories~\cite{uptane2018}. in-toto~\cite{intoto2019} and
+Sigstore~\cite{sigstore2022} bind artifacts to the steps and identities that produced them. The IETF SUIT architecture
+and manifest model specify what an IoT update manifest must carry~\cite{rfc9019,rfc9124}. These works design how update
+metadata should be produced and verified. Matter already has a metadata source, the DCL; \tool measures whether the
+metadata that is actually published agrees with the files actually served, a deployment question these designs assume
+away.
+
+\paragraph{Firmware analysis at scale.}
+Large-scale studies collect firmware images from vendor sites and analyse their contents~\cite{costin2014}; resilience
+guidelines ask platforms to authenticate updates and detect corruption~\cite{nist800193}. \tool starts one step earlier:
+it takes the images from the place the standard says devices get them, and checks the published claims about them
+before any content analysis. Its payload class (D10) tells such analyses how many images they could reach at all.
+
+\paragraph{Matter tooling.}
+The Matter SDK ships \texttt{ota\_image\_tool.py} to create and inspect OTA files~\cite{chipsdk}; it does not consult the
+ledger, which is why we use it as the baseline. Public community tools around the DCL (we read the READMEs of
+\texttt{Comcast/dcl-ui}, \texttt{firedanceio/matter\_dcl} and \texttt{Chapoly1305/distributed-compliance-ledger-probe})
+manage or browse ledger records, resolve vendor and product IDs to names, or map the ledger's peer network. None of them
+downloads OTA images or compares them with their records. To our knowledge \tool is the first tool to verify the DCL's
+OTA records against the files they point to across the whole ledger.

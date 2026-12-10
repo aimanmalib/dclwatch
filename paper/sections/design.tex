@@ -1,0 +1,94 @@
+\section{Design}
+\label{sec:design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm and 2.6mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum width=12.5mm, minimum height=8mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+\node[box] (crawl) {crawl\\ledger};
+\node[box, right=of crawl] (fetch) {fetch\\images};
+\node[box, right=of fetch] (parse) {parse\\header};
+\node[box, right=of parse] (check) {checks\\D1--D10};
+\node[box, right=of check] (rep) {report\\JSON/MD};
+\draw[arr] (crawl) -- (fetch); \draw[arr] (fetch) -- (parse); \draw[arr] (parse) -- (check); \draw[arr] (check) -- (rep);
+\node[below=1.5mm of crawl, text width=13mm] {\tiny SafeIoT 1\\object};
+\node[below=1.5mm of fetch, text width=13mm] {\tiny 2 pre-\\process};
+\node[below=1.5mm of parse, text width=13mm] {\tiny 2 pre-\\process};
+\node[below=1.5mm of check, text width=13mm] {\tiny 3 security\\analysis};
+\node[below=1.5mm of rep, text width=13mm] {\tiny 4 analysis\\output};
+\draw[arr, dashed] (crawl.north) to[bend left=22] node[above, font=\tiny] {ledger record (size, digest, flags, range)} (check.north);
+\end{tikzpicture}
+\caption{\tool pipeline and the SafeIoT stage each step maps to. Every step reads and writes a cache, so a run can
+stop and resume without repeating requests.}
+\label{fig:pipeline}
+\end{figure}
+
+\tool is a Python command-line tool (standard library only) with five stages (Figure~\ref{fig:pipeline}).
+
+\paragraph{Crawl.}
+\texttt{dclwatch crawl} pages through all models, reads the version list of every model and the full record of every
+version, and pages through all compliance records. Raw JSON is cached per run, so a crawl resumes where it stopped and
+two runs can be compared record by record. Requests to the ledger are limited to \nDclRps{} per second with retry and
+back-off.
+
+\paragraph{Fetch.}
+\texttt{dclwatch fetch} downloads each distinct \fld{otaUrl} once. It reads \texttt{robots.txt} for every host and
+obeys it, sends at most \nVendorRps{} request per second per host with the user agent \texttt{\nUserAgent}, stops at
+\nMaxImageMiB{}~MiB, and records the status, redirect chain, scheme and TLS outcome. The file is stored under its
+SHA-256. Image bytes are hashed, parsed and measured; nothing in an image is ever executed.
+
+\paragraph{Header parser.}
+The parser reads the fixed fields and the TLV header and returns either the header or a reason code (bad identifier,
+truncated TLV, missing field, sizes that disagree with the file). An unknown format is never guessed: it becomes
+\UNV with the reason.
+
+\paragraph{Checks and labels.}
+Table~\ref{tab:taxonomy} lists the checks. D1 looks at the transport (scheme, status, TLS); D2 and D3 compare the file
+with the ledger size and digest; D4--D7 compare the header with the file and with the ledger; D8 and D9 compare what is
+served with the ledger's validity flag and compliance records; D10 classifies the payload as plaintext, compressed or
+encrypted from magic numbers and block entropy. Labels follow the Track~1 request to separate confirmed issues from
+those needing manual validation and from unsupported cases: \CONF when the record or the file itself shows the problem,
+\REV when the evidence is heuristic or may depend on the client (a 403 or 5xx answer), \UNV when the evidence could not
+be obtained (robots exclusion, size limit, an HTML page instead of a file) and \NONE when the check ran and found
+nothing. Reason codes keep cases apart that a single label would merge, for example a wrong ledger size on a file whose
+digest matches (the ledger field is wrong) versus a different file.
+
+\paragraph{Configuration, not code.}
+Check identifiers, classes, labels, the test vendor IDs, the HTTP statuses treated as gone, the revoked compliance
+statuses, rate limits, the size limit and the D10 entropy thresholds live in two JSON files; the code reads them. A new
+check is a catalogue entry plus one function that returns a label and reason for an entry; the rules document lists
+every reason the code can emit, and a test fails when one is missing.
+
+\paragraph{Payload scans behind D10.}
+D11 (CSA test attestation certificates or keys in a plaintext payload), D12 (the default test passcode and
+discriminator close together) and D13 (old SDK or TLS library version strings with known CVEs) are catalogued with
+their labels; they only make sense on payloads D10 classifies as plaintext, and are \UNV on encrypted ones.
+
+\paragraph{Outputs and privacy.}
+\texttt{dclwatch check} writes a findings file with counts per check, label and reason, the spread over vendors, and a
+few example entries per label named only by alias (\texttt{V009-P13/s2}: vendor 9, product 13, second version). A
+private trace in the cache links each alias to the ledger and fetch records, so every example can be followed back; the
+public file is refused if any vendor name or host from the private map appears in it. \texttt{dclwatch report} renders
+Markdown in English or Malay.
+
+\begin{table*}[t]
+\caption{Check catalogue and Track~1 taxonomy class. ``run~1'' = evaluated on the live ledger in this paper.}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{2.9cm} l@{}}
+\toprule
+ID & Check & Track~1 class & Label & Status \\
+\midrule
+\tabTaxonomyRows
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{SafeIoT integration.}
+The repository carries a \texttt{safeiot/} folder in the layout of the SafeIoT vulnerability pipeline: one
+\texttt{dclwatch/} folder per stage with a README, example outputs, and a harness. \texttt{run.sh quick} replays a
+committed sample of \nQuickCases{} synthetic ledger entries (test vendor IDs, reserved host names) through the real
+fetcher over an in-memory transport, then runs the checks and the report; it exits non-zero when any seeded defect is
+not flagged. \texttt{run.sh full} runs the benchmark and a live crawl. The JSON findings file is the stage-4 output a
+downstream SafeIoT component consumes.

@@ -9,6 +9,9 @@ checksum, size, applicable version range and validity status against the ledger 
 
 Status: under active development. Results, reproduction steps and the paper will be added to this file.
 
+Paper (draft): [`paper/main.pdf`](paper/main.pdf). Rebuild with `bash paper/build.sh` (pinned Tectonic, needs network on
+first run); `python3 paper/check.py` checks the page limits and writes `results/paper_check.json`.
+
 ## Install
 
 Requires Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/):

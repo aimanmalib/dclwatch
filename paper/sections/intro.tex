@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Matter is the application-layer standard that lets home-automation devices from different vendors work with the major
+home platforms. Its update path has an unusual shape. Besides any vendor-specific channel, the specification describes a path in
+which an \emph{OTA provider}, usually the home controller, looks up the product's software versions in the Distributed
+Compliance Ledger (DCL), a public ledger operated by the Connectivity Standards Alliance (CSA), fetches the image
+from the URL recorded there and hands it to the device~\cite{matterspec,dclrepo}. The ledger record also carries the
+expected file size and a digest of the file, whether the vendor still considers the version valid, and the range of
+installed versions it may replace. Compliance records for the same version are written to the ledger by authorised
+certification accounts when certification completes.
+
+For providers that use this path the ledger is part of the trust base of every update: it is where they learn
+what file they should receive. That makes its consistency a security property. If the recorded digest is missing or
+written in the wrong encoding, a careful provider must refuse a legitimate update and a careless one checks nothing.
+If a version is marked invalid but its file is still served, a provider with a stale view can install it. If the image
+header names a different product or a test vendor, the device has to catch what the ledger let through. None of these
+needs an attacker to exist; each widens what an attacker who controls a download host can do.
+
+Existing tools look at either side, never both. The reference OTA image tool in the Matter SDK~\cite{chipsdk}
+builds and parses images without the ledger. Public DCL tools we found browse or index the ledger, map vendor IDs to
+names, or probe its peer network; none downloads the images it lists (Section~\ref{sec:related}). Firmware analysis
+frameworks start from an image someone already has. The question ``does what the ledger says match what is served?''
+is not answered anywhere, although the data needed is public.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A problem statement and threat model for ledger-anchored OTA distribution in Matter, at the boundary between
+  the specification (what the ledger and header must say) and its deployment by vendors (what they publish and
+  serve) (Section~\ref{sec:background}).
+\item \tool, an open-source checker with ten checks (D1--D10) that compare the ledger record, the served file and its
+  OTA header, mapped to the Track~1 taxonomy. Every verdict is \CONF, \REV, \UNV or \NONE with a reason code, and
+  three payload scans (D11--D13) are specified behind the D10 encryption gate (Section~\ref{sec:design}).
+\item A complete measurement of the production ledger: \nModelsCrawled{} of \nModels{} models,
+  \nVersions{} software versions, \nOtaEntries{} OTA entries, \nOtaDownloaded{} images from \nOtaHosts{} hosts.
+  \nEntriesAnyConf{} entries (\nEntriesAnyConfPct\%) from \nVendorsAnyConf{} of \nVendorsWithEntries{} vendors carry at
+  least one confirmed defect (Section~\ref{sec:eval}).
+\item A synthetic benchmark of \nBenchCases{} OTA images built with the SDK's own tool, \nBenchOperators{} defect
+  operators and \nBenchControls{} clean controls, with the SDK tool as baseline, and a SafeIoT pipeline harness that
+  reproduces representative findings in \nQuickSeconds{}~s from a clean clone.
+\end{enumerate}
+Vendors appear only as aliases (V001, \dots); the mapping never leaves the measuring machine.

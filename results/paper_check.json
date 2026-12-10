@@ -1,0 +1,21 @@
+{
+  "schema": "dclwatch.paper-check/1",
+  "pdf": "main.pdf",
+  "sha256": "1704ab297b91dc6e3ea2ab23a26ffaefdcca88e033b432de6791a2b40e86b5b8",
+  "total_pages": 6,
+  "body_pages": 5,
+  "limits": {
+    "body_pages": 5,
+    "total_pages": 7
+  },
+  "page_size_pt": [
+    612.0,
+    792.0
+  ],
+  "fonts": 7,
+  "fonts_embedded": true,
+  "fonts_not_embedded": [],
+  "tbd": 0,
+  "words": 4379,
+  "ok": true
+}

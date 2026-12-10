@@ -1,0 +1,110 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We ask three questions. \textbf{RQ1} How much of the ledger can be checked? \textbf{RQ2} What does the production
+ledger look like under D1--D10? \textbf{RQ3} Does each check find the defect it names and only that, and what does the
+existing tool see? We also report cost.
+
+\subsection{RQ1: Coverage}
+The run started at \nRunStart{} and finished \nRunMinutes{} minutes later after \nRequests{} requests
+(\nCrawlRequests{} to the ledger, \nFetchRequests{} to download hosts). The ledger reported \nModels{} models from
+\nVendorsModels{} vendors; all were read. \nModelsNoVersions{} models have no software version published. The
+\nVersions{} software-version records contain \nOtaEntries{} OTA entries (records with an \fld{otaUrl}) from
+\nVendorsOta{} vendors, pointing to \nOtaUrls{} distinct URLs on \nOtaHosts{} hosts; \nOtaHttps{} use \texttt{https:}.
+\nOtaDownloaded{} URLs (\nOtaLivePct\%) returned a file within the size limit, covering \nOtaEntriesLivePct\% of
+entries. The rest: \nFetchHttpError{} HTTP errors, \nFetchRobots{} excluded by \texttt{robots.txt} (we did not fetch
+them) and \nFetchTooLarge{} above \nMaxImageMiB{}~MiB. Of the downloaded files, \nValidHeader{} carry a valid Matter
+OTA header and \nBadMagic{} do not.
+
+\subsection{RQ2: Findings on the live ledger}
+
+\begin{table*}[t]
+\caption{Run-1 findings per OTA entry (\nEntries{} entries). V = distinct vendors with a \CONF label for that check.
+Reasons list the \CONF and \REV reason codes with counts.}
+\label{tab:findings}
+\small
+\begin{tabular}{@{}l l r r r r r p{7.0cm}@{}}
+\toprule
+ID & Cl. & \CONF & \REV & \UNV & \NONE & V & Reasons (\CONF, \REV) \\
+\midrule
+\tabFindingsRows
+\bottomrule
+\end{tabular}
+\\[1mm]{\footnotesize Cl.: IU = insecure firmware update mechanisms, SI = specification--implementation inconsistencies.}
+\end{table*}
+
+Table~\ref{tab:findings} gives the label counts. \nEntriesAnyConf{} of \nEntries{} entries (\nEntriesAnyConfPct\%) from
+\nVendorsAnyConf{} of \nVendorsWithEntries{} vendors have at least one \CONF label. The largest counts are not one
+vendor's: the most frequent vendor accounts for \nDNineTopVendorPct\% of D9, \nDFiveTopVendorPct\% of D5 and
+\nDThreeTopVendorPct\% of D3 findings. D4 and D8 are concentrated (\nDFourTopVendorPct\% and \nDEightTopVendorPct\% from
+one vendor) and should be read as a few vendors' practice, not as a property of the ecosystem.
+
+\paragraph{Digest and size (D2, D3).}
+\nDThreeConf{} entries cannot be verified as published: \nDThreeConfirmedChecksumMissing{} have no digest,
+\nDThreeConfirmedChecksumTypeMissing{} a digest without a type, \nDThreeConfirmedChecksumHexNotBaseSixFour{} the right
+SHA-256 written in hexadecimal instead of base64, and \nDThreeConfirmedChecksumMismatch{} a digest that matches no
+served byte. A provider that follows the ledger must reject the hexadecimal ones although the file is correct. For size,
+\nDTwoConfirmedSizeFieldWrong{} records state a wrong size for a file whose digest matches (the ledger field is wrong),
+\nDTwoConfirmedSizeMismatch{} serve a different file, and \nDTwoConfirmedSizeMissing{} give no size.
+
+\paragraph{Header against file and ledger (D4--D7).}
+\nDFourConfirmedNotOtaImageZip{} published files are ZIP archives rather than Matter OTA images, although their digest
+matches the ledger, so the ledger vouches for a file no Matter device can apply. \nDFiveConf{} headers disagree with
+their ledger record: \nDFiveConfirmedVersionStringMismatch{} on the version string, \nDFiveConfirmedPidMismatch{} on the
+product ID, \nDFiveConfirmedVidMismatch{} on the vendor ID, \nDFiveConfirmedVersionMismatch{} on the version number, and
+\nDFiveConfirmedVidIsTestVendor{} carry a Matter \emph{test} vendor ID (0xFFF1--0xFFF4) in a production listing. \nDSixConf{}
+headers declare a payload digest that the payload does not have. No header disagrees with the ledger on the applicable
+range (D7); \nDSevenNoneFoundHeaderRangeAbsent{} headers omit the optional range fields altogether.
+
+\paragraph{Validity and compliance (D8, D9).}
+\nVersionsInvalid{} versions are marked invalid; for \nDEightConfirmedInvalidServedSameArtifact{} of the OTA entries
+among them the URL still serves exactly the published file, from \nDEightVendors{} vendors. For
+\nDNineConfirmedServedVersionNotCertified{} served versions the product has compliance records but not for that version,
+and \nDNineConfirmedServedProductNotCertified{} belong to products with no compliance record at all. D9 states a ledger
+fact; certification may be recorded under another product of the same family, which is why the two reasons are separate.
+
+\paragraph{Payload class (D10).}
+Of \nPayloadClassified{} classified payloads, \nPayloadEncrypted{} are encrypted, \nPayloadCompressed{} compressed and
+\nPayloadPlain{} plaintext, so content scans (D11--D13) can reach only \nPayloadPlainPct\% of images. The share of random blocks
+is bimodal but the gap is narrow: plaintext images reach \nSharePlainMax{} and encrypted ones start at \nShareEncMin{},
+against a threshold of \nShareThreshold{} (margins \nSharePlainMargin{} and \nShareEncMargin{}).
+
+\paragraph{Unverifiable and review cases.}
+Every \UNV count is explained by a reason: robots exclusion, the size limit, HTTP errors, or a URL that answers with
+an HTML page instead of a file (which D4 does not call a defect, because the served file is not the published one).
+The \nDOneRev{} D1 \REV cases are 403 and 5xx answers that may depend on the client or the moment; only \nDOneConfirmedHttpGone{}
+URLs that answer 404 or 410 are \CONF.
+
+\subsection{RQ3: Synthetic benchmark and baseline}
+The benchmark builds valid images with the Matter SDK's \texttt{ota\_image\_tool.py create} at a pinned commit
+(\texttt{\nBaselineCommit}), applies one of \nBenchOperators{} operators with \nBenchSeeds{} seeds each, and adds
+\nBenchControls{} unmutated controls, \nBenchCases{} cases in total. Each case goes through the real fetcher over an
+in-memory transport and the real checks. The baseline is the same SDK tool (\texttt{show} and \texttt{extract}, then
+re-hashing the payload), which is as far as one can check an image without the ledger.
+
+\begin{table}[t]
+\caption{Synthetic benchmark: recall per operator for \tool and the SDK tool baseline.}
+\label{tab:bench}
+\small
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Operator & Check & Cases & \tool & Baseline \\
+\midrule
+\tabBenchRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every check D1--D9 reaches precision and recall \nBenchAllPerfect{}; on the controls neither tool raises anything
+(false-positive rate \nBenchFpr{} and \nBaselineFpr{}). The baseline detects \nBaselineOperators{} of \nBenchOperators{}
+operators (Table~\ref{tab:bench}): the ones visible inside the file. It misses all \nBaselineMissedOperators{} that are
+only defects relative to the ledger, which are also the most frequent ones on the live ledger. D10 classified
+\nDTenBenchCorrect{} of \nDTenBenchCases{} synthetic payloads correctly; in \nDTenBenchUnclassified{} further cases the
+operator left no payload to classify (no download or no valid header), which D10 reports as \UNV. The operators are written from the same specification as the
+checks, so this shows that each rule is wired to the defect it names and stays quiet on clean images; prevalence comes
+from RQ2, not from here.
+
+\paragraph{Cost.}
+The full run took \nRunMinutes{} minutes at the polite rates above and downloaded \nDownloadMB{}~MB of images plus
+\nLedgerMB{}~MB of ledger JSON. The harness \texttt{run.sh quick} reproduces \nQuickOk{} of \nQuickCases{} sample
+findings in \nQuickSeconds{}~s from a clean clone with a fresh virtual environment.

@@ -1,0 +1,42 @@
+\section{Background and Threat Model}
+\label{sec:background}
+
+\paragraph{Ledger records.}
+Each Matter product has a model record keyed by vendor ID (VID) and product ID (PID), and one
+\fld{ModelVersion} record per software version~\cite{dclrepo}. A record with an OTA image sets \fld{otaUrl},
+\fld{otaFileSize}, \fld{otaChecksum} (the digest of the whole file, base64-encoded, computed with the algorithm named
+by \fld{otaChecksumType} from the IANA Named Information registry), \fld{softwareVersionValid}, and
+\fld{minApplicableSoftwareVersion}/\fld{maxApplicableSoftwareVersion}. The vendor writes these with its own ledger
+key; the record is public through a REST interface. Compliance records (\fld{compliance-info}) are written per
+VID, PID and software version when certification completes, and may later be revoked.
+
+\paragraph{OTA image file.}
+A Matter OTA file starts with the file identifier \texttt{0x1BEEF11E}, the total size, a header length and a TLV header
+holding VID, PID, software version and version string, payload size, optional minimum and maximum applicable
+versions, an optional release-notes URL and the digest of the payload with its type~\cite{matterspec}. The payload
+itself is vendor-specific; it may be signed, compressed or encrypted in any way the vendor chooses.
+
+\paragraph{IoT layer.}
+\tool works at the update-distribution layer: between the vendor's build system and the device, where the ledger, the
+download hosts and the OTA provider meet. It touches no device and runs nothing from an image. In the Track~1
+categories it is specification and protocol analysis (the ledger and header formats), configuration and deployment
+analysis (what vendors actually publish and host) and continuous vulnerability monitoring (repeated runs).
+
+\paragraph{Threat model.}
+We consider two sources of harm. The first is a \emph{careless publisher}: a vendor that writes a wrong digest or size,
+forgets to update a header field, ships an image built with test identities, or marks a version invalid without
+withdrawing its file. The second is an \emph{attacker on the distribution path} who controls the content at an
+\fld{otaUrl}: a compromised storage bucket or CDN account, an expired domain re-registered, or a network position on a
+plain \texttt{http:} URL. This attacker can replace, withhold or keep serving any file at that URL. They cannot write
+ledger records (that needs the vendor's ledger key) and cannot forge the vendor's payload signature where one exists.
+The \emph{defender} is the OTA provider, which trusts the ledger record and checks the file against it before transfer,
+and the device, which checks the header and the payload.
+
+\paragraph{Impact.}
+A missing, mis-encoded or wrong digest removes the provider's only integrity check on the file, or makes every honest
+download fail; in both cases the device's own verification is the last line. A version marked invalid that is still
+served stays installable by any provider that cached the earlier record or ignores the flag; whether that is exploitable
+depends on the provider, so \tool reports the fact as \CONF and the risk as \REV. A header that names another product or
+a test vendor shows that the published file was not built for the product it is listed under. A served version with no
+compliance record is software that reaches homes outside the certification the ledger exists to record. The expected
+impact is on integrity and availability of updates and on the meaning of certification, not on confidentiality.

@@ -1,0 +1,30 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Who uses this.}
+Vendors can run \tool on their own records before publishing; a wrong encoding or a stale header is cheap to fix and
+costly once providers cache it. OTA provider developers get a list of ledger states their code must handle (missing
+digest, hexadecimal digest, invalid but served). Certification and ecosystem operators can watch the ledger
+continuously: each run is a cached snapshot, so two runs can be compared record by record. Auditors and buyers get a
+per-product view with evidence and a verdict that says how certain it is.
+
+\paragraph{Limits.}
+\emph{Encrypted payloads}: \nPayloadEncrypted{} of \nPayloadClassified{} classified payloads are encrypted, so any check
+on the content can only say \UNV for them; we do not try to decrypt. \emph{Signatures}: payload signing is
+vendor-specific and not described in the ledger, so \tool does not verify signatures; D6 checks only the header's
+payload digest. \emph{Coverage}: \nFetchRobots{} URLs are excluded by their host's \texttt{robots.txt} and
+\nFetchTooLarge{} exceed our size limit; they are reported as \UNV, not dropped. \emph{One vantage point}: a 403 or 5xx
+answer may depend on region or client, hence \REV. \emph{Ledger semantics}: D9 reports the absence of a compliance
+record for that exact vendor, product and version; certification under a related product is possible. D8 is a fact about
+what is served; whether a provider installs an invalid version depends on the provider, so the risk is \REV.
+\emph{Benchmark}: the operators come from the same specification as the checks, so the benchmark tests wiring, not
+completeness. \emph{Snapshot}: this paper reports one full run; repeated runs are what turn the tool into a monitor,
+and the cache layout is designed so that two runs can be compared record by record.
+
+\paragraph{Ethics.}
+\tool reads only public data: the ledger through its public REST interface and files that vendors publish for download
+to any client. It sends only GET requests, obeys \texttt{robots.txt}, stays below one request per second per vendor host,
+identifies itself with a research user agent, and never logs in, never contacts a device, never decrypts and never runs
+image content. Findings are published only in aggregate with vendors anonymised; the mapping from aliases to vendors stays
+on the measuring machine. Before naming any vendor we will report per-vendor findings to the vendors and the CSA after
+the event, with time to correct the records.

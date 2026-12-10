@@ -62,3 +62,13 @@ Short record of design decisions. Each entry states the decision and the reason.
   when a case is not flagged as its operator requires. `--live N` adds a small real ledger run; `full` lists and runs
   the steps behind `results/`. The committed `example/` is bound to a fresh run by a test. `results/harness.json` is
   written by `run.sh clean-clone` from a clone of the commit in a temporary folder with a fresh environment.
+- **D14 — Paper v1: every number is generated, concentration is measured, the build is pinned.** `paper/gen_numbers.py`
+  turns `results/*.json` and `data/checks.json` into `paper/numbers.tex` (macros and the three table bodies); a test
+  fails when the committed file is stale, when a macro the text uses is not generated, or when a macro swallows the
+  space after it. To keep the findings fair, the findings file gained a `concentration` block (entries with any
+  CONFIRMED label, distinct vendors per check, share of the most frequent vendor; counts only), and the paper names
+  the two checks whose findings come mostly from one vendor. `acmart` `sigconf,nonacm` (ACM double-column layout
+  without an ACM copyright block; the event is not an ACM proceeding), built by `paper/build.sh` with Tectonic 0.15.0
+  pinned by SHA-256. `paper/check.py` writes `results/paper_check.json` (page counts, embedded fonts, unresolved
+  references); a test binds it to the committed PDF by SHA-256. Code-host references are written as `owner/repo`
+  without a host URL, because the code host is also a download host in the measured ledger.
