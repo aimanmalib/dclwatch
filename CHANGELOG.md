@@ -9,6 +9,8 @@ First release, submitted to the SafeIoT Hackathon 2026 (Track 1).
 
 ### Added
 
+- Red-team script `docs/redteam.py` (numbers, freshness, anonymity, links, wording, limits) with its report in
+  `results/redteam.json` and reasoned exceptions in `data/redteam.json`.
 - Ledger client for the public DCL REST interface: models, software versions and compliance records, cached per run,
   resumable, rate-limited.
 - Polite fetcher: `robots.txt` per host, GET only, per-host rate limit, size cap, SHA-256 and fetch record per URL.

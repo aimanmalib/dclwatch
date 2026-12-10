@@ -71,8 +71,8 @@ class Summary(unittest.TestCase):
             self.assertNotIn(private, text)
 
     def test_leak_check_refuses_private_strings(self):
-        self.assertEqual(summary.leaks({"a": ["see ota.test/x"], "b": 3}, {"ota.test", "Acme"}), ["ota.test"])
-        self.assertEqual(summary.leaks({"note": "ACME inc"}, {"Acme"}), ["Acme"])
+        self.assertEqual(summary.leaks({"a": ["see ota.test/x"], "b": 3}, {"ota.test", "Zorvex"}), ["ota.test"])
+        self.assertEqual(summary.leaks({"note": "ZORVEX inc"}, {"Zorvex"}), ["Zorvex"])
         self.assertEqual(summary.leaks({"k": "ab"}, {"ab"}), [])  # too short to be meaningful
 
     def test_summary_refused_when_a_secret_would_leak(self):

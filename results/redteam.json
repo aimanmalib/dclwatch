@@ -1,0 +1,109 @@
+{
+  "schema": "dclwatch.redteam/1",
+  "anonymity_map_used": true,
+  "video_checked": true,
+  "external_links": 9,
+  "external_links_checked": false,
+  "checks": {
+    "numbers": {
+      "status": "pass",
+      "material": 0,
+      "review": 5,
+      "info": 0,
+      "items": [
+        {
+          "level": "review",
+          "where": "paper/sections/design.tex",
+          "what": "hand-typed number '9,'",
+          "context": "by alias (\\texttt{V009-P13/s2}: vendor 9, product 13, second version). A private"
+        },
+        {
+          "level": "review",
+          "where": "paper/sections/design.tex",
+          "what": "hand-typed number '13,'",
+          "context": "\\texttt{V009-P13/s2}: vendor 9, product 13, second version). A private trace in the"
+        },
+        {
+          "level": "review",
+          "where": "README.md",
+          "what": "hand-typed number '3'",
+          "context": "e numbers the paper uses. ## Run in 3 commands (for judges) You need Python"
+        },
+        {
+          "level": "review",
+          "where": "README.md",
+          "what": "hand-typed number '20'",
+          "context": "er data, add : it also reads the first 20 models of the public ledger and downloa"
+        },
+        {
+          "level": "review",
+          "where": "README.md",
+          "what": "hand-typed number '24'",
+          "context": "ve come from one full run. A second run 24 hours later and the comparison betwee"
+        }
+      ]
+    },
+    "fresh": {
+      "status": "pass",
+      "material": 0,
+      "review": 0,
+      "info": 0,
+      "items": []
+    },
+    "anonymity": {
+      "status": "pass",
+      "material": 0,
+      "review": 2,
+      "info": 0,
+      "items": [
+        {
+          "level": "review",
+          "where": "63 files",
+          "what": "accepted alias-map term (data/redteam.json)",
+          "term": "140bedbf9c3f"
+        },
+        {
+          "level": "review",
+          "where": "2 files",
+          "what": "accepted alias-map term (data/redteam.json)",
+          "term": "3aeb00246038"
+        }
+      ]
+    },
+    "links": {
+      "status": "pass",
+      "material": 0,
+      "review": 0,
+      "info": 0,
+      "items": []
+    },
+    "wording": {
+      "status": "pass",
+      "material": 0,
+      "review": 2,
+      "info": 0,
+      "items": [
+        {
+          "level": "review",
+          "where": ".pagar/baseline.json",
+          "what": "tool-use label: 'claude'",
+          "context": "/**\", \"**/.agents/**\", \"**/.claude/skills/**\", \"research/**\","
+        },
+        {
+          "level": "review",
+          "where": "paper/main.tex",
+          "what": "loaded wording about vendors: 'sloppy'",
+          "context": "ter{printfolios=true} \\AtBeginDocument{\\sloppy} \\begin{document} \\title{DCLWatch: Co"
+        }
+      ]
+    },
+    "limits": {
+      "status": "pass",
+      "material": 0,
+      "review": 0,
+      "info": 0,
+      "items": []
+    }
+  },
+  "open_material": 0
+}

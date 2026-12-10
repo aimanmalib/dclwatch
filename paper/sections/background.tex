@@ -23,7 +23,7 @@ categories it is specification and protocol analysis (the ledger and header form
 analysis (what vendors actually publish and host) and continuous vulnerability monitoring (repeated runs).
 
 \paragraph{Threat model.}
-We consider two sources of harm. The first is a \emph{careless publisher}: a vendor that writes a wrong digest or size,
+We consider two sources of harm. The first is a \emph{publishing error}: a vendor writes a wrong digest or size,
 forgets to update a header field, ships an image built with test identities, or marks a version invalid without
 withdrawing its file. The second is an \emph{attacker on the distribution path} who controls the content at an
 \fld{otaUrl}: a compromised storage bucket or CDN account, an expired domain re-registered, or a network position on a

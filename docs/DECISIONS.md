@@ -119,3 +119,12 @@ Short record of design decisions. Each entry states the decision and the reason.
   measured length and the SHA-256 of the uploaded file. `docs/gen_readme.py` writes the README link row (video first,
   "▶︎ Demo video (3 min 48 s)") and the form's video row from it; without a URL the row falls back to the demo report.
   A local test compares length and hash with the render record when it exists; a new upload means editing one file.
+- **D20 — Red-team pass is a script, rerun after every change to the material.** `docs/redteam.py` checks what a judge
+  reads: hand-typed numbers in the paper and README (everything else comes from `results/`), artifact freshness (PDFs
+  not older than their sources, generators without drift, the published video and captions equal to the committed
+  hash and file), vendor anonymity against the private alias map across every tracked file, PDF text, slide text and
+  the caption file, relative links and anchors, loaded wording about vendors and tool-use labels, and the presence of
+  limits and ethics. Accepted exceptions live in `data/redteam.json`, each with a reason; alias-map terms are stored
+  there only as truncated hashes. The first pass replaced two judgemental adjectives in the threat model with neutral
+  terms and replaced three test strings that happened to match real vendor names with synthetic ones. External links
+  are counted, not fetched, until the repository is public.

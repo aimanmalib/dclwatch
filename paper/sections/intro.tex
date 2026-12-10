@@ -12,7 +12,7 @@ certification accounts when certification completes.
 
 For providers that use this path the ledger is part of the trust base of every update: it is where they learn
 what file they should receive. That makes its consistency a security property. If the recorded digest is missing or
-written in the wrong encoding, a careful provider must refuse a legitimate update and a careless one checks nothing.
+written in the wrong encoding, a strict provider must refuse a legitimate update and a lenient one checks nothing.
 If a version is marked invalid but its file is still served, a provider with a stale view can install it. If the image
 header names a different product or a test vendor, the device has to catch what the ledger let through. None of these
 needs an attacker to exist; each widens what an attacker who controls a download host can do.

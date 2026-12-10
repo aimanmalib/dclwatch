@@ -17,7 +17,7 @@ class Aliases(unittest.TestCase):
 
     def test_stable_across_reload(self):
         a = AliasMap(self.path)
-        self.assertEqual(a.vendor(65521, "Alpha"), "V001")
+        self.assertEqual(a.vendor(65521, "Zorvex"), "V001")
         self.assertEqual(a.vendor(65522), "V002")
         self.assertEqual(a.product(65521, 7), "V001-P01")
         self.assertEqual(a.product(65521, 8), "V001-P02")
@@ -28,11 +28,11 @@ class Aliases(unittest.TestCase):
         self.assertEqual(b.vendor(65522), "V002")
         self.assertEqual(b.product(65521, 8), "V001-P02")
         self.assertEqual(b.vendor(65523), "V003")
-        self.assertEqual(b.secrets(), {"Alpha", "ota.example.test"})
+        self.assertEqual(b.secrets(), {"Zorvex", "ota.example.test"})
 
     def test_file_shape_and_private_mode(self):
         a = AliasMap(self.path)
-        a.vendor(65521, "Alpha")
+        a.vendor(65521, "Zorvex")
         a.host(65521, "h.test")
         a.save()
         data = json.loads(self.path.read_text())

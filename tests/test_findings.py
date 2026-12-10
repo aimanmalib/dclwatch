@@ -133,9 +133,9 @@ class CachedRun(unittest.TestCase):
         # regression: a 4-letter vendor name that is part of "NONE-FOUND" or a check title refused every findings file
         data = {"labels": ["NONE-FOUND"], "checks": {"D1": {"title": "OTA URL reachability and transport"}},
                 "by_reason": {"NONE-FOUND:reachable": 1}}
-        self.assertEqual(summary.leaks(data, {"None", "habi"}), ["None", "habi"])
-        self.assertEqual(summary.leaks(data, {"None", "habi"}, findings.vocabulary(), keys=True), [])
-        self.assertEqual(summary.leaks({"x": "habitat"}, {"habi"}, findings.vocabulary()), ["habi"])
+        self.assertEqual(summary.leaks(data, {"None", "ilit"}), ["None", "ilit"])
+        self.assertEqual(summary.leaks(data, {"None", "ilit"}, findings.vocabulary(), keys=True), [])
+        self.assertEqual(summary.leaks({"x": "debilitate"}, {"ilit"}, findings.vocabulary()), ["ilit"])
 
     def test_report_markdown_in_both_languages(self):
         self.cli("check", "--run", "1", "-o", str(self.out))

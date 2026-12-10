@@ -1,0 +1,52 @@
+{
+  "min_term_length": 4,
+  "anonymity": [
+    {
+      "term": "140bedbf9c3f",
+      "reason": "one ledger vendor record carries a placeholder name that is also the Python constant None"
+    },
+    {
+      "term": "3aeb00246038",
+      "reason": "a general code host that several vendors use for OTA files; cited only as owner/repo of open-source projects"
+    }
+  ],
+  "numbers": [
+    {
+      "where": "paper/sections/design.tex",
+      "literal": "9,",
+      "reason": "explains the alias V009-P13/s2 printed next to it"
+    },
+    {
+      "where": "paper/sections/design.tex",
+      "literal": "13,",
+      "reason": "explains the alias V009-P13/s2 printed next to it"
+    },
+    {
+      "where": "README.md",
+      "literal": "3",
+      "reason": "section title; the section shows exactly three commands"
+    },
+    {
+      "where": "README.md",
+      "literal": "20",
+      "reason": "repeats the argument of the --live 20 example on the same line"
+    },
+    {
+      "where": "README.md",
+      "literal": "24",
+      "reason": "the planned interval between runs (design constant, not a measurement)"
+    }
+  ],
+  "wording": [
+    {
+      "where": "paper/main.tex",
+      "phrase": "sloppy",
+      "reason": "the LaTeX line-breaking command \\sloppy, not prose"
+    },
+    {
+      "where": ".pagar/baseline.json",
+      "phrase": "claude",
+      "reason": "an exclusion glob of the repository size checker, not a label on the work"
+    }
+  ]
+}
