@@ -1,0 +1,44 @@
+{
+  "_comment": "Check catalogue. Code reads ids, classes and labels from here; edit this file to rename or re-label a check.",
+  "taxonomy_source": "https://docs.google.com/document/d/1zkFsbM5YDCZ058SIRBHKXqxlLd_yzl20QCciHur_C1M",
+  "labels": {
+    "CONFIRMED": "Direct, deterministic evidence: the artifact or ledger record itself shows the problem.",
+    "NEEDS-REVIEW": "Heuristic evidence: a person has to confirm whether it is a real problem.",
+    "UNVERIFIABLE": "The evidence cannot be obtained (download failed, unknown format, encrypted payload).",
+    "NONE-FOUND": "The check ran and found no evidence of the problem."
+  },
+  "classes": {
+    "insecure-update": "insecure firmware update mechanisms",
+    "spec-impl": "specification–implementation inconsistencies",
+    "default-creds": "hard-coded or default credentials",
+    "vulnerable-deps": "known vulnerable software dependencies"
+  },
+  "checks": [
+    {"id": "D1", "title": "OTA URL reachability and transport", "class": "insecure-update", "label": "CONFIRMED", "layer": "transport",
+     "description": "The ledger otaUrl is fetched: HTTP status, redirects, TLS validity and plain http: scheme are recorded."},
+    {"id": "D2", "title": "Image size differs from ledger otaFileSize", "class": "insecure-update", "label": "CONFIRMED", "layer": "ledger",
+     "description": "Downloaded byte count is compared with the otaFileSize field of the ModelVersion record."},
+    {"id": "D3", "title": "Image digest differs from ledger otaChecksum, or checksum missing", "class": "insecure-update", "label": "CONFIRMED", "layer": "ledger",
+     "description": "SHA-256 of the downloaded file (base64) is compared with otaChecksum / otaChecksumType; a record with otaUrl but no checksum is reported."},
+    {"id": "D4", "title": "Malformed OTA header", "class": "spec-impl", "label": "CONFIRMED", "layer": "header",
+     "description": "File identifier 0x1BEEF11E, header size and TLV structure of the Matter OTA image header."},
+    {"id": "D5", "title": "Header identity differs from ledger", "class": "spec-impl", "label": "CONFIRMED", "layer": "header",
+     "description": "Vendor ID, product ID, software version and version string in the header versus the ledger record."},
+    {"id": "D6", "title": "Header payload digest differs from payload", "class": "insecure-update", "label": "CONFIRMED", "layer": "header",
+     "description": "The image digest declared in the header (type + value) is recomputed over the payload."},
+    {"id": "D7", "title": "Applicable version range differs from ledger", "class": "spec-impl", "label": "CONFIRMED", "layer": "header",
+     "description": "Header min/max applicable software version versus minApplicableSoftwareVersion / maxApplicableSoftwareVersion in the ledger."},
+    {"id": "D8", "title": "Version marked invalid but still served", "class": "insecure-update", "label": "CONFIRMED", "risk_label": "NEEDS-REVIEW", "layer": "ledger",
+     "description": "softwareVersionValid is false while the URL still serves the same artifact; whether a device can receive it depends on the OTA provider, so the risk is NEEDS-REVIEW."},
+    {"id": "D9", "title": "Served version without compliance record, or revoked", "class": "spec-impl", "label": "CONFIRMED", "layer": "ledger",
+     "description": "A served software version that has no compliance-info record, or whose compliance status is revoked."},
+    {"id": "D10", "title": "Payload class: plaintext, compressed or encrypted", "class": null, "label": "UNVERIFIABLE", "layer": "payload",
+     "description": "Magic bytes and byte entropy classify the payload; an encrypted payload makes D11-D13 UNVERIFIABLE."},
+    {"id": "D11", "title": "CSA test certificate or key in plaintext payload", "class": "default-creds", "label": "CONFIRMED", "layer": "payload",
+     "description": "SHA-256 fingerprints of the public Matter test attestation certificates and keys are searched in the payload."},
+    {"id": "D12", "title": "Default test passcode and discriminator", "class": "default-creds", "label": "NEEDS-REVIEW", "layer": "payload",
+     "description": "The test setup passcode 20202021 near the test discriminator 3840 in the payload."},
+    {"id": "D13", "title": "Old Matter SDK / mbedTLS version with known CVEs", "class": "vulnerable-deps", "label": "NEEDS-REVIEW", "layer": "payload",
+     "description": "Version strings of embedded libraries matched against a list of releases with published CVEs."}
+  ]
+}

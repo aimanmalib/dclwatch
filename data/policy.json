@@ -1,0 +1,35 @@
+{
+  "_comment": "Request policy and thresholds. Code reads every value from here; change behaviour by editing this file.",
+  "user_agent": "DCLWatch/0.1 (research)",
+  "dcl": {
+    "base_url": "https://on.dcl.csa-iot.org",
+    "max_requests_per_second": 2,
+    "page_limit": 100,
+    "timeout_seconds": 30,
+    "retries": 4,
+    "backoff_seconds": 2,
+    "source": "https://github.com/zigbee-alliance/distributed-compliance-ledger"
+  },
+  "vendor_hosts": {
+    "max_requests_per_second_per_host": 1,
+    "max_image_bytes": 20971520,
+    "timeout_seconds": 60,
+    "max_redirects": 5,
+    "respect_robots_txt": true,
+    "methods": ["GET"]
+  },
+  "cache": {
+    "default_dir": "~/.cache/dclwatch",
+    "max_bytes": 2147483648,
+    "min_free_disk_bytes": 21474836480
+  },
+  "ota_header": {
+    "file_identifier": "0x1BEEF11E",
+    "source": "https://github.com/project-chip/connectedhomeip/blob/master/src/app/ota_image_tool.py"
+  },
+  "payload": {
+    "_comment": "Thresholds for D10-D13 are filled in when those checks are implemented.",
+    "entropy_encrypted_min": null,
+    "entropy_compressed_min": null
+  }
+}

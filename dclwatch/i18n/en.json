@@ -1,0 +1,21 @@
+{
+  "cli.description": "Verify Matter OTA software images against their Distributed Compliance Ledger (DCL) records.",
+  "cli.lang_help": "language for messages and reports (default: en)",
+  "cli.version_help": "show the version and exit",
+  "cli.cache_help": "working cache directory for ledger JSON and downloaded images (default from data/policy.json)",
+  "cli.crawl_help": "read models, software versions and compliance records from the DCL into the cache",
+  "cli.run_help": "run number (1, 2, ...); each run keeps its own ledger snapshot",
+  "cli.limit_help": "process at most this many models (for quick tests)",
+  "cli.dry_run_help": "print the planned requests without using the network",
+  "cli.fetch_help": "download every OTA image URL listed in a run's ledger snapshot (GET only, rate-limited)",
+  "cli.check_help": "run checks D1-D13 on a run and write findings as JSON",
+  "cli.output_help": "output file (default: standard output)",
+  "cli.report_help": "render a findings file as Markdown or JSON",
+  "cli.report_input_help": "findings JSON produced by 'dclwatch check'",
+  "cli.report_format_help": "report format",
+  "cli.diff_help": "compare two runs: new versions, dead URLs, changed flags, checksums and findings",
+  "cli.diff_old_help": "earlier run number",
+  "cli.diff_new_help": "later run number",
+  "cli.not_ready": "'{command}' is not available in this build yet.",
+  "cli.bad_run": "run number must be 1 or greater (got {run})."
+}

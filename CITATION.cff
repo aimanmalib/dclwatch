@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use DCLWatch, please cite it as below."
+title: "DCLWatch: Continuous Verification of Matter OTA Images Against the Distributed Compliance Ledger"
+type: software
+authors:
+  - name: "The DCLWatch authors"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-11
+keywords:
+  - Matter
+  - OTA software update
+  - Distributed Compliance Ledger
+  - IoT security
+  - software supply chain

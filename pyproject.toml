@@ -1,0 +1,34 @@
+[project]
+name = "dclwatch"
+version = "0.1.0"
+description = "Verify Matter OTA software images against their Distributed Compliance Ledger (DCL) records."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "DCLWatch authors" }]
+keywords = ["matter", "ota", "dcl", "iot", "firmware", "supply-chain", "csa"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
+# The checker itself uses the standard library only; optional extras are added when a check needs them.
+dependencies = []
+
+[project.scripts]
+dclwatch = "dclwatch.cli:main"
+
+[dependency-groups]
+dev = ["python-pptx>=1.0"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dclwatch"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The check catalogue and request policy the package reads at run time, so `pip install` from git works outside a checkout.
+"data" = "dclwatch/data"

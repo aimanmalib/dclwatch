@@ -1,0 +1,21 @@
+{
+  "cli.description": "Sahkan imej perisian OTA Matter lawan rekod Distributed Compliance Ledger (DCL).",
+  "cli.lang_help": "bahasa mesej dan laporan (lalai: en)",
+  "cli.version_help": "papar versi dan keluar",
+  "cli.cache_help": "folder cache kerja untuk JSON lejar dan imej yang dimuat turun (lalai dari data/policy.json)",
+  "cli.crawl_help": "baca model, versi perisian dan rekod pematuhan dari DCL ke dalam cache",
+  "cli.run_help": "nombor larian (1, 2, ...); setiap larian menyimpan salinan lejarnya sendiri",
+  "cli.limit_help": "proses paling banyak sebilangan model ini (untuk ujian pantas)",
+  "cli.dry_run_help": "cetak permintaan yang dirancang tanpa menggunakan rangkaian",
+  "cli.fetch_help": "muat turun setiap URL imej OTA yang disenaraikan dalam salinan lejar larian (GET sahaja, kadar dihadkan)",
+  "cli.check_help": "jalankan semakan D1-D13 atas satu larian dan tulis dapatan sebagai JSON",
+  "cli.output_help": "fail keluaran (lalai: output piawai)",
+  "cli.report_help": "papar fail dapatan sebagai Markdown atau JSON",
+  "cli.report_input_help": "JSON dapatan yang dihasilkan oleh 'dclwatch check'",
+  "cli.report_format_help": "format laporan",
+  "cli.diff_help": "banding dua larian: versi baharu, URL mati, bendera berubah, checksum dan dapatan",
+  "cli.diff_old_help": "nombor larian terdahulu",
+  "cli.diff_new_help": "nombor larian terkemudian",
+  "cli.not_ready": "'{command}' belum tersedia dalam binaan ini.",
+  "cli.bad_run": "nombor larian mesti 1 atau lebih (diberi {run})."
+}
