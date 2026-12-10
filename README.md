@@ -9,7 +9,7 @@
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
 <!-- hero:start -->
-In one full run over all 5,687 models in the Distributed Compliance Ledger, 220 of 449 OTA entries (49%) from 36 vendors carry at least one confirmed defect. 45 software versions the vendor marked invalid are still served unchanged.
+In one full run over all 5,687 models in the Distributed Compliance Ledger, 224 of 449 OTA entries (50%) from 36 vendors carry at least one confirmed defect. 45 software versions the vendor marked invalid are still served unchanged.
 <!-- hero:end -->
 
 <p align="center"><img src="docs/images/harness-run.png" width="640" alt="Terminal: the pipeline harness run.sh quick on a fresh clone flags every sample case as expected and exits 0"> <img src="docs/images/report-d8.png" width="640" alt="The Markdown report written by that run, at check D8: an image marked invalid in the ledger that is still served"></p>
@@ -33,11 +33,13 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | --- | --- |
 | Ledger read (run of 2026-12-10 00:37 UTC, 105 min) | 5,687 of 5,687 models, 6,307 software versions, 449 OTA entries from 56 vendors |
 | OTA images downloaded | 399 of 442 unique URLs (90.3%) on 71 hosts; 13 excluded by `robots.txt`, 14 over 20 MiB, 16 HTTP errors |
-| Entries with at least one confirmed defect | 220 (49%) from 36 of 56 vendors |
+| Entries with at least one confirmed defect | 224 (50%) from 36 of 56 vendors |
 | Ledger checksum missing, hex instead of base64, or wrong (D3) | 28 |
 | Header vendor, product or version differs from the ledger (D5) | 47, of which 13 carry a test vendor ID |
 | Marked invalid in the ledger, same image still served (D8) | 45 |
 | Served version with no compliance record (D9) | 132 |
+| Plaintext images that ship the SDK's public development attestation private key (D11) | 16 of 87 plaintext entries, from 5 vendors |
+| Default test passcode next to the default discriminator (D12, needs review) | 8 |
 | Encrypted payloads (content checks report UNVERIFIABLE) | 302 of 393 |
 | Synthetic benchmark | 190 images (160 with a seeded defect, 30 clean controls), 16 defect types: precision and recall 1.0 for all 9 checks, control false-positive rate 0.0 |
 | Reference OTA image tool, which does not read the ledger | sees 3 of 16 defect types |
@@ -81,7 +83,7 @@ vendor, product and version as the record, and is a version the vendor withdrew 
 | `dclwatch crawl --run N` | read models, software versions and compliance records from the DCL into the cache |
 | `dclwatch fetch --run N` | download every OTA URL in that snapshot (GET only, rate-limited, size-capped) |
 | `dclwatch summary --run N` | write the anonymised coverage and timing summary |
-| `dclwatch check --run N` | run checks D1 to D10 and write anonymised findings as JSON |
+| `dclwatch check --run N` | run checks D1 to D13 and write anonymised findings as JSON |
 | `dclwatch report FILE` | render findings as Markdown or JSON, in English or Malay (`--lang ms`) |
 | `python -m bench.run` | synthetic benchmark: precision and recall per check, and the reference-tool baseline |
 
@@ -120,6 +122,9 @@ Images are read and hashed only; their content is never executed. A file in an u
 | D8 | Version marked invalid but still served | insecure firmware update mechanisms | 45 | 2 | 0 | 402 |
 | D9 | Served version without compliance record, or revoked | specification–implementation inconsistencies | 132 | 0 | 13 | 304 |
 | D10 | Payload class: plaintext, compressed or encrypted | (payload class only) | 0 | 0 | 362 | 87 |
+| D11 | CSA test certificate or key in plaintext payload | hard-coded or default credentials | 16 | 0 | 362 | 71 |
+| D12 | Default test passcode and discriminator | hard-coded or default credentials | 0 | 8 | 362 | 79 |
+| D13 | Old Matter SDK / mbedTLS version with known CVEs | known vulnerable software dependencies | 0 | 0 | 362 | 87 |
 <!-- checks:end -->
 
 Entries counted per check over the full run (one OTA entry is one software version with an OTA URL).
@@ -150,7 +155,7 @@ complete ledger run (hours, polite limits). `bash paper/build.sh` rebuilds the P
 
 [`safeiot/`](safeiot/) has the same shape as the Track 1 pipeline (`systemsecurity-uiuc/safeiot-vuln-pipeline`):
 `1_analysis_object` (the ledger and its images), `2_preprocess` (crawl and polite fetch), `3_security_analysis`
-(checks D1 to D10), `4_analysis_output` (anonymised findings and reports) and `pipeline_harness/dclwatch/run.sh`.
+(checks D1 to D13), `4_analysis_output` (anonymised findings and reports) and `pipeline_harness/dclwatch/run.sh`.
 Each stage folder can be copied into a clone of the pipeline repository as it is; set `DCLWATCH_REPO` to a checkout.
 
 ## Adding a check or a data source
@@ -177,8 +182,9 @@ A new ledger source (another DCL network) is a base URL in `data/policy.json`; t
   product may be certified. D8 states what is served; the risk depends on the OTA provider.
 - **Benchmark.** The seeded defects come from the same specification as the checks, so the benchmark shows that each
   check is wired correctly, not that the list of checks is complete.
-- **Payload scan.** Checks D11 to D13 (test credentials, default passcode, old SDK versions in plaintext payloads)
-  are in the catalogue but are not part of the results above.
+- **Payload scan.** D11 to D13 read only plaintext payloads. D11 states what an image carries, not whether a device
+  uses the key; D12 flags a compiled-in constant. D13 found no library version strings in the readable images, so its
+  `NONE-FOUND` does not mean the libraries are current.
 
 ## Ethics
 
@@ -232,6 +238,9 @@ Distributed Compliance Ledger*, SafeIoT Hackathon 2026, Track 1.
 
 - The benchmark baseline runs `src/app/ota_image_tool.py` from `project-chip/connectedhomeip` (Apache License 2.0) at
   a pinned commit, downloaded into the cache at run time; it is not vendored here.
+- `data/test_credentials.json` lists SHA-256 fingerprints, needle hashes and 8-byte prefixes of the public test and
+  development attestation credentials in `project-chip/connectedhomeip` (Apache License 2.0) at the same commit; the
+  credentials themselves are not copied here.
 - The paper uses the ACM `acmart` class; the slides use the official SafeIoT Hackathon slide template.
 - The ledger data belongs to the Connectivity Standards Alliance and is read through its public interface; only
   anonymised aggregates are committed.

@@ -1,4 +1,4 @@
-"""Run D1-D10 over a cached run and write the anonymised findings file (``results/run<n>_findings.json``).
+"""Run D1-D13 over a cached run and write the anonymised findings file (``results/run<n>_findings.json``).
 
 The public file holds counts per check, label and reason, plus a few example entries per label named by alias only
 (``V001-P01/s2`` = vendor V001, its product P01, the 2nd software version of that product in the run's ledger, in
@@ -13,7 +13,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from dclwatch import __version__, checks, config, dcl
+from dclwatch import __version__, checks, config, dcl, testcreds
 from dclwatch.anon import AliasMap
 from dclwatch.fetch import url_key
 from dclwatch.summary import leaks
@@ -84,8 +84,42 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
         "payload_share_range": share_ranges(shares, float(config.policy()["payload"]["encrypted_random_share_min"])),
         "alias_format": "V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger",
         "concentration": concentration(trace),
+        "payload_scan": payload_scan(trace),
     }
     return public, trace, aliases
+
+
+def payload_scan(trace: list[dict]) -> dict:
+    """What D11-D13 saw inside plaintext payloads: entries and distinct images scanned, which public test credentials
+    matched (catalogue file names), D12 distances and D13 library versions. Public facts only; no aliases."""
+    rows = [row for row in trace if (row.get("payload") or {}).get("scan") is not None]
+    images = {row["image"] for row in rows}
+    creds: Counter = Counter()
+    kinds: Counter = Counter()
+    distances: list[int] = []
+    versions: dict[tuple, dict] = {}
+    for row in rows:
+        scan = row["payload"]["scan"]
+        for m in scan["D11"].get("matches", []):
+            creds[m["name"]] += 1
+            kinds[m["kind"]] += 1
+        if "distance_bytes" in scan["D12"]:
+            distances.append(int(scan["D12"]["distance_bytes"]))
+        for v in scan["D13"].get("versions", []):
+            rec = versions.setdefault((v["library"], v["version"]), {**v, "entries": 0})
+            rec["entries"] += 1
+    labels = {cid: dict(Counter(row["results"][cid]["label"] for row in rows)) for cid in ("D11", "D12", "D13")}
+    return {
+        "scope": "OTA entries whose payload D10 classed as plaintext; other entries are UNVERIFIABLE for D11-D13",
+        "entries_scanned": len(rows), "images_scanned": len(images),
+        "credential_catalogue_files": len(testcreds.load()["files"]),
+        "max_distance_bytes": int(config.policy()["payload_scan"]["max_distance_bytes"]),
+        "labels_on_scanned": labels,
+        "D11_credentials": dict(sorted(creds.items())), "D11_kinds": dict(sorted(kinds.items())),
+        "D12_distance_bytes": {"entries": len(distances), "min": min(distances), "max": max(distances)} if distances else
+                              {"entries": 0},
+        "D13_versions": sorted(versions.values(), key=lambda v: (v["library"], v["version"])),
+    }
 
 
 def concentration(trace: list[dict]) -> dict:
@@ -131,12 +165,14 @@ def _alias_order(alias: str) -> tuple:
 
 
 def vocabulary() -> tuple[str, ...]:
-    """The tool's own fixed phrases that appear in a findings file (labels, check titles and classes)."""
+    """The tool's own fixed phrases that appear in a findings file (labels, check titles and classes, and the file names
+    of the public test credentials D11 reports)."""
     cat = config.load("checks")
-    return (*LABELS, *(c["title"] for c in cat["checks"]), *cat["classes"].values(), *cat["classes"])
+    creds = tuple(f["name"].rsplit("/", 1)[-1] for f in testcreds.load()["files"])
+    return (*LABELS, *(c["title"] for c in cat["checks"]), *cat["classes"].values(), *cat["classes"], *creds)
 
 
-def write(run_dir: Path, run: int, cache: Path, output: Path) -> Path:
+def write(run_dir: Path, run: int, cache: Path, output: Path, payload_output: Path | None = None) -> Path:
     public, trace, aliases = build(run_dir, run, cache)
     bad = leaks(public, aliases.secrets(), vocabulary=vocabulary(), keys=True)
     if bad:
@@ -146,4 +182,8 @@ def write(run_dir: Path, run: int, cache: Path, output: Path) -> Path:
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(public, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if payload_output:
+        Path(payload_output).write_text(json.dumps({"run": run, **public["payload_scan"], "checks": {
+            cid: public["checks"][cid] for cid in ("D10", "D11", "D12", "D13") if cid in public["checks"]}},
+            indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return output

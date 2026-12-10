@@ -1,7 +1,7 @@
 # DCLWatch pitch video: narration script
 
 Built by `slides/build_slides.py` from `slides/content.json`; numbers come from `results/`.
-Estimated length at 150 words per minute: **3:52** (limit 4:30).
+Estimated length at 150 words per minute: **3:59** (limit 4:30).
 
 ## 0:00 Slide 1: title (~11 s)
 
@@ -43,33 +43,33 @@ Then we ran it on the whole production ledger: 5,687 of 5,687 models, 6,307 soft
 
 *Visual: slide: SAFE-IoT — Light Content*
 
-220 of 449 OTA entries, 49 percent, from 36 of 56 vendors, carry at least one confirmed defect. Vendors are anonymised; the mapping never leaves the measuring machine.
+224 of 449 OTA entries, 50 percent, from 36 of 56 vendors, carry at least one confirmed defect. Vendors are anonymised; the mapping never leaves the measuring machine.
 
-## 2:10 Slide 7: examples (~24 s)
+## 2:10 Slide 7: examples (~31 s)
 
 *Visual: slide: SAFE-IoT — Two Column*
 
-The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 13 images carry a test vendor ID. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.
+The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 16 plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.
 
-## 2:34 Slide 8: baseline (~23 s)
+## 2:41 Slide 8: baseline (~23 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 
 To test the wiring we built 190 synthetic images with the Matter SDK's own tool and planted 16 kinds of defect. DCLWatch finds all of them with no false positives on clean controls. The SDK tool alone sees 3 kinds; the other 13 only show up when the image is compared with the ledger.
 
-## 2:57 Slide 9: continuous (~18 s)
+## 3:04 Slide 9: continuous (~18 s)
 
 *Visual: slide: SAFE-IoT — Light Content*
 
 One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least 24 hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear.
 
-## 3:15 Slide 10: limits (~25 s)
+## 3:22 Slide 10: limits (~25 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 
 The limits are stated plainly. 302 of 393 payloads are encrypted, so content checks say unverifiable. We do not verify vendor signatures, and we measure from one vantage point. DCLWatch reads only public data, sends only GET requests, touches no device and never runs image content. Per-vendor results will go to the vendors and the Alliance after the event.
 
-## 3:40 Slide 11: close (~12 s)
+## 3:47 Slide 11: close (~12 s)
 
 *Visual: slide: SAFE-IoT — Section Divider*
 

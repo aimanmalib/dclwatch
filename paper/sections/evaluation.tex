@@ -69,6 +69,17 @@ Of \nPayloadClassified{} classified payloads, \nPayloadEncrypted{} are encrypted
 is bimodal but the gap is narrow: plaintext images reach \nSharePlainMax{} and encrypted ones start at \nShareEncMin{},
 against a threshold of \nShareThreshold{} (margins \nSharePlainMargin{} and \nShareEncMargin{}).
 
+\paragraph{Payload scans (D11--D13).}
+D11 is \CONF for \nDElevenConf{} of the \nScanEntries{} plaintext entries (\nScanImages{} distinct images) from
+\nDElevenVendors{} vendors: each carries the private key, the certificate and the intermediate (PAI) certificate of one
+of the SDK's public \emph{development} device attestation credentials (\nScanCredentialFiles{} distinct catalogue files over all images).
+Anyone can sign an attestation with such a key, so a device that uses it cannot prove it is genuine; an image that only
+links the SDK's example credential provider without using it would look the same in the file, which is why the label
+states what the image carries, not what a device does. D12 is \REV for \nDTwelveRev{} entries (passcode and
+discriminator \nScanDistanceMin--\nScanDistanceMax{}~bytes apart); \nDTwelveNoneFoundPasscodeOnly{} more contain the
+default passcode with no discriminator nearby. D13 found \nScanVersionStrings{} library version strings: the readable
+images do not embed the version text of mbedTLS or the SDK, so \NONE here does not show that the libraries are current.
+
 \paragraph{Unverifiable and review cases.}
 Every \UNV count is explained by a reason: robots exclusion, the size limit, HTTP errors, or a URL that answers with
 an HTML page instead of a file (which D4 does not call a defect, because the served file is not the published one).

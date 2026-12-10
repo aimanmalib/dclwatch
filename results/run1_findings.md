@@ -14,6 +14,9 @@
 | D8 Version marked invalid but still served | insecure firmware update mechanisms | 45 | 2 | 0 | 402 |
 | D9 Served version without compliance record, or revoked | specification–implementation inconsistencies | 132 | 0 | 13 | 304 |
 | D10 Payload class: plaintext, compressed or encrypted | — | 0 | 0 | 362 | 87 |
+| D11 CSA test certificate or key in plaintext payload | hard-coded or default credentials | 16 | 0 | 362 | 71 |
+| D12 Default test passcode and discriminator | hard-coded or default credentials | 0 | 8 | 362 | 79 |
+| D13 Old Matter SDK / mbedTLS version with known CVEs | known vulnerable software dependencies | 0 | 0 | 362 | 87 |
 
 Labels:
 
@@ -169,6 +172,55 @@ Examples (UNVERIFIABLE): `V004-P01/s2`, `V004-P03/s1`, `V007-P01/s1`, `V073-P01/
 | Label | Reason | Entries |
 |---|---|---:|
 | NONE-FOUND | `plaintext` | 87 |
+| UNVERIFIABLE | `compressed_xz` | 4 |
+| UNVERIFIABLE | `encrypted` | 302 |
+| UNVERIFIABLE | `no_valid_header` | 13 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 16 |
+| UNVERIFIABLE | `not_downloaded_robots_disallowed` | 13 |
+| UNVERIFIABLE | `not_downloaded_too_large` | 14 |
+
+Examples (UNVERIFIABLE): `V004-P01/s2`, `V004-P03/s1`, `V005-P01/s2`, `V005-P01/s3`, `V005-P01/s4`
+
+## D11 — CSA test certificate or key in plaintext payload
+
+| Label | Reason | Entries |
+|---|---|---:|
+| CONFIRMED | `test_private_key` | 16 |
+| NONE-FOUND | `no_test_credential` | 71 |
+| UNVERIFIABLE | `compressed_xz` | 4 |
+| UNVERIFIABLE | `encrypted` | 302 |
+| UNVERIFIABLE | `no_valid_header` | 13 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 16 |
+| UNVERIFIABLE | `not_downloaded_robots_disallowed` | 13 |
+| UNVERIFIABLE | `not_downloaded_too_large` | 14 |
+
+Examples (CONFIRMED): `V006-P12/s1`, `V006-P12/s2`, `V020-P03/s2`, `V020-P03/s3`, `V020-P04/s1`
+
+Examples (UNVERIFIABLE): `V004-P01/s2`, `V004-P03/s1`, `V005-P01/s2`, `V005-P01/s3`, `V005-P01/s4`
+
+## D12 — Default test passcode and discriminator
+
+| Label | Reason | Entries |
+|---|---|---:|
+| NEEDS-REVIEW | `passcode_near_discriminator` | 8 |
+| NONE-FOUND | `no_default_passcode` | 57 |
+| NONE-FOUND | `passcode_only` | 22 |
+| UNVERIFIABLE | `compressed_xz` | 4 |
+| UNVERIFIABLE | `encrypted` | 302 |
+| UNVERIFIABLE | `no_valid_header` | 13 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 16 |
+| UNVERIFIABLE | `not_downloaded_robots_disallowed` | 13 |
+| UNVERIFIABLE | `not_downloaded_too_large` | 14 |
+
+Examples (NEEDS-REVIEW): `V020-P05/s4`, `V101-P01/s1`, `V101-P01/s2`, `V101-P02/s1`, `V101-P02/s2`
+
+Examples (UNVERIFIABLE): `V004-P01/s2`, `V004-P03/s1`, `V005-P01/s2`, `V005-P01/s3`, `V005-P01/s4`
+
+## D13 — Old Matter SDK / mbedTLS version with known CVEs
+
+| Label | Reason | Entries |
+|---|---|---:|
+| NONE-FOUND | `no_version_string` | 87 |
 | UNVERIFIABLE | `compressed_xz` | 4 |
 | UNVERIFIABLE | `encrypted` | 302 |
 | UNVERIFIABLE | `no_valid_header` | 13 |

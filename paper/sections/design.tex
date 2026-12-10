@@ -9,7 +9,7 @@
 \node[box] (crawl) {crawl\\ledger};
 \node[box, right=of crawl] (fetch) {fetch\\images};
 \node[box, right=of fetch] (parse) {parse\\header};
-\node[box, right=of parse] (check) {checks\\D1--D10};
+\node[box, right=of parse] (check) {checks\\D1--D13};
 \node[box, right=of check] (rep) {report\\JSON/MD};
 \draw[arr] (crawl) -- (fetch); \draw[arr] (fetch) -- (parse); \draw[arr] (parse) -- (check); \draw[arr] (check) -- (rep);
 \node[below=1.5mm of crawl, text width=13mm] {\tiny SafeIoT 1\\object};
@@ -61,9 +61,11 @@ check is a catalogue entry plus one function that returns a label and reason for
 every reason the code can emit, and a test fails when one is missing.
 
 \paragraph{Payload scans behind D10.}
-D11 (CSA test attestation certificates or keys in a plaintext payload), D12 (the default test passcode and
-discriminator close together) and D13 (old SDK or TLS library version strings with known CVEs) are catalogued with
-their labels; they only make sense on payloads D10 classifies as plaintext, and are \UNV on encrypted ones.
+On payloads D10 classifies as plaintext (\UNV otherwise), D11 searches the \nCredFiles{} public test and development
+attestation certificates, keys and declarations of the SDK (pinned commit) byte for byte: the repository stores only an
+8-byte prefix and a SHA-256 per needle, and a prefix hit is confirmed by hashing the full window. D12 flags the default
+test passcode within \nScanMaxDistance{}~bytes of the default discriminator, or the manual pairing code encoding both
+(\REV: a compiled-in constant need not be used). D13 matches library version strings against CVE ranges from NVD.
 
 \paragraph{Outputs and privacy.}
 \texttt{dclwatch check} writes a findings file with counts per check, label and reason, the spread over vendors, and a

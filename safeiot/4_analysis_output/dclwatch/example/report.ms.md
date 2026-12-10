@@ -14,6 +14,9 @@
 | D8 Versi ditanda tidak sah tetapi masih dihidang | mekanisme kemas kini perisian tegar yang tidak selamat | 1 | 0 | 0 | 18 |
 | D9 Versi dihidang tanpa rekod pematuhan, atau dibatalkan | ketidakselarasan spesifikasi–pelaksanaan | 1 | 0 | 0 | 18 |
 | D10 Kelas muatan: teks biasa, dimampat atau disulitkan | — | 0 | 0 | 12 | 7 |
+| D11 Sijil atau kunci ujian CSA dalam muatan teks biasa | kelayakan tertanam atau lalai | 0 | 0 | 12 | 7 |
+| D12 Kod laluan dan diskriminator ujian lalai | kelayakan tertanam atau lalai | 0 | 0 | 12 | 7 |
+| D13 Versi SDK Matter / mbedTLS lama dengan CVE diketahui | kebergantungan perisian yang diketahui terdedah | 0 | 0 | 12 | 7 |
 
 Label:
 
@@ -140,6 +143,42 @@ Contoh (CONFIRMED): `V001-P04/s1`
 | Label | Sebab | Entri |
 |---|---|---:|
 | NONE-FOUND | `plaintext` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Contoh (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D11 — Sijil atau kunci ujian CSA dalam muatan teks biasa
+
+| Label | Sebab | Entri |
+|---|---|---:|
+| NONE-FOUND | `no_test_credential` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Contoh (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D12 — Kod laluan dan diskriminator ujian lalai
+
+| Label | Sebab | Entri |
+|---|---|---:|
+| NONE-FOUND | `no_default_passcode` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Contoh (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D13 — Versi SDK Matter / mbedTLS lama dengan CVE diketahui
+
+| Label | Sebab | Entri |
+|---|---|---:|
+| NONE-FOUND | `no_version_string` | 7 |
 | UNVERIFIABLE | `compressed_gzip` | 5 |
 | UNVERIFIABLE | `encrypted` | 5 |
 | UNVERIFIABLE | `no_valid_header` | 1 |

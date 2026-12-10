@@ -42,6 +42,9 @@ NUMBERS = [
      "{DFiveConf}, of which {DFiveConfirmedVidIsTestVendor} carry a test vendor ID"),
     ("Marked invalid in the ledger, same image still served (D8)", "{DEightConf}"),
     ("Served version with no compliance record (D9)", "{DNineConf}"),
+    ("Plaintext images that ship the SDK's public development attestation private key (D11)",
+     "{DElevenConf} of {ScanEntries} plaintext entries, from {DElevenVendors} vendors"),
+    ("Default test passcode next to the default discriminator (D12, needs review)", "{DTwelveRev}"),
     ("Encrypted payloads (content checks report UNVERIFIABLE)", "{PayloadEncrypted} of {PayloadClassified}"),
     ("Synthetic benchmark",
      "{BenchCases} images ({BenchMutated} with a seeded defect, {BenchControls} clean controls), {BenchOperators} "

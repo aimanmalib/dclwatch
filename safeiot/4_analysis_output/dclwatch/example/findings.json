@@ -50,6 +50,87 @@
       },
       "title": "Payload class: plaintext, compressed or encrypted"
     },
+    "D11": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 7,
+        "UNVERIFIABLE": 12
+      },
+      "by_reason": {
+        "NONE-FOUND:no_test_credential": 7,
+        "UNVERIFIABLE:compressed_gzip": 5,
+        "UNVERIFIABLE:encrypted": 5,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "default-creds",
+      "examples": {
+        "UNVERIFIABLE": [
+          "V001-P03/s1",
+          "V002-P01/s1",
+          "V002-P02/s1",
+          "V002-P04/s1",
+          "V002-P05/s1"
+        ]
+      },
+      "title": "CSA test certificate or key in plaintext payload"
+    },
+    "D12": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 7,
+        "UNVERIFIABLE": 12
+      },
+      "by_reason": {
+        "NONE-FOUND:no_default_passcode": 7,
+        "UNVERIFIABLE:compressed_gzip": 5,
+        "UNVERIFIABLE:encrypted": 5,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "NEEDS-REVIEW",
+      "class": "default-creds",
+      "examples": {
+        "UNVERIFIABLE": [
+          "V001-P03/s1",
+          "V002-P01/s1",
+          "V002-P02/s1",
+          "V002-P04/s1",
+          "V002-P05/s1"
+        ]
+      },
+      "title": "Default test passcode and discriminator"
+    },
+    "D13": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 7,
+        "UNVERIFIABLE": 12
+      },
+      "by_reason": {
+        "NONE-FOUND:no_version_string": 7,
+        "UNVERIFIABLE:compressed_gzip": 5,
+        "UNVERIFIABLE:encrypted": 5,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "NEEDS-REVIEW",
+      "class": "vulnerable-deps",
+      "examples": {
+        "UNVERIFIABLE": [
+          "V001-P03/s1",
+          "V002-P01/s1",
+          "V002-P02/s1",
+          "V002-P04/s1",
+          "V002-P05/s1"
+        ]
+      },
+      "title": "Old Matter SDK / mbedTLS version with known CVEs"
+    },
     "D2": {
       "by_label": {
         "CONFIRMED": 1,
@@ -268,6 +349,21 @@
         "top_vendor_share": null,
         "vendors": 0
       },
+      "D11": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D12": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D13": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
       "D2": {
         "confirmed": 1,
         "top_vendor_share": 1.0,
@@ -330,6 +426,30 @@
     "compressed_gzip": 5,
     "encrypted": 5,
     "plaintext": 7
+  },
+  "payload_scan": {
+    "D11_credentials": {},
+    "D11_kinds": {},
+    "D12_distance_bytes": {
+      "entries": 0
+    },
+    "D13_versions": [],
+    "credential_catalogue_files": 368,
+    "entries_scanned": 7,
+    "images_scanned": 7,
+    "labels_on_scanned": {
+      "D11": {
+        "NONE-FOUND": 7
+      },
+      "D12": {
+        "NONE-FOUND": 7
+      },
+      "D13": {
+        "NONE-FOUND": 7
+      }
+    },
+    "max_distance_bytes": 64,
+    "scope": "OTA entries whose payload D10 classed as plaintext; other entries are UNVERIFIABLE for D11-D13"
   },
   "payload_share_range": {
     "classes": {

@@ -29,12 +29,13 @@ is not answered anywhere, although the data needed is public.
   the specification (what the ledger and header must say) and its deployment by vendors (what they publish and
   serve) (Section~\ref{sec:background}).
 \item \tool, an open-source checker with ten checks (D1--D10) that compare the ledger record, the served file and its
-  OTA header, mapped to the Track~1 taxonomy. Every verdict is \CONF, \REV, \UNV or \NONE with a reason code, and
-  three payload scans (D11--D13) are specified behind the D10 encryption gate (Section~\ref{sec:design}).
+  OTA header, and three scans (D11--D13) of plaintext payloads behind the D10 encryption gate, mapped to the Track~1
+  taxonomy. Every verdict is \CONF, \REV, \UNV or \NONE with a reason code (Section~\ref{sec:design}).
 \item A complete measurement of the production ledger: \nModelsCrawled{} of \nModels{} models,
   \nVersions{} software versions, \nOtaEntries{} OTA entries, \nOtaDownloaded{} images from \nOtaHosts{} hosts.
   \nEntriesAnyConf{} entries (\nEntriesAnyConfPct\%) from \nVendorsAnyConf{} of \nVendorsWithEntries{} vendors carry at
-  least one confirmed defect (Section~\ref{sec:eval}).
+  least one confirmed defect; \nDElevenConf{} plaintext images from \nDElevenVendors{} vendors ship the SDK's public
+  development attestation private key (Section~\ref{sec:eval}).
 \item A synthetic benchmark of \nBenchCases{} OTA images built with the SDK's own tool, \nBenchOperators{} defect
   operators and \nBenchControls{} clean controls, with the SDK tool as baseline, and a SafeIoT pipeline harness that
   reproduces representative findings in \nQuickSeconds{}~s from a clean clone.

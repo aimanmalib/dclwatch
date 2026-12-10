@@ -8,7 +8,7 @@
   "cli.limit_help": "process at most this many models (for quick tests)",
   "cli.dry_run_help": "print the planned requests without using the network",
   "cli.fetch_help": "download every OTA image URL listed in a run's ledger snapshot (GET only, rate-limited)",
-  "cli.check_help": "run checks D1-D10 on a cached run and write anonymised findings as JSON (default: results/run<n>_findings.json)",
+  "cli.check_help": "run checks D1-D13 on a cached run and write anonymised findings as JSON (default: results/run<n>_findings.json)",
   "cli.output_help": "output file (default: standard output)",
   "cli.report_help": "render a findings file as Markdown or JSON",
   "cli.report_input_help": "findings JSON produced by 'dclwatch check'",
@@ -69,7 +69,7 @@
   "harness.stage1": "[1/4] analysis object: {cases} sample cases from {path}",
   "harness.stage2": "[2/4] preprocess: build the sample ledger and OTA images, fetch them through the in-memory transport (no network)",
   "harness.fetched": "      {entries} OTA entries fetched: {outcomes}",
-  "harness.stage3": "[3/4] security analysis: checks D1-D10",
+  "harness.stage3": "[3/4] security analysis: checks D1-D13",
   "harness.stage4": "[4/4] analysis output: reports in English and Malay, per-case table",
   "harness.col_case": "case",
   "harness.col_expected": "expected",
@@ -79,5 +79,6 @@
   "harness.recorded": "example outputs refreshed in {path}",
   "harness.done": "{ok}/{total} sample cases flagged as expected in {seconds} s; outputs in {path}",
   "harness.full": "full run: synthetic benchmark, then a complete ledger run (crawl and fetch take hours)",
-  "harness.clean_clone": "clean clone: rc {rc}, {seconds} s, working tree clean afterwards: {clean}; wrote {path}"
+  "harness.clean_clone": "clean clone: rc {rc}, {seconds} s, working tree clean afterwards: {clean}; wrote {path}",
+  "cli.payload_output_help": "Also write the D10-D13 payload-scan summary to this JSON file"
 }

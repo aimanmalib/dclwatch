@@ -64,7 +64,7 @@ class CachedRun(unittest.TestCase):
         self.assertEqual(rc, 0)
         data = json.loads(self.out.read_text())
         self.assertEqual(data["entries"], 2)
-        self.assertEqual(sorted(data["checks"], key=lambda c: int(c[1:])), [f"D{i}" for i in range(1, 11)])
+        self.assertEqual(sorted(data["checks"], key=lambda c: int(c[1:])), [f"D{i}" for i in range(1, 14)])
         d5, d8, d9 = (data["checks"][k] for k in ("D5", "D8", "D9"))
         self.assertEqual(d5["by_reason"], {"CONFIRMED:vid_is_test_vendor": 1, "NONE-FOUND:identity_equal": 1})
         self.assertEqual(d8["by_label"]["CONFIRMED"], 1)

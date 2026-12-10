@@ -1,4 +1,4 @@
-"""D1-D10 on synthetic entries: each check has a positive case, a negative case and the label it must give."""
+"""D1-D13 on synthetic entries: each check has a positive case, a negative case and the label it must give."""
 
 import base64
 import hashlib
@@ -219,11 +219,21 @@ class D10Payload(Base):
     def test_without_image(self):
         self.assertEqual(checks.d10_payload(self.served(self.good(), keep=False))[0], ("UNVERIFIABLE", "image_not_kept"))
 
-    def test_evaluate_covers_d1_to_d10(self):
+    def test_evaluate_covers_d1_to_d13(self):
         out = checks.evaluate(self.served(self.good()))
-        self.assertEqual(sorted(k for k in out if k != "payload"), sorted(f"D{i}" for i in range(1, 11)))
+        self.assertEqual(sorted(k for k in out if k != "payload"), sorted(f"D{i}" for i in range(1, 14)))
         labels = {"CONFIRMED", "NEEDS-REVIEW", "UNVERIFIABLE", "NONE-FOUND"}
         self.assertTrue(all(out[k]["label"] in labels for k in out if k != "payload"))
+
+    def test_payload_scans_follow_d10(self):
+        plain = b"firmware string table\0" * 3000 + (20202021).to_bytes(4, "little") + b"\0\0" + (3840).to_bytes(2, "little")
+        out = checks.evaluate(self.served(self.good(payload=plain)))
+        self.assertEqual(out["D12"], {"label": "NEEDS-REVIEW", "reason": "passcode_near_discriminator"})
+        self.assertEqual(out["D11"]["label"], "NONE-FOUND")
+        self.assertEqual(out["payload"]["scan"]["D12"], {"distance_bytes": 2})
+        out = checks.evaluate(self.served(self.good(payload=os.urandom(64 * 1024))))
+        self.assertEqual({out[c]["reason"] for c in ("D11", "D12", "D13")}, {"encrypted"})
+        self.assertEqual({out[c]["label"] for c in ("D11", "D12", "D13")}, {"UNVERIFIABLE"})
 
 
 if __name__ == "__main__":

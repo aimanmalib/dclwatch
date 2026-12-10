@@ -1,6 +1,6 @@
 # Stage 3 — security analysis (DCLWatch)
 
-`dclwatch check --run N` judges every OTA entry of a cached run with checks D1-D10 (`dclwatch/checks.py`; catalogue,
+`dclwatch check --run N` judges every OTA entry of a cached run with checks D1-D13 (`dclwatch/checks.py`; catalogue,
 taxonomy class and label rules in `data/checks.json`, thresholds in `data/policy.json`, descriptions in
 `docs/CHECKS.md`):
 
@@ -15,6 +15,9 @@ taxonomy class and label rules in `data/checks.json`, thresholds in `data/policy
 | D8 | version marked invalid in the ledger but the same file still served | insecure firmware update mechanisms |
 | D9 | served version without a compliance record, or revoked | specification–implementation inconsistencies |
 | D10 | payload class (plaintext, compressed, encrypted) from magic bytes and entropy | — |
+| D11 | public Matter test attestation certificates, keys and declarations in a plaintext payload | hard-coded or default credentials |
+| D12 | default test setup passcode near the default discriminator | hard-coded or default credentials |
+| D13 | embedded library version string in a range with a listed CVE | known vulnerable software dependencies |
 
 Every entry gets one label per check: **CONFIRMED** (the artifact or record itself shows the problem), **NEEDS-REVIEW**
 (heuristic: a person has to confirm), **UNVERIFIABLE** (evidence cannot be obtained, for example a failed download or an

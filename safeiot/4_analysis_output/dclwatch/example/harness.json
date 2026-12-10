@@ -9,7 +9,7 @@
   "live": null,
   "mode": "quick",
   "python": "3.12.14",
-  "quick_seconds": 0.4,
+  "quick_seconds": 2.4,
   "rc": 0,
   "tool_version": "0.1.0"
 }

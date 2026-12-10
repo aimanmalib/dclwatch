@@ -14,6 +14,9 @@
 | D8 Version marked invalid but still served | insecure firmware update mechanisms | 1 | 0 | 0 | 18 |
 | D9 Served version without compliance record, or revoked | specification–implementation inconsistencies | 1 | 0 | 0 | 18 |
 | D10 Payload class: plaintext, compressed or encrypted | — | 0 | 0 | 12 | 7 |
+| D11 CSA test certificate or key in plaintext payload | hard-coded or default credentials | 0 | 0 | 12 | 7 |
+| D12 Default test passcode and discriminator | hard-coded or default credentials | 0 | 0 | 12 | 7 |
+| D13 Old Matter SDK / mbedTLS version with known CVEs | known vulnerable software dependencies | 0 | 0 | 12 | 7 |
 
 Labels:
 
@@ -140,6 +143,42 @@ Examples (CONFIRMED): `V001-P04/s1`
 | Label | Reason | Entries |
 |---|---|---:|
 | NONE-FOUND | `plaintext` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Examples (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D11 — CSA test certificate or key in plaintext payload
+
+| Label | Reason | Entries |
+|---|---|---:|
+| NONE-FOUND | `no_test_credential` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Examples (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D12 — Default test passcode and discriminator
+
+| Label | Reason | Entries |
+|---|---|---:|
+| NONE-FOUND | `no_default_passcode` | 7 |
+| UNVERIFIABLE | `compressed_gzip` | 5 |
+| UNVERIFIABLE | `encrypted` | 5 |
+| UNVERIFIABLE | `no_valid_header` | 1 |
+| UNVERIFIABLE | `not_downloaded_http_error` | 1 |
+
+Examples (UNVERIFIABLE): `V001-P03/s1`, `V002-P01/s1`, `V002-P02/s1`, `V002-P04/s1`, `V002-P05/s1`
+
+## D13 — Old Matter SDK / mbedTLS version with known CVEs
+
+| Label | Reason | Entries |
+|---|---|---:|
+| NONE-FOUND | `no_version_string` | 7 |
 | UNVERIFIABLE | `compressed_gzip` | 5 |
 | UNVERIFIABLE | `encrypted` | 5 |
 | UNVERIFIABLE | `no_valid_header` | 1 |

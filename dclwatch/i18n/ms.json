@@ -8,7 +8,7 @@
   "cli.limit_help": "proses paling banyak sebilangan model ini (untuk ujian pantas)",
   "cli.dry_run_help": "cetak permintaan yang dirancang tanpa menggunakan rangkaian",
   "cli.fetch_help": "muat turun setiap URL imej OTA yang disenaraikan dalam salinan lejar larian (GET sahaja, kadar dihadkan)",
-  "cli.check_help": "jalankan semakan D1-D10 atas larian dalam cache dan tulis dapatan tanpa nama sebagai JSON (lalai: results/run<n>_findings.json)",
+  "cli.check_help": "jalankan semakan D1-D13 atas larian dalam cache dan tulis dapatan tanpa nama sebagai JSON (lalai: results/run<n>_findings.json)",
   "cli.output_help": "fail keluaran (lalai: output piawai)",
   "cli.report_help": "papar fail dapatan sebagai Markdown atau JSON",
   "cli.report_input_help": "JSON dapatan yang dihasilkan oleh 'dclwatch check'",
@@ -69,7 +69,7 @@
   "harness.stage1": "[1/4] objek analisis: {cases} kes sampel dari {path}",
   "harness.stage2": "[2/4] prapemprosesan: bina lejar sampel dan imej OTA, muat turun melalui pengangkut dalam memori (tanpa rangkaian)",
   "harness.fetched": "      {entries} entri OTA dimuat turun: {outcomes}",
-  "harness.stage3": "[3/4] analisis keselamatan: semakan D1-D10",
+  "harness.stage3": "[3/4] analisis keselamatan: semakan D1-D13",
   "harness.stage4": "[4/4] keluaran analisis: laporan Inggeris dan Melayu, jadual setiap kes",
   "harness.col_case": "kes",
   "harness.col_expected": "dijangka",
@@ -79,5 +79,6 @@
   "harness.recorded": "contoh keluaran dikemas kini dalam {path}",
   "harness.done": "{ok}/{total} kes sampel ditanda seperti dijangka dalam {seconds} s; keluaran dalam {path}",
   "harness.full": "larian penuh: penanda aras sintetik, kemudian larian lejar lengkap (crawl dan fetch mengambil berjam-jam)",
-  "harness.clean_clone": "klon bersih: rc {rc}, {seconds} s, pokok kerja bersih selepas itu: {clean}; ditulis {path}"
+  "harness.clean_clone": "klon bersih: rc {rc}, {seconds} s, pokok kerja bersih selepas itu: {clean}; ditulis {path}",
+  "cli.payload_output_help": "Tulis juga ringkasan imbasan muatan D10-D13 ke fail JSON ini"
 }

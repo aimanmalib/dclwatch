@@ -1,4 +1,4 @@
-"""Checks D1-D10: each OTA entry of a run (ledger record + fetch record + cached image) gets one label per check.
+"""Checks D1-D13: each OTA entry of a run (ledger record + fetch record + cached image) gets one label per check.
 
 Unit = OTA entry: a software-version record with a non-empty ``otaUrl``. Every check returns ``(label, reason)`` with a
 label from ``data/checks.json`` (CONFIRMED / NEEDS-REVIEW / UNVERIFIABLE / NONE-FOUND) and a short reason code; the
@@ -14,7 +14,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from dclwatch import config, dcl, otaheader, payload
+from dclwatch import config, dcl, otaheader, payload, payloadscan
 from dclwatch.fetch import url_key
 
 CONFIRMED, REVIEW, UNVERIFIABLE, NONE = "CONFIRMED", "NEEDS-REVIEW", "UNVERIFIABLE", "NONE-FOUND"
@@ -267,10 +267,20 @@ CHECKS = {"D1": d1_transport, "D2": d2_size, "D3": d3_checksum, "D4": d4_header,
 
 
 def evaluate(e: Entry) -> dict:
-    """Labels of D1-D10 for one entry: ``{"D1": {"label", "reason"}, ..., "payload": {...} | None}``."""
+    """Labels of D1-D13 for one entry: ``{"D1": {"label", "reason"}, ..., "payload": {...} | None}``.
+
+    D11-D13 run only on a plaintext payload (D10); their public details go to ``payload["scan"]``."""
     out = {cid: dict(zip(("label", "reason"), fn(e))) for cid, fn in CHECKS.items()}
     (label, reason), info = d10_payload(e)
     out["D10"] = {"label": label, "reason": reason}
+    if label == NONE and reason == "plaintext":
+        with e.image.open("rb") as fh:
+            fh.seek(int(e.header["payload_offset"]))
+            scans = payloadscan.scan(fh.read())
+        info = {**info, "scan": {cid: r.pop("detail") for cid, r in scans.items()}}
+        out.update(scans)
+    else:  # D11-D13 cannot read an encrypted, compressed or missing payload; the reason says which
+        out.update({cid: {"label": UNVERIFIABLE, "reason": reason} for cid in payloadscan.SCANS})
     out["payload"] = info
     return out
 

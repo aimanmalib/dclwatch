@@ -26,7 +26,8 @@
       "D6": "D6 header digest",
       "D7": "D7 applicable range",
       "D8": "D8 invalid but served",
-      "D9": "D9 not certified"
+      "D9": "D9 not certified",
+      "D11": "D11 test key in image"
     }
   },
   "segments": [
@@ -129,7 +130,7 @@
         "2": [
           "{nDNineConf} entries: version or product has no compliance record",
           "{nDEightConfirmedInvalidServedSameArtifact} entries: marked invalid, same file still served",
-          "{nDFiveConfirmedVidIsTestVendor} images carry a test vendor ID"
+          "{nDElevenConf} images ship the SDK's public development key"
         ],
         "3": "Records a provider must refuse",
         "4": [
@@ -138,7 +139,7 @@
           "{nDTwoConfirmedSizeFieldWrong} entries with a wrong size field"
         ]
       },
-      "say": "The largest group: {nDNineConf} entries serve a version or product with no compliance record. {nDEightConfirmedInvalidServedSameArtifact} are marked invalid while the same file is still served. {nDFiveConfirmedVidIsTestVendor} images carry a test vendor ID. And some records cannot be checked at all: {nDThreeConfirmedChecksumHexNotBaseSixFour} checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update."
+      "say": "The largest group: {nDNineConf} entries serve a version or product with no compliance record. {nDEightConfirmedInvalidServedSameArtifact} are marked invalid while the same file is still served. {nDElevenConf} plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: {nDThreeConfirmedChecksumHexNotBaseSixFour} checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update."
     },
     {
       "id": "baseline",

@@ -123,6 +123,16 @@ def findings_macros(fnd: dict) -> dict[str, str]:
     out["ShareEncMin"] = f"{rng['classes']['encrypted']['min']:.2f}"
     out["ShareEncMargin"] = f"{rng['classes']['encrypted']['margin_to_threshold']:.2f}"
     out["SharePlainMargin"] = f"{rng['classes']['plaintext']['margin_to_threshold']:.2f}"
+    scan = fnd["payload_scan"]
+    out["ScanEntries"] = num(scan["entries_scanned"])
+    out["ScanImages"] = num(scan["images_scanned"])
+    out["ScanCredentialFiles"] = num(len(scan["D11_credentials"]))
+    out["CredFiles"] = num(scan["credential_catalogue_files"])
+    out["ScanMaxDistance"] = num(scan["max_distance_bytes"])
+    out["ScanDistanceMax"] = num(scan["D12_distance_bytes"].get("max", 0))
+    out["ScanDistanceMin"] = num(scan["D12_distance_bytes"].get("min", 0))
+    out["ScanVersionStrings"] = num(len(scan["D13_versions"]))
+    out["ScanVersionsWithCve"] = num(sum(1 for v in scan["D13_versions"] if v["cves"]))
     return out
 
 

@@ -49,6 +49,7 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
     check = sub.add_parser("check", help=msg("cli.check_help"), description=msg("cli.check_help"))
     check.add_argument("--run", type=int, required=True, help=msg("cli.run_help"))
     check.add_argument("-o", "--output", help=msg("cli.output_help"))
+    check.add_argument("--payload-output", help=msg("cli.payload_output_help"))
 
     report = sub.add_parser("report", help=msg("cli.report_help"), description=msg("cli.report_help"))
     report.add_argument("input", help=msg("cli.report_input_help"))

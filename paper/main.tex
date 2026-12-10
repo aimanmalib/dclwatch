@@ -29,14 +29,14 @@ Matter devices receive software updates through a public ledger: the Connectivit
 Compliance Ledger (DCL) lists, for every certified product version, where its over-the-air (OTA) image lives and the size
 and digest that image must have. Controllers that act as OTA providers trust these records. Nobody checks that the
 records and the files they point to agree. \tool reads the whole ledger, downloads every listed image politely, parses
-the Matter OTA header and compares the file, the header and the ledger with ten checks mapped to the Track~1 taxonomy.
+the Matter OTA header and compares the file, the header and the ledger with thirteen checks mapped to the Track~1 taxonomy, three of them scans of plaintext payloads.
 Each check gives one of three verdicts per image (confirmed, needs manual review, unverifiable) and a reason code.
 A full run on \nRunDate{} covered all \nModels{} models and \nOtaEntries{} OTA entries from \nVendorsOta{} vendors and downloaded
 \nOtaLivePct\% of the listed URLs. \nEntriesAnyConf{} entries (\nEntriesAnyConfPct\%) from \nVendorsAnyConf{} vendors carry
 at least one confirmed defect: \nDThreeConf{} digests that are missing, mis-encoded or wrong, \nDFiveConf{} headers whose
-identity disagrees with the ledger (\nDFiveConfirmedVidIsTestVendor{} of them signed with a test vendor ID), \nDEightConf{}
-images the vendor marked invalid that are still served unchanged, and \nDNineConf{} served versions with no compliance
-record. On \nBenchCases{} synthetic images with seeded defects every check reaches precision and recall \nBenchAllPerfect,
+identity disagrees with the ledger, \nDEightConf{}
+images the vendor marked invalid that are still served unchanged, \nDNineConf{} served versions with no compliance
+record, and \nDElevenConf{} images that ship the SDK's public development attestation private key. On \nBenchCases{} synthetic images with seeded defects every check reaches precision and recall \nBenchAllPerfect,
 while the reference OTA image tool, which does not read the ledger, sees \nBaselineOperators{} of \nBenchOperators{} defect
 types. All results are reproducible from a pinned harness; vendors are anonymised.
 \end{abstract}

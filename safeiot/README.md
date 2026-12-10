@@ -8,7 +8,7 @@ as it is.
 |---|---|---|
 | 1 | `1_analysis_object/dclwatch/` | the public Distributed Compliance Ledger (DCL) and the OTA images it lists; for the quick run, a sample ledger defined in `sample.json` |
 | 2 | `2_preprocess/dclwatch/` | reads the ledger into a local cache and downloads every OTA image politely (or, for the sample, builds the images and serves them in memory) |
-| 3 | `3_security_analysis/dclwatch/` | checks D1-D10: each image against its ledger record (URL, size, checksum, header, version range, validity, compliance, payload class) |
+| 3 | `3_security_analysis/dclwatch/` | checks D1-D13: each image against its ledger record (URL, size, checksum, header, version range, validity, compliance, payload class) and plaintext payload scans (test credentials, default passcode, library versions) |
 | 4 | `4_analysis_output/dclwatch/` | anonymised findings (JSON), a Markdown report in English and Malay, and a per-case table; `example/` is one committed run |
 | harness | `pipeline_harness/dclwatch/` | `run.sh quick` runs stages 1 to 4 in seconds without network (timing in `results/harness.json`); `run.sh full` reruns the paper experiments |
 

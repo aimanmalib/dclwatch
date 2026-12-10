@@ -154,7 +154,7 @@ def check(args: argparse.Namespace, msg: Messages) -> int:
         return 2
     output = Path(args.output or f"results/run{args.run}_findings.json")
     try:
-        path = run_findings.write(rdir, args.run, config.cache_dir(args.cache), output)
+        path = run_findings.write(rdir, args.run, config.cache_dir(args.cache), output, args.payload_output)
     except ValueError as exc:
         print(msg("summary.refused", error=str(exc)), file=sys.stderr)
         return 1

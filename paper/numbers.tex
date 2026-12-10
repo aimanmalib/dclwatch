@@ -53,6 +53,42 @@
 \newcommand{\nDTenUnverifiableNotDownloadedHttpError}{16}
 \newcommand{\nDTenUnverifiableNotDownloadedRobotsDisallowed}{13}
 \newcommand{\nDTenUnverifiableNotDownloadedTooLarge}{14}
+\newcommand{\nDElevenConf}{16}
+\newcommand{\nDElevenRev}{0}
+\newcommand{\nDElevenUnv}{362}
+\newcommand{\nDElevenNone}{71}
+\newcommand{\nDElevenConfirmedTestPrivateKey}{16}
+\newcommand{\nDElevenNoneFoundNoTestCredential}{71}
+\newcommand{\nDElevenUnverifiableCompressedXz}{4}
+\newcommand{\nDElevenUnverifiableEncrypted}{302}
+\newcommand{\nDElevenUnverifiableNoValidHeader}{13}
+\newcommand{\nDElevenUnverifiableNotDownloadedHttpError}{16}
+\newcommand{\nDElevenUnverifiableNotDownloadedRobotsDisallowed}{13}
+\newcommand{\nDElevenUnverifiableNotDownloadedTooLarge}{14}
+\newcommand{\nDTwelveConf}{0}
+\newcommand{\nDTwelveRev}{8}
+\newcommand{\nDTwelveUnv}{362}
+\newcommand{\nDTwelveNone}{79}
+\newcommand{\nDTwelveNeedsReviewPasscodeNearDiscriminator}{8}
+\newcommand{\nDTwelveNoneFoundNoDefaultPasscode}{57}
+\newcommand{\nDTwelveNoneFoundPasscodeOnly}{22}
+\newcommand{\nDTwelveUnverifiableCompressedXz}{4}
+\newcommand{\nDTwelveUnverifiableEncrypted}{302}
+\newcommand{\nDTwelveUnverifiableNoValidHeader}{13}
+\newcommand{\nDTwelveUnverifiableNotDownloadedHttpError}{16}
+\newcommand{\nDTwelveUnverifiableNotDownloadedRobotsDisallowed}{13}
+\newcommand{\nDTwelveUnverifiableNotDownloadedTooLarge}{14}
+\newcommand{\nDThirteenConf}{0}
+\newcommand{\nDThirteenRev}{0}
+\newcommand{\nDThirteenUnv}{362}
+\newcommand{\nDThirteenNone}{87}
+\newcommand{\nDThirteenNoneFoundNoVersionString}{87}
+\newcommand{\nDThirteenUnverifiableCompressedXz}{4}
+\newcommand{\nDThirteenUnverifiableEncrypted}{302}
+\newcommand{\nDThirteenUnverifiableNoValidHeader}{13}
+\newcommand{\nDThirteenUnverifiableNotDownloadedHttpError}{16}
+\newcommand{\nDThirteenUnverifiableNotDownloadedRobotsDisallowed}{13}
+\newcommand{\nDThirteenUnverifiableNotDownloadedTooLarge}{14}
 \newcommand{\nDTwoConf}{26}
 \newcommand{\nDTwoRev}{0}
 \newcommand{\nDTwoUnv}{43}
@@ -139,13 +175,17 @@
 \newcommand{\nDNineNoneFoundComplianceRecordPresent}{288}
 \newcommand{\nDNineNoneFoundNotServed}{16}
 \newcommand{\nDNineUnverifiableNotFetchedRobotsDisallowed}{13}
-\newcommand{\nEntriesAnyConf}{220}
-\newcommand{\nEntriesAnyConfPct}{49}
+\newcommand{\nEntriesAnyConf}{224}
+\newcommand{\nEntriesAnyConfPct}{50}
 \newcommand{\nVendorsAnyConf}{36}
 \newcommand{\nVendorsWithEntries}{56}
 \newcommand{\nDOneVendors}{3}
 \newcommand{\nDOneTopVendorPct}{50}
 \newcommand{\nDTenVendors}{0}
+\newcommand{\nDElevenVendors}{5}
+\newcommand{\nDElevenTopVendorPct}{69}
+\newcommand{\nDTwelveVendors}{0}
+\newcommand{\nDThirteenVendors}{0}
 \newcommand{\nDTwoVendors}{9}
 \newcommand{\nDTwoTopVendorPct}{38}
 \newcommand{\nDThreeVendors}{12}
@@ -171,6 +211,15 @@
 \newcommand{\nShareEncMin}{0.93}
 \newcommand{\nShareEncMargin}{0.03}
 \newcommand{\nSharePlainMargin}{0.07}
+\newcommand{\nScanEntries}{87}
+\newcommand{\nScanImages}{82}
+\newcommand{\nScanCredentialFiles}{7}
+\newcommand{\nCredFiles}{368}
+\newcommand{\nScanMaxDistance}{64}
+\newcommand{\nScanDistanceMax}{48}
+\newcommand{\nScanDistanceMin}{10}
+\newcommand{\nScanVersionStrings}{0}
+\newcommand{\nScanVersionsWithCve}{0}
 \newcommand{\nBenchCases}{190}
 \newcommand{\nBenchMutated}{160}
 \newcommand{\nBenchControls}{30}
@@ -200,7 +249,10 @@ D6 & IU & 3 & 0 & 56 & 390 & 2 & \scriptsize digest\_mismatch~3 \\
 D7 & SI & 0 & 0 & 56 & 393 & 0 & \scriptsize -- \\
 D8 & IU & 45 & 2 & 0 & 402 & 5 & \scriptsize invalid\_served\_same\_artifact~45, invalid\_served\_artifact\_not\_compared~2 \\
 D9 & SI & 132 & 0 & 13 & 304 & 25 & \scriptsize served\_version\_not\_certified~84, served\_product\_not\_certified~48 \\
-D10 & -- & 0 & 0 & 362 & 87 & 0 & \scriptsize -- \\}
+D10 & -- & 0 & 0 & 362 & 87 & 0 & \scriptsize -- \\
+D11 & DC & 16 & 0 & 362 & 71 & 5 & \scriptsize test\_private\_key~16 \\
+D12 & DC & 0 & 8 & 362 & 79 & 0 & \scriptsize passcode\_near\_discriminator~8 \\
+D13 & VD & 0 & 0 & 362 & 87 & 0 & \scriptsize -- \\}
 \newcommand{\tabBenchRows}{%
 dead\_url & D1 & 10 & 1.0 & 0.0 \\
 plain\_http & D1 & 10 & 1.0 & 0.0 \\
@@ -229,6 +281,6 @@ D7 & Applicable version range differs from ledger & specification–implementati
 D8 & Version marked invalid but still served & insecure firmware update mechanisms & \scriptsize CONFIRMED (risk NEEDS-REVIEW) & run~1 \\
 D9 & Served version without compliance record, or revoked & specification–implementation inconsistencies & \scriptsize CONFIRMED & run~1 \\
 D10 & Payload class: plaintext, compressed or encrypted & payload class (gate for D11--D13) & \scriptsize UNVERIFIABLE & run~1 \\
-D11 & CSA test certificate or key in plaintext payload & hard-coded or default credentials & \scriptsize CONFIRMED & catalogued \\
-D12 & Default test passcode and discriminator & hard-coded or default credentials & \scriptsize NEEDS-REVIEW & catalogued \\
-D13 & Old Matter SDK / mbedTLS version with known CVEs & known vulnerable software dependencies & \scriptsize NEEDS-REVIEW & catalogued \\}
+D11 & CSA test certificate or key in plaintext payload & hard-coded or default credentials & \scriptsize CONFIRMED & run~1 \\
+D12 & Default test passcode and discriminator & hard-coded or default credentials & \scriptsize NEEDS-REVIEW & run~1 \\
+D13 & Old Matter SDK / mbedTLS version with known CVEs & known vulnerable software dependencies & \scriptsize NEEDS-REVIEW & run~1 \\}
