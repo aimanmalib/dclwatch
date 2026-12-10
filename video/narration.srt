@@ -1,0 +1,339 @@
+1
+00:00:00,300 --> 00:00:02,677
+Matter devices can be updated from a public
+
+2
+00:00:02,677 --> 00:00:05,860
+ledger. DCLWatch, our Track 1 entry, checks
+
+3
+00:00:05,860 --> 00:00:08,504
+whether what that ledger says matches what is
+
+4
+00:00:08,504 --> 00:00:09,590
+actually served.
+
+5
+00:00:10,400 --> 00:00:13,084
+In Matter, an OTA provider, usually the home
+
+6
+00:00:13,084 --> 00:00:15,333
+controller, looks up a software version in the
+
+7
+00:00:15,333 --> 00:00:17,495
+Distributed Compliance Ledger run by the
+
+8
+00:00:17,495 --> 00:00:19,307
+Connectivity Standards Alliance.
+
+9
+00:00:19,307 --> 00:00:21,653
+It downloads the image from the URL recorded
+
+10
+00:00:21,653 --> 00:00:24,160
+there and trusts the size, checksum, valid
+
+11
+00:00:24,160 --> 00:00:26,570
+flag and version range in the same record.
+
+12
+00:00:26,587 --> 00:00:28,766
+Existing tools parse the image or browse the
+
+13
+00:00:28,766 --> 00:00:30,900
+ledger. None that we found checks one against
+
+14
+00:00:30,900 --> 00:00:31,450
+the other.
+
+15
+00:00:32,267 --> 00:00:35,087
+DCLWatch reads every model and version from
+
+16
+00:00:35,087 --> 00:00:37,604
+the ledger's public interface, downloads each
+
+17
+00:00:37,604 --> 00:00:40,473
+listed image politely, and parses its OTA
+
+18
+00:00:40,473 --> 00:00:43,147
+header. Then it compares the two sides field
+
+19
+00:00:43,147 --> 00:00:46,357
+by field: identifiers, version, size,
+
+20
+00:00:46,400 --> 00:00:49,247
+checksum, applicable range, the valid flag and
+
+21
+00:00:49,247 --> 00:00:50,357
+the compliance record.
+
+22
+00:00:51,333 --> 00:00:53,795
+Each check maps to a class in the Track 1
+
+23
+00:00:53,795 --> 00:00:56,353
+taxonomy: insecure update mechanisms, or
+
+24
+00:00:56,353 --> 00:00:58,837
+inconsistencies between the specification and
+
+25
+00:00:58,837 --> 00:01:00,173
+what vendors deploy.
+
+26
+00:01:00,173 --> 00:01:02,261
+Check D10 classifies the payload, and
+
+27
+00:01:02,261 --> 00:01:04,266
+encrypted payloads are never guessed at.
+
+28
+00:01:04,266 --> 00:01:06,703
+Every verdict is confirmed, needs review,
+
+29
+00:01:06,773 --> 00:01:09,310
+unverifiable, or none found, and carries a
+
+30
+00:01:09,310 --> 00:01:10,143
+reason code.
+
+31
+00:01:10,933 --> 00:01:14,021
+Here is the SafeIoT pipeline harness on its
+
+32
+00:01:14,021 --> 00:01:15,200
+committed sample.
+
+33
+00:01:15,200 --> 00:01:18,437
+It checks 19 synthetic cases, one for each
+
+34
+00:01:18,437 --> 00:01:21,573
+kind of defect plus clean controls, and flags
+
+35
+00:01:21,573 --> 00:01:25,093
+19 of 19 as expected, with no network.
+
+36
+00:01:25,093 --> 00:01:28,357
+Its report gives every check a label, a reason
+
+37
+00:01:28,357 --> 00:01:31,480
+code and anonymised examples, in English and
+
+38
+00:01:31,480 --> 00:01:34,146
+Malay. The same command with a live option
+
+39
+00:01:34,146 --> 00:01:35,903
+reads the real ledger.
+
+40
+00:01:36,700 --> 00:01:38,950
+Then we ran it on the whole production ledger:
+
+41
+00:01:39,020 --> 00:01:46,442
+5,687 of 5,687 models, 6,307 software
+
+42
+00:01:46,442 --> 00:01:50,517
+versions, and 399 images downloaded from 71
+
+43
+00:01:50,517 --> 00:01:53,397
+vendor hosts, at no more than one request per
+
+44
+00:01:53,397 --> 00:01:54,790
+second per host.
+
+45
+00:01:55,600 --> 00:02:03,520
+220 of 449 OTA entries, 49 percent, from 36 of
+
+46
+00:02:03,520 --> 00:02:06,800
+56 vendors, carry at least one confirmed
+
+47
+00:02:06,800 --> 00:02:09,573
+defect. Vendors are anonymised; the mapping
+
+48
+00:02:09,573 --> 00:02:11,370
+never leaves the measuring machine.
+
+49
+00:02:12,167 --> 00:02:13,127
+The largest group:
+
+50
+00:02:13,127 --> 00:02:16,618
+132 entries serve a version or product with no
+
+51
+00:02:16,618 --> 00:02:17,697
+compliance record.
+
+52
+00:02:17,887 --> 00:02:20,367
+45 are marked invalid while the same file is
+
+53
+00:02:20,367 --> 00:02:23,127
+still served. 13 images carry a test vendor
+
+54
+00:02:23,127 --> 00:02:25,687
+ID. And some records cannot be checked at all:
+
+55
+00:02:25,687 --> 00:02:28,167
+13 checksums are written in hex instead of
+
+56
+00:02:28,167 --> 00:02:31,098
+base64, so a careful provider must refuse a
+
+57
+00:02:31,098 --> 00:02:32,257
+legitimate update.
+
+58
+00:02:33,067 --> 00:02:35,844
+To test the wiring we built 190 synthetic
+
+59
+00:02:35,844 --> 00:02:38,327
+images with the Matter SDK's own tool and
+
+60
+00:02:38,327 --> 00:02:40,387
+planted 16 kinds of defect.
+
+61
+00:02:40,387 --> 00:02:43,363
+DCLWatch finds all of them with no false
+
+62
+00:02:43,363 --> 00:02:45,267
+positives on clean controls.
+
+63
+00:02:45,267 --> 00:02:48,731
+The SDK tool alone sees 3 kinds; the other 13
+
+64
+00:02:48,731 --> 00:02:51,007
+only show up when the image is compared with
+
+65
+00:02:51,007 --> 00:02:51,717
+the ledger.
+
+66
+00:02:52,500 --> 00:02:53,908
+One run is a snapshot.
+
+67
+00:02:53,908 --> 00:02:56,500
+Each run caches the ledger records and image
+
+68
+00:02:56,500 --> 00:02:59,367
+digests, so a second run at least 24 hours
+
+69
+00:02:59,367 --> 00:03:01,660
+later can be compared record by record:
+
+70
+00:03:01,660 --> 00:03:04,242
+new versions, dead links, changed flags or
+
+71
+00:03:04,242 --> 00:03:06,396
+checksums, and findings that appear or
+
+72
+00:03:06,396 --> 00:03:07,150
+disappear.
+
+73
+00:03:07,967 --> 00:03:09,657
+The limits are stated plainly.
+
+74
+00:03:10,127 --> 00:03:14,013
+302 of 393 payloads are encrypted, so content
+
+75
+00:03:14,013 --> 00:03:15,780
+checks say unverifiable.
+
+76
+00:03:15,780 --> 00:03:18,097
+We do not verify vendor signatures, and we
+
+77
+00:03:18,097 --> 00:03:19,887
+measure from one vantage point.
+
+78
+00:03:19,887 --> 00:03:23,027
+DCLWatch reads only public data, sends only
+
+79
+00:03:23,027 --> 00:03:26,274
+GET requests, touches no device and never runs
+
+80
+00:03:26,274 --> 00:03:28,707
+image content. Per-vendor results will go to
+
+81
+00:03:28,707 --> 00:03:31,417
+the vendors and the Alliance after the event.
+
+82
+00:03:32,233 --> 00:03:35,333
+DCLWatch is open source under the MIT licence
+
+83
+00:03:35,333 --> 00:03:38,243
+and ships as a SafeIoT pipeline stage.
+
+84
+00:03:38,246 --> 00:03:41,033
+Clone the repository and run the quick harness
+
+85
+00:03:41,033 --> 00:03:42,723
+to see every check fire.

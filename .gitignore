@@ -6,3 +6,10 @@ build.log
 *.ota
 *.bin
 latest/
+# pitch video: voice tool input/settings, generated media and the render workspace stay local
+video/skrip.json
+video/garis.json
+video/JANA.json
+video/work/
+video/out/
+video/demo.mp4

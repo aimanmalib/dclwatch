@@ -1,0 +1,92 @@
+{
+ "_note": "Edit decision list for the pitch video. Segment order and narration come from slides/content.json (via video/narration.json); this file only says how each segment is shown, how names are spoken and how the screens and captions look. Read by video/voice_script.py, video/frames.py and video/compose.py.",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "lead_s": 0.3,
+ "tail_s": 0.55,
+ "jpeg_quality": 90,
+ "slide_motion": {
+  "zoom_end": 1.03,
+  "supersample": 2,
+  "why": "slow push-in on every slide so a still slide does not read as a frozen frame"
+ },
+ "pronounce": {
+  "DCLWatch": "D C L Watch",
+  "DCL": "D C L",
+  "OTA": "O T A",
+  "SafeIoT": "Safe I O T",
+  "D10": "D ten",
+  "SDK's": "S D K's",
+  "SDK": "S D K",
+  "MIT": "M I T",
+  "ID": "I D"
+ },
+ "captions": {
+  "font_file": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "font": "DejaVu Sans",
+  "font_px": 36,
+  "max_chars": 46,
+  "box_alpha_hex": "30",
+  "margin_bottom_px": 26,
+  "why": "captions sit in the template footer band (bottom 107 px) between its logo and URL, so they never cover slide content or charts"
+ },
+ "screens": {
+  "harness": {
+   "kind": "terminal_then_report",
+   "prompt": "dclwatch $",
+   "command": "bash safeiot/pipeline_harness/dclwatch/run.sh quick",
+   "type_s": 1.4,
+   "hold_s": 1.2,
+   "report_at": "Its report",
+   "report": "safeiot/4_analysis_output/dclwatch/latest/report.md",
+   "report_scroll_to": "## D8",
+   "report_hold_s": 2.2,
+   "report_scroll_s": 3.0,
+   "speed_note": "Recorded run of a fresh clone, replayed at {speed}x",
+   "why": "the real harness run, then the Markdown report it wrote in that run"
+  }
+ },
+ "look": {
+  "mono_font": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+  "mono_bold_font": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+  "sans_font": "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+  "sans_bold_font": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+  "terminal": {
+   "font_px": 20,
+   "line_px": 23,
+   "margin_px": 64,
+   "bar_px": 56,
+   "bg": "#13232b",
+   "bar": "#1a3a44",
+   "fg": "#d8e3e8",
+   "dim": "#8aa4ae",
+   "accent": "#4fb3d9",
+   "ok": "#7fd18b",
+   "warn": "#f0a05a",
+   "title": "DCLWatch pipeline harness",
+   "bottom_px": 150
+  },
+  "report": {
+   "width_px": 1920,
+   "margin_px": 120,
+   "bar_px": 56,
+   "bg": "#ffffff",
+   "bar": "#1a3a44",
+   "fg": "#2b3a46",
+   "head": "#16263a",
+   "rule": "#d5dde2",
+   "code_bg": "#eef3f5",
+   "table_head_bg": "#f2f6f8",
+   "accent": "#2a8fbf",
+   "h1_px": 52,
+   "h2_px": 38,
+   "body_px": 24,
+   "table_px": 22,
+   "line_gap": 1.45,
+   "title": "report.md"
+  }
+ }
+}

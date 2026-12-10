@@ -9,6 +9,7 @@ source = { editable = "." }
 
 [package.dev-dependencies]
 dev = [
+    { name = "pillow" },
     { name = "pypdf" },
     { name = "python-pptx" },
 ]
@@ -17,6 +18,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "pillow", specifier = ">=11" },
     { name = "pypdf", specifier = ">=7.3.1" },
     { name = "python-pptx", specifier = ">=1.0" },
 ]

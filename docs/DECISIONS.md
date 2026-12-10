@@ -82,3 +82,15 @@ Short record of design decisions. Each entry states the decision and the reason.
   `slides/dclwatch.pdf` is rendered by LibreOffice in a disposable machine (`slides/render.sh`); a test checks that its
   page count and slide titles match the deck. The repository is named as `owner/repo` on the code host, for the same
   reason as in D14.
+- **D16 — Pitch video from the slides, a recorded run and one narration source.** The narration is
+  `video/narration.json` (D15); `video/voice_script.py` turns it into the voice tool's input with spoken forms for names
+  a speech engine misreads (`video/edit.json` `pronounce`), while the burned captions keep the written form. The screen
+  segment replays a real `run.sh quick` recorded from a fresh clone (`video/record_run.py`, real line timings, sped up
+  only if it would not fit, with the speed-up on screen), then shows the Markdown report written by that same run,
+  drawn as a page with Pillow (`video/mdpage.py`) and scrolled to the D8 section at a narration phrase. Frames are drawn
+  without a browser (`video/frames.py`). `video/compose.py` renders each part separately and mixes the narration in its
+  own pass: one graph with every looped slide was killed on a 3 GB worker, and mixing audio in the same pass as the
+  concatenated video stopped the audio after the fifth line. Captions sit in the template's footer band so they never
+  cover a chart. The harness narration no longer quotes the recorded seconds: the run on screen and
+  `results/harness.json` are different runs. Media and the voice settings stay out of git; `video/narration.srt` is
+  committed for players and uploads.
