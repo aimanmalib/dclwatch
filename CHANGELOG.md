@@ -9,6 +9,9 @@ First release, submitted to the SafeIoT Hackathon 2026 (Track 1).
 
 ### Added
 
+- `dclwatch diff OLD NEW`: changes between two runs (new and removed versions, withdrawn or dead URLs, validity
+  and compliance changes, a different file behind the same URL, findings that appeared or cleared), matched on the
+  ledger key and written as counts plus aliases to `results/run<new>_diff.json`.
 - Red-team script `docs/redteam.py` (numbers, freshness, anonymity, links, wording, limits) with its report in
   `results/redteam.json` and reasoned exceptions in `data/redteam.json`.
 - Ledger client for the public DCL REST interface: models, software versions and compliance records, cached per run,

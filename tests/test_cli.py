@@ -1,5 +1,6 @@
 import contextlib
 import io
+import tempfile
 import unittest
 
 from dclwatch import cli
@@ -23,15 +24,22 @@ class Cli(unittest.TestCase):
                 self.assertEqual(rc, 0)
                 self.assertIn(cmd, out)
 
-    def test_unimplemented_command_reports_not_ready(self):
-        rc, _, err = run("diff", "1", "2")
-        self.assertEqual(rc, cli.EXIT_NOT_READY)
-        self.assertIn("diff", err)
+    def test_every_command_has_a_handler(self):
+        for cmd in cli.COMMANDS:
+            with self.subTest(cmd=cmd):
+                self.assertIsNot(cli.HANDLERS[cmd], cli._not_ready)
+
+    def test_diff_without_runs_explains_what_is_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, _, err = run("--cache", tmp, "diff", "1", "2")
+        self.assertEqual(rc, 2)
+        self.assertIn("dclwatch check", err)
 
     def test_malay_messages(self):
-        rc, _, err = run("--lang", "ms", "diff", "1", "2")
-        self.assertEqual(rc, cli.EXIT_NOT_READY)
-        self.assertIn("belum tersedia", err)
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, _, err = run("--cache", tmp, "--lang", "ms", "diff", "1", "2")
+        self.assertEqual(rc, 2)
+        self.assertIn("Tidak dapat membanding", err)
 
     def test_bad_run_number(self):
         rc, _, err = run("crawl", "--run", "0")

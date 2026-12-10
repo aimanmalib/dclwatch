@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from dclwatch import config, dcl, findings as run_findings, report as run_report, summary as run_summary
+from dclwatch import config, dcl, diff as run_diff, findings as run_findings, report as run_report, summary as run_summary
 from dclwatch.anon import AliasMap
 from dclwatch.fetch import Fetcher, ota_urls, utcnow
 from dclwatch.i18n import Messages
@@ -174,4 +174,22 @@ def report(args: argparse.Namespace, msg: Messages) -> int:
         print(msg("summary.wrote", path=args.output))
     else:
         sys.stdout.write(text)
+    return EXIT_OK
+
+
+def diff(args: argparse.Namespace, msg: Messages) -> int:
+    output = Path(args.output or f"results/run{args.new}_diff.json")
+    try:
+        path = run_diff.write(config.cache_dir(args.cache), args.old, args.new, output)
+    except FileNotFoundError as exc:
+        print(msg("diff.missing", old=args.old, new=args.new, error=str(exc)), file=sys.stderr)
+        return 2
+    except ValueError as exc:
+        print(msg("summary.refused", error=str(exc)), file=sys.stderr)
+        return 1
+    result = json.loads(path.read_text(encoding="utf-8"))
+    seconds = result["interval_seconds"]
+    print(msg("diff.done", total=result["changes_total"], old=args.old, new=args.new,
+              hours="?" if seconds is None else round(seconds / 3600, 1)))
+    print(msg("summary.wrote", path=str(path)))
     return EXIT_OK

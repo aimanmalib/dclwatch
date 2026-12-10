@@ -128,3 +128,10 @@ Short record of design decisions. Each entry states the decision and the reason.
   there only as truncated hashes. The first pass replaced two judgemental adjectives in the threat model with neutral
   terms and replaced three test strings that happened to match real vendor names with synthetic ones. External links
   are counted, not fetched, until the repository is public.
+- **D21 — Run-to-run changes are matched on the ledger key, not the alias.** `dclwatch diff OLD NEW` pairs entries on
+  (vendor ID, product ID, software version) from both private caches, because a version published between the runs
+  shifts the per-product ordinal `/s<n>` of its siblings; examples use the new run's alias, or the old run's for
+  removals. It needs `dclwatch check` on both runs first (it reads their findings traces). The change kinds that are
+  always reported, the ledger fields compared and the number of examples live in `data/policy.json` (`diff`); per-check
+  finding changes (`finding_new:D<n>`, `finding_gone:D<n>`) and label transitions are added when they occur. The output
+  passes the same private-string filter as the findings file.

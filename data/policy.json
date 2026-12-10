@@ -210,5 +210,36 @@
       }
     ],
     "_ranges_comment": "affected = list of [start_including or null, end_excluding] pairs, compared as dotted integer tuples."
+  },
+  "diff": {
+    "_comment": "dclwatch diff: ledger fields compared per software version present in both runs, the fixed change kinds always reported (0 when absent), and how many example aliases each kind lists.",
+    "ledger_fields": [
+      "otaUrl",
+      "otaFileSize",
+      "otaChecksum",
+      "otaChecksumType",
+      "softwareVersionValid",
+      "softwareVersionString",
+      "minApplicableSoftwareVersion",
+      "maxApplicableSoftwareVersion",
+      "cdVersionNumber",
+      "releaseNotesUrl"
+    ],
+    "kinds": [
+      "product_added",
+      "product_removed",
+      "version_added",
+      "version_removed",
+      "ota_entry_added",
+      "ota_entry_removed",
+      "ota_url_withdrawn",
+      "valid_flag_cleared",
+      "valid_flag_set",
+      "compliance_status_changed",
+      "url_became_unreachable",
+      "url_became_reachable",
+      "served_image_changed"
+    ],
+    "examples_per_kind": 5
   }
 }

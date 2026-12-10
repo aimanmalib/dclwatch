@@ -80,5 +80,7 @@
   "harness.done": "{ok}/{total} sample cases flagged as expected in {seconds} s; outputs in {path}",
   "harness.full": "full run: synthetic benchmark, then a complete ledger run (crawl and fetch take hours)",
   "harness.clean_clone": "clean clone: rc {rc}, {seconds} s, working tree clean afterwards: {clean}; wrote {path}",
-  "cli.payload_output_help": "Also write the D10-D13 payload-scan summary to this JSON file"
+  "cli.payload_output_help": "Also write the D10-D13 payload-scan summary to this JSON file",
+  "diff.missing": "Cannot compare runs {old} and {new}: {error} (run 'dclwatch check' on both first)",
+  "diff.done": "{total} change(s) between run {old} and run {new}, {hours} h apart"
 }

@@ -71,7 +71,7 @@ def _not_ready(args: argparse.Namespace, msg: Messages) -> int:
 # Sub-commands are wired here as their modules land; until then they report "not ready".
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {name: _not_ready for name in COMMANDS}
 HANDLERS.update(crawl=commands.crawl, fetch=commands.fetch, summary=commands.summary, check=commands.check,
-                report=commands.report)
+                report=commands.report, diff=commands.diff)
 
 
 def _stop(signum: int, frame: object) -> None:

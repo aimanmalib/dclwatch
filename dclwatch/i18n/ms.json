@@ -80,5 +80,7 @@
   "harness.done": "{ok}/{total} kes sampel ditanda seperti dijangka dalam {seconds} s; keluaran dalam {path}",
   "harness.full": "larian penuh: penanda aras sintetik, kemudian larian lejar lengkap (crawl dan fetch mengambil berjam-jam)",
   "harness.clean_clone": "klon bersih: rc {rc}, {seconds} s, pokok kerja bersih selepas itu: {clean}; ditulis {path}",
-  "cli.payload_output_help": "Tulis juga ringkasan imbasan muatan D10-D13 ke fail JSON ini"
+  "cli.payload_output_help": "Tulis juga ringkasan imbasan muatan D10-D13 ke fail JSON ini",
+  "diff.missing": "Tidak dapat membanding larian {old} dan {new}: {error} (jalankan 'dclwatch check' pada kedua-duanya dahulu)",
+  "diff.done": "{total} perubahan antara larian {old} dan larian {new}, selang {hours} j"
 }
