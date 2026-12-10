@@ -120,12 +120,14 @@ FAKE_TOOL = textwrap.dedent('''
         sys.exit(1)
     if cmd == "show":
         print("Magic: " + ("1beef11e" if data.startswith(b"GOOD") else "0"))
-        print("Total Size: " + str(len(data)))
+        # markers in the image make the tool print one wrong field each
+        print("Total Size: " + str(len(data) + (b"#tot" in data)))
         print("Header Size: 4")
         print("Header TLV:")
-        print("  [4] Payload Size: " + str(len(data) - 4) + " (0x0)")
+        print("  [4] Payload Size: " + str(len(data) - 4 + (b"#pay" in data)) + " (0x0)")
         print("  [8] Digest Type: 1 (0x1)")
-        print("  [9] Digest: " + __import__("hashlib").sha256(data[4:]).hexdigest())
+        digest = __import__("hashlib").sha256(data[4:]).hexdigest()
+        print("  [9] Digest: " + ("00" * 32 if b"#dig" in data else digest))
     else:
         open(sys.argv[3], "wb").write(data[4:])
 ''')
@@ -150,6 +152,13 @@ class Baseline(unittest.TestCase):
         self.assertEqual(baseline.signals(str(self.tool), b"GOODpayload", 30), [])
         self.assertEqual(baseline.signals(str(self.tool), b"BAD!payload", 30), ["magic"])
         self.assertEqual(baseline.signals(str(self.tool), b"CRASH", 30), ["tool_error"])
+
+    def test_each_size_and_digest_signal_fires_alone(self):
+        for marker, signal in ((b"#tot", "total_size"), (b"#pay", "payload_size"), (b"#dig", "digest")):
+            with self.subTest(signal=signal):
+                self.assertEqual(baseline.signals(str(self.tool), b"GOODpayload" + marker, 30), [signal])
+        self.assertEqual(baseline.signals(str(self.tool), b"GOOD#tot#pay#dig", 30),
+                         ["total_size", "payload_size", "digest"])
 
 
 class Result(unittest.TestCase):

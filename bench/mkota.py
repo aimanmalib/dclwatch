@@ -23,8 +23,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dclwatch import config
+from dclwatch.otaheader import MAGIC
 
-MAGIC = 0x1BEEF11E
 FIXED = struct.Struct("<IQI")
 # digest algorithm name (ota_image_tool.py -da) -> (IANA id, hashlib name, length in bytes). The truncated SHA-256
 # variants (ids 2-6) are left out: the tool only offers names that hashlib itself provides.
