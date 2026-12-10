@@ -175,165 +175,177 @@ vendor hosts, at no more than one request per
 second per host.
 
 45
-00:01:55,600 --> 00:02:03,520
-220 of 449 OTA entries, 49 percent, from 36 of
+00:01:55,600 --> 00:02:02,480
+224 of 449 OTA entries, 50 percent, from 36 of
 
 46
-00:02:03,520 --> 00:02:06,800
+00:02:02,480 --> 00:02:05,669
 56 vendors, carry at least one confirmed
 
 47
-00:02:06,800 --> 00:02:09,573
+00:02:05,669 --> 00:02:08,387
 defect. Vendors are anonymised; the mapping
 
 48
-00:02:09,573 --> 00:02:11,370
+00:02:08,387 --> 00:02:10,330
 never leaves the measuring machine.
 
 49
-00:02:12,167 --> 00:02:13,127
+00:02:11,133 --> 00:02:12,103
 The largest group:
 
 50
-00:02:13,127 --> 00:02:16,618
+00:02:12,413 --> 00:02:15,424
 132 entries serve a version or product with no
 
 51
-00:02:16,618 --> 00:02:17,697
+00:02:15,424 --> 00:02:16,503
 compliance record.
 
 52
-00:02:17,887 --> 00:02:20,367
+00:02:16,653 --> 00:02:18,853
 45 are marked invalid while the same file is
 
 53
-00:02:20,367 --> 00:02:23,127
-still served. 13 images carry a test vendor
+00:02:18,853 --> 00:02:21,493
+still served. 16 plaintext images ship the
 
 54
-00:02:23,127 --> 00:02:25,687
-ID. And some records cannot be checked at all:
+00:02:21,493 --> 00:02:23,853
+private key of the SDK's public development
 
 55
-00:02:25,687 --> 00:02:28,167
-13 checksums are written in hex instead of
+00:02:23,853 --> 00:02:26,482
+attestation credentials, so a device using it
 
 56
-00:02:28,167 --> 00:02:31,098
-base64, so a careful provider must refuse a
+00:02:26,482 --> 00:02:28,033
+cannot prove it is genuine.
 
 57
-00:02:31,098 --> 00:02:32,257
-legitimate update.
+00:02:28,033 --> 00:02:30,103
+And some records cannot be checked at all:
 
 58
-00:02:33,067 --> 00:02:35,844
-To test the wiring we built 190 synthetic
+00:02:30,133 --> 00:02:32,397
+13 checksums are written in hex instead of
 
 59
-00:02:35,844 --> 00:02:38,327
-images with the Matter SDK's own tool and
+00:02:32,397 --> 00:02:35,417
+base64, so a careful provider must refuse a
 
 60
-00:02:38,327 --> 00:02:40,387
-planted 16 kinds of defect.
+00:02:35,417 --> 00:02:36,503
+legitimate update.
 
 61
-00:02:40,387 --> 00:02:43,363
-DCLWatch finds all of them with no false
+00:02:37,300 --> 00:02:40,077
+To test the wiring we built 190 synthetic
 
 62
-00:02:43,363 --> 00:02:45,267
-positives on clean controls.
+00:02:40,077 --> 00:02:42,560
+images with the Matter SDK's own tool and
 
 63
-00:02:45,267 --> 00:02:48,731
-The SDK tool alone sees 3 kinds; the other 13
+00:02:42,560 --> 00:02:44,620
+planted 16 kinds of defect.
 
 64
-00:02:48,731 --> 00:02:51,007
-only show up when the image is compared with
+00:02:44,620 --> 00:02:47,596
+DCLWatch finds all of them with no false
 
 65
-00:02:51,007 --> 00:02:51,717
-the ledger.
+00:02:47,596 --> 00:02:49,500
+positives on clean controls.
 
 66
-00:02:52,500 --> 00:02:53,908
-One run is a snapshot.
+00:02:49,500 --> 00:02:52,964
+The SDK tool alone sees 3 kinds; the other 13
 
 67
-00:02:53,908 --> 00:02:56,500
-Each run caches the ledger records and image
+00:02:52,964 --> 00:02:55,240
+only show up when the image is compared with
 
 68
-00:02:56,500 --> 00:02:59,367
-digests, so a second run at least 24 hours
+00:02:55,240 --> 00:02:55,950
+the ledger.
 
 69
-00:02:59,367 --> 00:03:01,660
-later can be compared record by record:
+00:02:56,733 --> 00:02:58,141
+One run is a snapshot.
 
 70
-00:03:01,660 --> 00:03:04,242
-new versions, dead links, changed flags or
+00:02:58,141 --> 00:03:00,733
+Each run caches the ledger records and image
 
 71
-00:03:04,242 --> 00:03:06,396
-checksums, and findings that appear or
+00:03:00,733 --> 00:03:03,600
+digests, so a second run at least 24 hours
 
 72
-00:03:06,396 --> 00:03:07,150
-disappear.
+00:03:03,600 --> 00:03:05,893
+later can be compared record by record:
 
 73
-00:03:07,967 --> 00:03:09,657
-The limits are stated plainly.
+00:03:05,893 --> 00:03:08,475
+new versions, dead links, changed flags or
 
 74
-00:03:10,127 --> 00:03:14,013
-302 of 393 payloads are encrypted, so content
+00:03:08,475 --> 00:03:10,629
+checksums, and findings that appear or
 
 75
-00:03:14,013 --> 00:03:15,780
-checks say unverifiable.
+00:03:10,629 --> 00:03:11,383
+disappear.
 
 76
-00:03:15,780 --> 00:03:18,097
-We do not verify vendor signatures, and we
+00:03:12,200 --> 00:03:13,890
+The limits are stated plainly.
 
 77
-00:03:18,097 --> 00:03:19,887
-measure from one vantage point.
+00:03:14,360 --> 00:03:18,246
+302 of 393 payloads are encrypted, so content
 
 78
-00:03:19,887 --> 00:03:23,027
-DCLWatch reads only public data, sends only
+00:03:18,246 --> 00:03:20,013
+checks say unverifiable.
 
 79
-00:03:23,027 --> 00:03:26,274
-GET requests, touches no device and never runs
+00:03:20,013 --> 00:03:22,330
+We do not verify vendor signatures, and we
 
 80
-00:03:26,274 --> 00:03:28,707
-image content. Per-vendor results will go to
+00:03:22,330 --> 00:03:24,120
+measure from one vantage point.
 
 81
-00:03:28,707 --> 00:03:31,417
-the vendors and the Alliance after the event.
+00:03:24,120 --> 00:03:27,260
+DCLWatch reads only public data, sends only
 
 82
-00:03:32,233 --> 00:03:35,333
-DCLWatch is open source under the MIT licence
+00:03:27,260 --> 00:03:30,507
+GET requests, touches no device and never runs
 
 83
-00:03:35,333 --> 00:03:38,243
-and ships as a SafeIoT pipeline stage.
+00:03:30,507 --> 00:03:32,940
+image content. Per-vendor results will go to
 
 84
-00:03:38,246 --> 00:03:41,033
-Clone the repository and run the quick harness
+00:03:32,940 --> 00:03:35,650
+the vendors and the Alliance after the event.
 
 85
-00:03:41,033 --> 00:03:42,723
+00:03:36,467 --> 00:03:39,567
+DCLWatch is open source under the MIT licence
+
+86
+00:03:39,567 --> 00:03:42,477
+and ships as a SafeIoT pipeline stage.
+
+87
+00:03:42,480 --> 00:03:45,267
+Clone the repository and run the quick harness
+
+88
+00:03:45,267 --> 00:03:46,957
 to see every check fire.
