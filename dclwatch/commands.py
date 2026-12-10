@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from dclwatch import config, dcl
+from dclwatch import config, dcl, summary as run_summary
 from dclwatch.anon import AliasMap
 from dclwatch.fetch import Fetcher, ota_urls, utcnow
 from dclwatch.i18n import Messages
@@ -38,6 +38,14 @@ def update_meta(path: Path, stage: str, counters: dict, extra: dict) -> dict:
     return meta
 
 
+def mark_started(path: Path, started: str) -> None:
+    """Record ``started_at`` before any request, so a run killed by ``timeout`` still has its true start time."""
+    meta = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if "started_at" not in meta:
+        meta["started_at"] = started
+        dcl.write_json(path, meta)
+
+
 def _getter(transport: Transport, limiter: RateLimiter, rate: float, timeout: float, robots: bool) -> PoliteGetter:
     pol = config.policy()
     return PoliteGetter(transport, limiter, user_agent=pol["user_agent"], rate=rate, timeout=timeout,
@@ -54,6 +62,7 @@ def crawl(args: argparse.Namespace, msg: Messages) -> int:
         print(msg("crawl.dry_run_rate", rate=pol["max_requests_per_second"]))
         return EXIT_OK
     started = utcnow()
+    mark_started(run_dir(args) / "meta.json", started)
     getter = _getter(transport_factory(config.policy()["user_agent"]), limiter_factory(), pol["max_requests_per_second"],
                      pol["timeout_seconds"], True)
     client = dcl.DclClient(getter, ledger, base_url=pol["base_url"], page_limit=pol["page_limit"],
@@ -67,8 +76,8 @@ def crawl(args: argparse.Namespace, msg: Messages) -> int:
     try:
         stats = client.crawl(args.limit, on_vendor=lambda v: names.__setitem__(int(v["vendorID"]), v.get("vendorName", "")),
                              progress=progress)
-    except dcl.TransientError as exc:  # a collection page failed; everything fetched so far stays cached
-        print(msg("crawl.interrupted", error=str(exc)), file=sys.stderr)
+    except (dcl.TransientError, KeyboardInterrupt) as exc:  # stopped early; everything fetched so far stays cached
+        print(msg("crawl.interrupted", error=str(exc) or type(exc).__name__), file=sys.stderr)
         update_meta(run_dir(args) / "meta.json", "crawl", getter.counters.as_dict(), {"started_at": started, "complete": False})
         return EXIT_PARTIAL
     for record in dcl.iter_versions(ledger):
@@ -110,4 +119,19 @@ def fetch(args: argparse.Namespace, msg: Messages) -> int:
     update_meta(rdir / "meta.json", "fetch", getter.counters.as_dict(), {
         "started_at": started, "finished_at": utcnow(), "urls": summary["urls"], "outcomes": summary["outcomes"]})
     print(msg("fetch.done", urls=summary["urls"], ok=summary["outcomes"].get("ok", 0)))
+    return EXIT_OK
+
+
+def summary(args: argparse.Namespace, msg: Messages) -> int:
+    rdir = run_dir(args)
+    if not (rdir / "meta.json").is_file():
+        print(msg("fetch.no_ledger", run=args.run), file=sys.stderr)
+        return 2
+    try:
+        paths = run_summary.write(rdir, args.run, config.cache_dir(args.cache), Path(args.output))
+    except ValueError as exc:
+        print(msg("summary.refused", error=str(exc)), file=sys.stderr)
+        return 1
+    for path in paths:
+        print(msg("summary.wrote", path=str(path)))
     return EXIT_OK

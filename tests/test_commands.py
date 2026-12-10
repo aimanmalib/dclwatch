@@ -167,6 +167,27 @@ class Commands(unittest.TestCase):
         self.crawl_fetch()
         self.assertEqual(os.stat(Path(self.tmp.name, "anon.json")).st_mode & 0o777, 0o600)
 
+    def test_interrupted_crawl_keeps_true_start(self):
+        # timeout's SIGTERM becomes KeyboardInterrupt mid-crawl: started_at is already on disk and the stop is partial.
+        def stop(url, *, max_bytes, timeout):
+            raise KeyboardInterrupt
+        self.fake.get = stop
+        with mock.patch.object(commands, "utcnow", side_effect=["2026-12-01T00:00:00Z", "2026-12-01T01:00:00Z"]):
+            rc, _, err = run("--cache", self.tmp.name, "crawl", "--run", "1")
+        self.assertEqual(rc, commands.EXIT_PARTIAL, err)
+        meta = json.loads(Path(self.tmp.name, "runs/1/meta.json").read_text())
+        self.assertEqual(meta["started_at"], "2026-12-01T00:00:00Z")
+        self.assertFalse(meta["crawl"]["complete"])
+        del self.fake.get
+        with mock.patch.object(commands, "utcnow", return_value="2026-12-02T00:00:00Z"):
+            self.assertEqual(run("--cache", self.tmp.name, "crawl", "--run", "1")[0], 0)
+        self.assertEqual(json.loads(Path(self.tmp.name, "runs/1/meta.json").read_text())["started_at"],
+                         "2026-12-01T00:00:00Z")
+
+    def test_sigterm_becomes_keyboard_interrupt(self):
+        with self.assertRaises(KeyboardInterrupt):
+            cli._stop(15, None)
+
     def test_update_meta_keeps_first_started_at(self):
         path = Path(self.tmp.name, "meta.json")
         commands.update_meta(path, "crawl", {"requests": 2}, {"started_at": "2026-12-01T00:00:00Z", "complete": False})

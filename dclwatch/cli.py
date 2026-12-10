@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import signal
 import sys
 from typing import Callable, Sequence
 
@@ -13,7 +14,7 @@ EXIT_OK = 0
 EXIT_INPUT = 2  # bad arguments (argparse uses 2 as well)
 EXIT_NOT_READY = 3  # sub-command registered but not implemented in this build
 
-COMMANDS = ("crawl", "fetch", "check", "report", "diff")
+COMMANDS = ("crawl", "fetch", "summary", "check", "report", "diff")
 REPORT_FORMATS = ("json", "md")
 
 
@@ -41,6 +42,10 @@ def build_parser(msg: Messages) -> argparse.ArgumentParser:
     fetch.add_argument("--run", type=int, required=True, help=msg("cli.run_help"))
     fetch.add_argument("--limit", type=int, help=msg("cli.limit_help"))
 
+    summary = sub.add_parser("summary", help=msg("cli.summary_help"), description=msg("cli.summary_help"))
+    summary.add_argument("--run", type=int, required=True, help=msg("cli.run_help"))
+    summary.add_argument("-o", "--output", default="results", help=msg("cli.summary_output_help"))
+
     check = sub.add_parser("check", help=msg("cli.check_help"), description=msg("cli.check_help"))
     check.add_argument("--run", type=int, required=True, help=msg("cli.run_help"))
     check.add_argument("-o", "--output", help=msg("cli.output_help"))
@@ -64,10 +69,17 @@ def _not_ready(args: argparse.Namespace, msg: Messages) -> int:
 
 # Sub-commands are wired here as their modules land; until then they report "not ready".
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {name: _not_ready for name in COMMANDS}
-HANDLERS.update(crawl=commands.crawl, fetch=commands.fetch)
+HANDLERS.update(crawl=commands.crawl, fetch=commands.fetch, summary=commands.summary)
+
+
+def _stop(signum: int, frame: object) -> None:
+    """``timeout`` sends SIGTERM; turn it into KeyboardInterrupt so partial counters are still recorded."""
+    raise KeyboardInterrupt
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    if signal.getsignal(signal.SIGTERM) is signal.SIG_DFL:
+        signal.signal(signal.SIGTERM, _stop)
     argv = list(sys.argv[1:] if argv is None else argv)
     msg = Messages(_pre_parse_lang(argv))
     args = build_parser(msg).parse_args(argv)
