@@ -346,6 +346,68 @@
       "title": "Served version without compliance record, or revoked"
     }
   },
+  "concentration": {
+    "by_check": {
+      "D1": {
+        "confirmed": 4,
+        "top_vendor_share": 0.5,
+        "vendors": 3
+      },
+      "D10": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D2": {
+        "confirmed": 26,
+        "top_vendor_share": 0.3846,
+        "vendors": 9
+      },
+      "D3": {
+        "confirmed": 28,
+        "top_vendor_share": 0.3571,
+        "vendors": 12
+      },
+      "D4": {
+        "confirmed": 9,
+        "top_vendor_share": 0.8889,
+        "vendors": 2
+      },
+      "D5": {
+        "confirmed": 47,
+        "top_vendor_share": 0.234,
+        "vendors": 15
+      },
+      "D6": {
+        "confirmed": 3,
+        "top_vendor_share": 0.6667,
+        "vendors": 2
+      },
+      "D7": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D8": {
+        "confirmed": 45,
+        "top_vendor_share": 0.5333,
+        "vendors": 5
+      },
+      "D9": {
+        "confirmed": 132,
+        "top_vendor_share": 0.3182,
+        "vendors": 25
+      }
+    },
+    "definitions": {
+      "entries_any_confirmed": "OTA entries with at least one CONFIRMED label in any check",
+      "top_vendor_share": "share of the check's CONFIRMED entries that belong to its most frequent vendor",
+      "vendors": "distinct vendors whose entries carry that CONFIRMED label"
+    },
+    "entries_any_confirmed": 220,
+    "vendors_any_confirmed": 36,
+    "vendors_with_entries": 56
+  },
   "entries": 449,
   "entries_downloaded": 406,
   "labels": [

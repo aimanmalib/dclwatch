@@ -115,6 +115,20 @@ class CachedRun(unittest.TestCase):
         self.assertEqual(ranges["classes"]["encrypted"], {"entries": 2, "min": 0.9272, "max": 1.0, "margin_to_threshold": 0.0272})
         self.assertNotIn("margin_to_threshold", ranges["classes"]["compressed_gzip"])
 
+    def test_concentration_counts_entries_and_vendors_without_naming_them(self):
+        conf, none = {"label": "CONFIRMED", "reason": "x"}, {"label": "NONE-FOUND", "reason": "y"}
+        trace = [{"alias": "V001-P01/s1", "results": {"D2": conf, "D3": conf}},
+                 {"alias": "V001-P02/s1", "results": {"D2": conf, "D3": none}},
+                 {"alias": "V002-P01/s1", "results": {"D2": conf, "D3": none}},
+                 {"alias": "V003-P01/s1", "results": {"D2": none, "D3": none}}]
+        c = findings.concentration(trace)
+        self.assertEqual((c["entries_any_confirmed"], c["vendors_any_confirmed"], c["vendors_with_entries"]), (3, 2, 3))
+        self.assertEqual(c["by_check"]["D2"], {"confirmed": 3, "vendors": 2, "top_vendor_share": 0.6667})
+        self.assertEqual(c["by_check"]["D3"], {"confirmed": 1, "vendors": 1, "top_vendor_share": 1.0})
+        self.assertNotIn("V001", json.dumps(c))
+        public, _, _ = findings.build(self.run_dir, 1, self.cache)
+        self.assertEqual(set(public["concentration"]["by_check"]), set(public["checks"]))
+
     def test_short_vendor_name_inside_tool_vocabulary_is_not_a_leak(self):
         # regression: a 4-letter vendor name that is part of "NONE-FOUND" or a check title refused every findings file
         data = {"labels": ["NONE-FOUND"], "checks": {"D1": {"title": "OTA URL reachability and transport"}},

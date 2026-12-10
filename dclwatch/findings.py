@@ -83,8 +83,33 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
         "payload_classes": dict(sorted(payload_classes.items())),
         "payload_share_range": share_ranges(shares, float(config.policy()["payload"]["encrypted_random_share_min"])),
         "alias_format": "V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger",
+        "concentration": concentration(trace),
     }
     return public, trace, aliases
+
+
+def concentration(trace: list[dict]) -> dict:
+    """How CONFIRMED findings spread over entries and vendors: a count driven by one vendor reads differently from the
+    same count spread over many. Only counts and shares; vendor aliases are not listed."""
+    vendor = lambda row: row["alias"].split("-", 1)[0]  # noqa: E731
+    confirmed = [row for row in trace if any(r["label"] == "CONFIRMED" for r in row["results"].values())]
+    per_check: dict[str, dict] = {}
+    for cid in sorted({c for row in trace for c in row["results"]}, key=lambda c: int(c[1:])):
+        hits = Counter(vendor(row) for row in trace if row["results"].get(cid, {}).get("label") == "CONFIRMED")
+        total = sum(hits.values())
+        per_check[cid] = {"confirmed": total, "vendors": len(hits),
+                          "top_vendor_share": round(max(hits.values()) / total, 4) if total else None}
+    return {
+        "definitions": {
+            "entries_any_confirmed": "OTA entries with at least one CONFIRMED label in any check",
+            "vendors": "distinct vendors whose entries carry that CONFIRMED label",
+            "top_vendor_share": "share of the check's CONFIRMED entries that belong to its most frequent vendor",
+        },
+        "entries_any_confirmed": len(confirmed),
+        "vendors_any_confirmed": len({vendor(row) for row in confirmed}),
+        "vendors_with_entries": len({vendor(row) for row in trace}),
+        "by_check": per_check,
+    }
 
 
 def share_ranges(shares: dict[str, list[float]], threshold: float) -> dict:
