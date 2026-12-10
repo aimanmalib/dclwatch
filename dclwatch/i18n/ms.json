@@ -24,5 +24,9 @@
   "crawl.done": "Rangkakan selesai: {models} model, {versions} versi perisian, {ota} dengan URL OTA, {failed} gagal.",
   "fetch.no_ledger": "Tiada petikan lejar untuk larian {run}; jalankan 'dclwatch crawl --run {run}' dahulu.",
   "fetch.progress": "... {done}/{total} URL OTA",
-  "fetch.done": "Muat turun selesai: {urls} URL OTA, {ok} imej dimuat turun."
+  "fetch.done": "Muat turun selesai: {urls} URL OTA, {ok} imej dimuat turun.",
+  "cli.summary_help": "tulis ringkasan larian tanpanama (run<n>_meta.json, run<n>_coverage.json)",
+  "cli.summary_output_help": "folder keluaran (lalai: results)",
+  "summary.wrote": "Ditulis {path}",
+  "summary.refused": "Ringkasan tidak ditulis: {error}"
 }

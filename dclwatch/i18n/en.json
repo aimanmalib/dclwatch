@@ -24,5 +24,9 @@
   "crawl.done": "Crawl finished: {models} models, {versions} software versions, {ota} with an OTA URL, {failed} failed.",
   "fetch.no_ledger": "No ledger snapshot for run {run}; run 'dclwatch crawl --run {run}' first.",
   "fetch.progress": "... {done}/{total} OTA URLs",
-  "fetch.done": "Fetch finished: {urls} OTA URLs, {ok} images downloaded."
+  "fetch.done": "Fetch finished: {urls} OTA URLs, {ok} images downloaded.",
+  "cli.summary_help": "write the anonymised run summary (run<n>_meta.json, run<n>_coverage.json)",
+  "cli.summary_output_help": "output folder (default: results)",
+  "summary.wrote": "Wrote {path}",
+  "summary.refused": "Summary not written: {error}"
 }
