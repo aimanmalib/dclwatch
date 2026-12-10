@@ -24,12 +24,12 @@ class Cli(unittest.TestCase):
                 self.assertIn(cmd, out)
 
     def test_unimplemented_command_reports_not_ready(self):
-        rc, _, err = run("check", "--run", "1")
+        rc, _, err = run("diff", "1", "2")
         self.assertEqual(rc, cli.EXIT_NOT_READY)
-        self.assertIn("check", err)
+        self.assertIn("diff", err)
 
     def test_malay_messages(self):
-        rc, _, err = run("--lang", "ms", "check", "--run", "1")
+        rc, _, err = run("--lang", "ms", "diff", "1", "2")
         self.assertEqual(rc, cli.EXIT_NOT_READY)
         self.assertIn("belum tersedia", err)
 

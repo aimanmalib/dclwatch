@@ -30,3 +30,14 @@ Short record of design decisions. Each entry states the decision and the reason.
   only and are refused if any private vendor name or OTA host would be written. A model whose version list answers 404
   (no version published) counts as a request error in `meta.json`; `models_without_versions` in the coverage file
   reports how many there are, and `by_status` keeps the per-status request counts from the next invocation on.
+- **D11 — Check rules are set by what the ledger states, measured on run 1.** One label per check per OTA entry (a
+  version record with an `otaUrl`); the reason codes and rules are in `docs/CHECKS.md`. Choices made from the run-1 data:
+  a size or digest that differs while the checksum matches the served file means the ledger field is wrong
+  (`size_field_wrong`, `checksum_hex_not_base64`) rather than a different file; a file without the Matter identifier is
+  CONFIRMED only when it is the published file (checksum matches), otherwise it is UNVERIFIABLE (an HTML page or other
+  content served instead); only 404/410 count as a dead URL, other refusals are NEEDS-REVIEW; a header vendor ID in the
+  Matter test range is its own reason; D9 separates a product with no compliance record from a version without one and
+  never claims the product was untested. D10 thresholds (share of near-random 4 KiB blocks, 0.9) come from the bimodal
+  split measured on run 1. The public findings file holds counts and aliases only and is refused if any private vendor
+  name or host would be written; the tool's own words (labels, check titles) are cut out before that search so that a
+  short vendor name that is an ordinary word does not block it. The trace with real identifiers stays in the cache.

@@ -1,4 +1,5 @@
-"""Handlers for ``dclwatch crawl`` and ``dclwatch fetch`` (network commands; both resume from the cache)."""
+"""Handlers for the sub-commands: ``crawl`` and ``fetch`` use the network and resume from the cache; ``summary``,
+``check`` and ``report`` read the cache or a results file only."""
 
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from dclwatch import config, dcl, summary as run_summary
+from dclwatch import config, dcl, findings as run_findings, report as run_report, summary as run_summary
 from dclwatch.anon import AliasMap
 from dclwatch.fetch import Fetcher, ota_urls, utcnow
 from dclwatch.i18n import Messages
@@ -143,4 +144,34 @@ def summary(args: argparse.Namespace, msg: Messages) -> int:
         return 1
     for path in paths:
         print(msg("summary.wrote", path=str(path)))
+    return EXIT_OK
+
+
+def check(args: argparse.Namespace, msg: Messages) -> int:
+    rdir = run_dir(args)
+    if not (rdir / "ledger" / "version").is_dir():
+        print(msg("fetch.no_ledger", run=args.run), file=sys.stderr)
+        return 2
+    output = Path(args.output or f"results/run{args.run}_findings.json")
+    try:
+        path = run_findings.write(rdir, args.run, config.cache_dir(args.cache), output)
+    except ValueError as exc:
+        print(msg("summary.refused", error=str(exc)), file=sys.stderr)
+        return 1
+    print(msg("summary.wrote", path=str(path)))
+    return EXIT_OK
+
+
+def report(args: argparse.Namespace, msg: Messages) -> int:
+    try:
+        findings = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(msg("report.bad_input", path=args.input, error=str(exc)), file=sys.stderr)
+        return 2
+    text = run_report.render(findings, args.format, msg)
+    if args.output:
+        Path(args.output).write_text(text, encoding="utf-8")
+        print(msg("summary.wrote", path=args.output))
+    else:
+        sys.stdout.write(text)
     return EXIT_OK

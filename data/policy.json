@@ -43,8 +43,38 @@
     "max_header_tlv_bytes": 65536
   },
   "payload": {
-    "_comment": "Thresholds for D10-D13 are filled in when those checks are implemented.",
-    "entropy_encrypted_min": null,
-    "entropy_compressed_min": null
+    "_comment": "D10 payload class. Entropy is measured on block_bytes blocks at up to sample_blocks evenly spaced offsets; a block at or above block_entropy_random_min bits/byte counts as random (a random 4 KiB block measures about 7.95). Run 1 measured a bimodal split: plaintext images at 0-0.66 random share, encrypted ones at 0.94-1.0 (docs/DECISIONS.md D11).",
+    "block_bytes": 4096,
+    "sample_blocks": 256,
+    "block_entropy_random_min": 7.9,
+    "encrypted_random_share_min": 0.9,
+    "compressed_magics": {
+      "gzip": "1f8b08",
+      "xz": "fd377a585a00",
+      "zstd": "28b52ffd",
+      "bzip2": "425a68",
+      "lz4": "04224d18",
+      "zip": "504b0304",
+      "lzma": "5d00008000"
+    }
+  },
+  "checks": {
+    "_comment": "Ledger rules. D9: CodeRevoked = 3 in x/compliance/types/types.go of the DCL source. D5: Matter test vendor IDs 0xFFF1-0xFFF4 (Matter Core Specification, Vendor ID allocation; connectedhomeip test certificates use them). D1: only 404 Not Found and 410 Gone count as a dead URL; other refusals (403, 429, 5xx) are NEEDS-REVIEW.",
+    "compliance_certification_type": "matter",
+    "compliance_revoked_statuses": [
+      3
+    ],
+    "compliance_status_source": "zigbee-alliance/distributed-compliance-ledger, x/compliance/types/types.go (CodeRevoked = 3)",
+    "examples_per_label": 5,
+    "test_vendor_ids": [
+      65521,
+      65522,
+      65523,
+      65524
+    ],
+    "gone_statuses": [
+      404,
+      410
+    ]
   }
 }

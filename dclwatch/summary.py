@@ -98,20 +98,32 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, dict]:
     return run_meta, coverage
 
 
-def leaks(data: object, secrets: set[str]) -> list[str]:
-    """Private strings (vendor names, hosts) found in any string value of ``data``."""
+def leaks(data: object, secrets: set[str], vocabulary: tuple[str, ...] = (), keys: bool = False) -> list[str]:
+    """Private strings (vendor names, hosts) found in any string value of ``data`` (and dict keys when ``keys``).
+
+    ``vocabulary`` lists the tool's own fixed phrases (labels, check titles); they are cut out of a string before it is
+    searched, so that a short vendor name that happens to be an ordinary word inside them is not a false alarm.
+    """
     found: set[str] = set()
+    vocab = sorted({v.lower() for v in vocabulary if v}, key=len, reverse=True)
+
+    def scan(text: str) -> None:
+        low = text.lower()
+        for phrase in vocab:
+            low = low.replace(phrase, "\x00")
+        found.update(s for s in secrets if len(s) >= 3 and s.lower() in low)
 
     def walk(node: object) -> None:
         if isinstance(node, dict):
-            for value in node.values():
+            for key, value in node.items():
+                if keys and isinstance(key, str):
+                    scan(key)
                 walk(value)
         elif isinstance(node, list):
             for value in node:
                 walk(value)
         elif isinstance(node, str):
-            low = node.lower()
-            found.update(s for s in secrets if len(s) >= 3 and s.lower() in low)
+            scan(node)
 
     walk(data)
     return sorted(found)
