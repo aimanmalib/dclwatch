@@ -1,10 +1,14 @@
 {
   "_comment": "Request policy and thresholds. Code reads every value from here; change behaviour by editing this file.",
   "user_agent": "DCLWatch/0.1 (research)",
+  "_robots_comment": "robots.txt per RFC 9309: 4xx = no rules, 5xx/network = disallow. Statuses below are treated as 'no robots file' (the DCL REST gateway answers 501 Not Implemented).",
+  "robots_absent_statuses": [
+    501
+  ],
   "dcl": {
     "base_url": "https://on.dcl.csa-iot.org",
     "max_requests_per_second": 2,
-    "page_limit": 100,
+    "page_limit": 1000,
     "timeout_seconds": 30,
     "retries": 4,
     "backoff_seconds": 2,
@@ -16,7 +20,9 @@
     "timeout_seconds": 60,
     "max_redirects": 5,
     "respect_robots_txt": true,
-    "methods": ["GET"]
+    "methods": [
+      "GET"
+    ]
   },
   "cache": {
     "default_dir": "~/.cache/dclwatch",

@@ -6,7 +6,7 @@ import argparse
 import sys
 from typing import Callable, Sequence
 
-from dclwatch import __version__
+from dclwatch import __version__, commands
 from dclwatch.i18n import DEFAULT_LANG, Messages, available
 
 EXIT_OK = 0
@@ -64,6 +64,7 @@ def _not_ready(args: argparse.Namespace, msg: Messages) -> int:
 
 # Sub-commands are wired here as their modules land; until then they report "not ready".
 HANDLERS: dict[str, Callable[[argparse.Namespace, Messages], int]] = {name: _not_ready for name in COMMANDS}
+HANDLERS.update(crawl=commands.crawl, fetch=commands.fetch)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

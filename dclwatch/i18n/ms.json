@@ -17,5 +17,12 @@
   "cli.diff_old_help": "nombor larian terdahulu",
   "cli.diff_new_help": "nombor larian terkemudian",
   "cli.not_ready": "'{command}' belum tersedia dalam binaan ini.",
-  "cli.bad_run": "nombor larian mesti 1 atau lebih (diberi {run})."
+  "cli.bad_run": "nombor larian mesti 1 atau lebih (diberi {run}).",
+  "crawl.dry_run_rate": "Larian kering: tiada permintaan dihantar. Rangkakan sebenar dihadkan {rate} permintaan sesaat.",
+  "crawl.progress": "... {models} model, {versions} versi, {ota} dengan URL OTA",
+  "crawl.interrupted": "Rangkakan terhenti ({error}); kemajuan disimpan dalam cache, jalankan arahan yang sama untuk menyambung.",
+  "crawl.done": "Rangkakan selesai: {models} model, {versions} versi perisian, {ota} dengan URL OTA, {failed} gagal.",
+  "fetch.no_ledger": "Tiada petikan lejar untuk larian {run}; jalankan 'dclwatch crawl --run {run}' dahulu.",
+  "fetch.progress": "... {done}/{total} URL OTA",
+  "fetch.done": "Muat turun selesai: {urls} URL OTA, {ok} imej dimuat turun."
 }

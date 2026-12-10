@@ -12,3 +12,10 @@ Short record of design decisions. Each entry states the decision and the reason.
   kept in the local cache directory only and is never committed.
 - **D5 — Official slide template.** `slides/template.pptx` is the official SafeIoT template exported as PPTX; the deck is
   generated on top of its own layouts.
+- **D6 — robots.txt for every host, RFC 9309 semantics.** The DCL gateway's 501 answer to `/robots.txt` is treated as
+  "no robots file" through `robots_absent_statuses` in the policy; other server errors mean "do not fetch".
+- **D7 — Own OTA header reader.** A small TLV reader in `dclwatch/otaheader.py` instead of importing connectedhomeip
+  (which needs its Python controller package); the reference tool is used only to generate and cross-check test images.
+- **D8 — Large ledger pages.** Collection pages are requested 1000 items at a time (measured to work), which keeps the
+  number of DCL requests low; per-model and per-version records still need one request each.
+

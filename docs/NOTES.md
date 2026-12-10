@@ -19,7 +19,35 @@ Working notes that support the paper and the decisions in [DECISIONS.md](DECISIO
   `/dcl/model/versions/{vid}/{pid}`, `/dcl/model/versions/{vid}/{pid}/{softwareVersion}`,
   `/dcl/compliance/compliance-info` (paged). The endpoint answers `/robots.txt` with HTTP 501 (no robots file).
   Field definitions: <https://github.com/zigbee-alliance/distributed-compliance-ledger>.
+- Also used: `/dcl/vendorinfo/vendors` (paged) for vendor names, which only feed the local alias map.
+- Measured 2026-12-10: collection pages accept `pagination.limit=1000` (about 650 KB, 5 s per compliance page), so the
+  crawler uses 1000 per page; `pagination.count_total=true` returns the total as a string in `pagination.total`.
+  `otaFileSize` is a string; `otaChecksumType` uses the IANA Named Information hash ids (1 = SHA-256);
+  `otaChecksum` is base64. An unknown `{vid}/{pid}` answers HTTP 404 with a JSON error body.
+
+## robots.txt and request pacing
+- Every host, including the DCL, is asked for `/robots.txt` once. RFC 9309 rules: 4xx = no rules; server or network
+  error = complete disallow (the image is then recorded as not fetched). `robots_absent_statuses` in
+  `data/policy.json` lists statuses treated like 4xx: the DCL REST gateway answers 501 Not Implemented.
+- A TLS or network failure while reading robots.txt is recorded as a TLS/network failure of that image URL.
+- Redirects are followed one hop at a time (each hop rate-limited, robots-checked and recorded), up to
+  `max_redirects`.
+
+## Matter OTA image header
+- Layout per the Matter Core Specification ("OTA Software Update File Format") and the reference tool
+  `src/app/ota_image_tool.py` in project-chip/connectedhomeip (read at commit
+  `e7fd3b2d03f55e91d1dd4785bd843231db891dd1`, file SHA-256
+  `6529984215e08e378449b06723cd649e90ad02a292c83d7e6ba7df4223ec3bd2`): little-endian `uint32` file identifier
+  `0x1BEEF11E`, `uint64` total size, `uint32` header size, then a TLV structure with context tags 0 vendor id,
+  1 product id, 2 software version, 3 version string, 4 payload size, 5/6 min/max applicable version (optional),
+  7 release notes URL (optional), 8 digest type, 9 digest. DCLWatch has its own small TLV reader
+  (`dclwatch/otaheader.py`); the reference tool is not vendored.
+- Parse failures carry a reason code (`bad_magic`, `too_short`, `tlv_truncated`, `missing_field`,
+  `unknown_digest_type`, ...); the checks decide how each reason is labelled.
 
 ## Data locations
 - Ledger snapshots, downloaded images and the vendor alias map are kept in a local cache directory outside the
-  repository (default `~/.cache/dclwatch/`, configured in `data/policy.json`).
+  repository (default `~/.cache/dclwatch/`, configured in `data/policy.json`):
+  `runs/<n>/ledger/` (raw DCL JSON, resumable), `runs/<n>/fetch/<sha256(url)>.json` (one record per OTA URL),
+  `runs/<n>/meta.json` (`started_at` written once), `ota/<sha256>` (image bytes), `anon.json` (alias map, mode 0600).
+  When free disk is below `min_free_disk_bytes`, images are deleted after hashing and header parsing.

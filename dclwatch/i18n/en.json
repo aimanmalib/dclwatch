@@ -17,5 +17,12 @@
   "cli.diff_old_help": "earlier run number",
   "cli.diff_new_help": "later run number",
   "cli.not_ready": "'{command}' is not available in this build yet.",
-  "cli.bad_run": "run number must be 1 or greater (got {run})."
+  "cli.bad_run": "run number must be 1 or greater (got {run}).",
+  "crawl.dry_run_rate": "Dry run: no request was sent. Live crawls are limited to {rate} requests per second.",
+  "crawl.progress": "... {models} models, {versions} versions, {ota} with an OTA URL",
+  "crawl.interrupted": "Crawl interrupted ({error}); progress is cached, run the same command again to resume.",
+  "crawl.done": "Crawl finished: {models} models, {versions} software versions, {ota} with an OTA URL, {failed} failed.",
+  "fetch.no_ledger": "No ledger snapshot for run {run}; run 'dclwatch crawl --run {run}' first.",
+  "fetch.progress": "... {done}/{total} OTA URLs",
+  "fetch.done": "Fetch finished: {urls} OTA URLs, {ok} images downloaded."
 }
