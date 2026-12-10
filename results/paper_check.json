@@ -1,7 +1,7 @@
 {
   "schema": "dclwatch.paper-check/1",
   "pdf": "main.pdf",
-  "sha256": "1de51f89bb9f6be09a2de094ded73d2dc14b9f847a9532dc2cb7377f8a2e4643",
+  "sha256": "0e44fa0af4a1e3b7c35899314cc833c2ac3ec17b1753fd8369a4626f6b766728",
   "total_pages": 6,
   "body_pages": 5,
   "limits": {
@@ -16,6 +16,6 @@
   "fonts_embedded": true,
   "fonts_not_embedded": [],
   "tbd": 0,
-  "words": 4574,
+  "words": 4565,
   "ok": true
 }

@@ -176,3 +176,20 @@ class Documented(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PayloadScanSummary(unittest.TestCase):
+    @staticmethod
+    def row(alias, image, d11):
+        scan = {"D11": {"matches": []}, "D12": {}, "D13": {"versions": []}}
+        results = {"D11": {"label": d11}, "D12": {"label": "NONE-FOUND"}, "D13": {"label": "NONE-FOUND"}}
+        return {"alias": alias, "image": image, "payload": {"scan": scan}, "results": results}
+
+    def test_entries_sharing_one_file_count_once_as_images(self):
+        trace = [self.row("V001-P01/s1", "a" * 64, "CONFIRMED"), self.row("V001-P02/s1", "a" * 64, "CONFIRMED"),
+                 self.row("V002-P01/s1", "b" * 64, "CONFIRMED"), self.row("V003-P01/s1", "c" * 64, "NONE-FOUND"),
+                 {"alias": "V004-P01/s1", "image": "d" * 64, "payload": {"scan": None}, "results": {}}]
+        scan = findings.payload_scan(trace)
+        self.assertEqual(scan["labels_on_scanned"]["D11"], {"CONFIRMED": 3, "NONE-FOUND": 1})
+        self.assertEqual(scan["images_by_label"]["D11"], {"CONFIRMED": 2, "NONE-FOUND": 1})
+        self.assertEqual((scan["entries_scanned"], scan["images_scanned"]), (4, 3))

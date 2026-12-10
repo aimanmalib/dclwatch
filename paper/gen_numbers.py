@@ -126,6 +126,9 @@ def findings_macros(fnd: dict) -> dict[str, str]:
     scan = fnd["payload_scan"]
     out["ScanEntries"] = num(scan["entries_scanned"])
     out["ScanImages"] = num(scan["images_scanned"])
+    for cid, by_label in scan["images_by_label"].items():
+        for label, short in LABELS.items():
+            out[f"{check_name(cid)}{short}Images"] = num(by_label.get(label, 0))
     out["ScanCredentialFiles"] = num(len(scan["D11_credentials"]))
     out["CredFiles"] = num(scan["credential_catalogue_files"])
     out["ScanMaxDistance"] = num(scan["max_distance_bytes"])

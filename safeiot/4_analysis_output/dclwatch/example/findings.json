@@ -436,6 +436,17 @@
     "D13_versions": [],
     "credential_catalogue_files": 368,
     "entries_scanned": 7,
+    "images_by_label": {
+      "D11": {
+        "NONE-FOUND": 7
+      },
+      "D12": {
+        "NONE-FOUND": 7
+      },
+      "D13": {
+        "NONE-FOUND": 7
+      }
+    },
     "images_scanned": 7,
     "labels_on_scanned": {
       "D11": {

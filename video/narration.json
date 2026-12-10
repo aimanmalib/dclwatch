@@ -57,7 +57,7 @@
       "id": "examples",
       "start": 130.2,
       "seconds": 31.0,
-      "say": "The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 16 plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.",
+      "say": "The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 15 plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.",
       "visual": "slide: SAFE-IoT — Two Column"
     },
     {

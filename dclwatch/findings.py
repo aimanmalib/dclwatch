@@ -90,7 +90,8 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, list[dict], Alias
 
 
 def payload_scan(trace: list[dict]) -> dict:
-    """What D11-D13 saw inside plaintext payloads: entries and distinct images scanned, which public test credentials
+    """What D11-D13 saw inside plaintext payloads: entries and distinct images scanned (and per label: several entries
+    can serve one file), which public test credentials
     matched (catalogue file names), D12 distances and D13 library versions. Public facts only; no aliases."""
     rows = [row for row in trace if (row.get("payload") or {}).get("scan") is not None]
     images = {row["image"] for row in rows}
@@ -109,12 +110,15 @@ def payload_scan(trace: list[dict]) -> dict:
             rec = versions.setdefault((v["library"], v["version"]), {**v, "entries": 0})
             rec["entries"] += 1
     labels = {cid: dict(Counter(row["results"][cid]["label"] for row in rows)) for cid in ("D11", "D12", "D13")}
+    images_by_label = {cid: {label: len({row["image"] for row in rows if row["results"][cid]["label"] == label})
+                             for label in labels[cid]} for cid in labels}
     return {
         "scope": "OTA entries whose payload D10 classed as plaintext; other entries are UNVERIFIABLE for D11-D13",
         "entries_scanned": len(rows), "images_scanned": len(images),
         "credential_catalogue_files": len(testcreds.load()["files"]),
         "max_distance_bytes": int(config.policy()["payload_scan"]["max_distance_bytes"]),
         "labels_on_scanned": labels,
+        "images_by_label": images_by_label,
         "D11_credentials": dict(sorted(creds.items())), "D11_kinds": dict(sorted(kinds.items())),
         "D12_distance_bytes": {"entries": len(distances), "min": min(distances), "max": max(distances)} if distances else
                               {"entries": 0},

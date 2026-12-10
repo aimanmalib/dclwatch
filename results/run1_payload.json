@@ -155,6 +155,19 @@
   },
   "credential_catalogue_files": 368,
   "entries_scanned": 87,
+  "images_by_label": {
+    "D11": {
+      "CONFIRMED": 15,
+      "NONE-FOUND": 67
+    },
+    "D12": {
+      "NEEDS-REVIEW": 8,
+      "NONE-FOUND": 74
+    },
+    "D13": {
+      "NONE-FOUND": 82
+    }
+  },
   "images_scanned": 82,
   "labels_on_scanned": {
     "D11": {

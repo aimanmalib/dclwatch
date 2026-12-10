@@ -49,7 +49,7 @@ Then we ran it on the whole production ledger: 5,687 of 5,687 models, 6,307 soft
 
 *Visual: slide: SAFE-IoT — Two Column*
 
-The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 16 plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.
+The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 15 plaintext images ship the private key of the SDK's public development attestation credentials, so a device using it cannot prove it is genuine. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.
 
 ## 2:41 Slide 8: baseline (~23 s)
 

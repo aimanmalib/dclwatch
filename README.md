@@ -38,7 +38,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | Header vendor, product or version differs from the ledger (D5) | 47, of which 13 carry a test vendor ID |
 | Marked invalid in the ledger, same image still served (D8) | 45 |
 | Served version with no compliance record (D9) | 132 |
-| Plaintext images that ship the SDK's public development attestation private key (D11) | 16 of 87 plaintext entries, from 5 vendors |
+| Plaintext OTA entries that ship the SDK's public development attestation private key (D11) | 16 of 87 plaintext entries (15 distinct images), from 5 vendors |
 | Default test passcode next to the default discriminator (D12, needs review) | 8 |
 | Encrypted payloads (content checks report UNVERIFIABLE) | 302 of 393 |
 | Synthetic benchmark | 190 images (160 with a seeded defect, 30 clean controls), 16 defect types: precision and recall 1.0 for all 9 checks, control false-positive rate 0.0 |

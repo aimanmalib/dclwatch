@@ -17,7 +17,8 @@ First release, submitted to the SafeIoT Hackathon 2026 (Track 1).
   pinned SDK commit, fingerprints only), default test passcode near the default discriminator, library versions with
   listed CVEs.
 - Checks D1 to D10 with `CONFIRMED`, `NEEDS-REVIEW`, `UNVERIFIABLE` and `NONE-FOUND` labels and reason codes.
-- Anonymised findings (JSON) and reports in English and Malay.
+- Anonymised findings (JSON) and reports in English and Malay; the payload-scan summary counts distinct images per
+  label as well as OTA entries, since several entries can serve the same file.
 - Synthetic OTA benchmark with mutation operators, clean controls and the reference OTA image tool as baseline.
 - SafeIoT Track 1 pipeline folders and the `run.sh quick|full|clean-clone` harness.
 - Paper, slides on the official template, and the README generator that reads `results/`.
