@@ -1,7 +1,7 @@
 {
   "schema": "dclwatch.narration/1",
   "words_per_minute": 150,
-  "estimated_seconds": 226.8,
+  "estimated_seconds": 232.0,
   "max_seconds": 270,
   "segments": [
     {
@@ -35,55 +35,55 @@
     {
       "id": "harness",
       "start": 77.6,
-      "seconds": 20.6,
-      "say": "Here is the SafeIoT pipeline harness on its committed sample. From a clean clone it checks 19 synthetic cases, one for each kind of defect plus clean controls, and flags 19 of 19 as expected in 0.8 seconds. The same command with a live option reads the real ledger.",
-      "visual": "screen: terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample (19 cases)"
+      "seconds": 25.8,
+      "say": "Here is the SafeIoT pipeline harness on its committed sample. It checks 19 synthetic cases, one for each kind of defect plus clean controls, and flags 19 of 19 as expected, with no network. Its report gives every check a label, a reason code and anonymised examples, in English and Malay. The same command with a live option reads the real ledger.",
+      "visual": "screen: terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample (19 cases), then the Markdown report written by that run"
     },
     {
       "id": "run-divider",
-      "start": 98.2,
+      "start": 103.4,
       "seconds": 14.6,
       "say": "Then we ran it on the whole production ledger: 5,687 of 5,687 models, 6,307 software versions, and 399 images downloaded from 71 vendor hosts, at no more than one request per second per host.",
       "visual": "slide: SAFE-IoT — Section Divider"
     },
     {
       "id": "findings",
-      "start": 112.8,
+      "start": 118.0,
       "seconds": 12.2,
       "say": "220 of 449 OTA entries, 49 percent, from 36 of 56 vendors, carry at least one confirmed defect. Vendors are anonymised; the mapping never leaves the measuring machine.",
       "visual": "slide: SAFE-IoT — Light Content"
     },
     {
       "id": "examples",
-      "start": 125.0,
+      "start": 130.2,
       "seconds": 24.2,
       "say": "The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 13 images carry a test vendor ID. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.",
       "visual": "slide: SAFE-IoT — Two Column"
     },
     {
       "id": "baseline",
-      "start": 149.2,
+      "start": 154.4,
       "seconds": 22.6,
       "say": "To test the wiring we built 190 synthetic images with the Matter SDK's own tool and planted 16 kinds of defect. DCLWatch finds all of them with no false positives on clean controls. The SDK tool alone sees 3 kinds; the other 13 only show up when the image is compared with the ledger.",
       "visual": "slide: SAFE-IoT — Dark Content"
     },
     {
       "id": "continuous",
-      "start": 171.8,
+      "start": 177.0,
       "seconds": 18.2,
       "say": "One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least 24 hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear.",
       "visual": "slide: SAFE-IoT — Light Content"
     },
     {
       "id": "limits",
-      "start": 190.0,
+      "start": 195.2,
       "seconds": 24.6,
       "say": "The limits are stated plainly. 302 of 393 payloads are encrypted, so content checks say unverifiable. We do not verify vendor signatures, and we measure from one vantage point. DCLWatch reads only public data, sends only GET requests, touches no device and never runs image content. Per-vendor results will go to the vendors and the Alliance after the event.",
       "visual": "slide: SAFE-IoT — Dark Content"
     },
     {
       "id": "close",
-      "start": 214.6,
+      "start": 219.8,
       "seconds": 12.2,
       "say": "DCLWatch is open source under the MIT licence and ships as a SafeIoT pipeline stage. Clone the repository and run the quick harness to see every check fire.",
       "visual": "slide: SAFE-IoT — Section Divider"

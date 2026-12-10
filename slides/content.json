@@ -92,8 +92,8 @@
     },
     {
       "id": "harness",
-      "screen": "terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample ({nQuickCases} cases)",
-      "say": "Here is the SafeIoT pipeline harness on its committed sample. From a clean clone it checks {nQuickCases} synthetic cases, one for each kind of defect plus clean controls, and flags {nQuickOk} of {nQuickCases} as expected in {nQuickSeconds} seconds. The same command with a live option reads the real ledger."
+      "screen": "terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample ({nQuickCases} cases), then the Markdown report written by that run",
+      "say": "Here is the SafeIoT pipeline harness on its committed sample. It checks {nQuickCases} synthetic cases, one for each kind of defect plus clean controls, and flags {nQuickOk} of {nQuickCases} as expected, with no network. Its report gives every check a label, a reason code and anonymised examples, in English and Malay. The same command with a live option reads the real ledger."
     },
     {
       "id": "run-divider",

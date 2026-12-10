@@ -1,7 +1,7 @@
 # DCLWatch pitch video: narration script
 
 Built by `slides/build_slides.py` from `slides/content.json`; numbers come from `results/`.
-Estimated length at 150 words per minute: **3:47** (limit 4:30).
+Estimated length at 150 words per minute: **3:52** (limit 4:30).
 
 ## 0:00 Slide 1: title (~11 s)
 
@@ -27,49 +27,49 @@ DCLWatch reads every model and version from the ledger's public interface, downl
 
 Each check maps to a class in the Track 1 taxonomy: insecure update mechanisms, or inconsistencies between the specification and what vendors deploy. Check D10 classifies the payload, and encrypted payloads are never guessed at. Every verdict is confirmed, needs review, unverifiable, or none found, and carries a reason code.
 
-## 1:18 Screen recording: harness (~21 s)
+## 1:18 Screen recording: harness (~26 s)
 
-*Visual: screen: terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample (19 cases)*
+*Visual: screen: terminal recording of safeiot/pipeline_harness/dclwatch/run.sh quick on the committed synthetic sample (19 cases), then the Markdown report written by that run*
 
-Here is the SafeIoT pipeline harness on its committed sample. From a clean clone it checks 19 synthetic cases, one for each kind of defect plus clean controls, and flags 19 of 19 as expected in 0.8 seconds. The same command with a live option reads the real ledger.
+Here is the SafeIoT pipeline harness on its committed sample. It checks 19 synthetic cases, one for each kind of defect plus clean controls, and flags 19 of 19 as expected, with no network. Its report gives every check a label, a reason code and anonymised examples, in English and Malay. The same command with a live option reads the real ledger.
 
-## 1:38 Slide 5: run-divider (~15 s)
+## 1:43 Slide 5: run-divider (~15 s)
 
 *Visual: slide: SAFE-IoT — Section Divider*
 
 Then we ran it on the whole production ledger: 5,687 of 5,687 models, 6,307 software versions, and 399 images downloaded from 71 vendor hosts, at no more than one request per second per host.
 
-## 1:53 Slide 6: findings (~12 s)
+## 1:58 Slide 6: findings (~12 s)
 
 *Visual: slide: SAFE-IoT — Light Content*
 
 220 of 449 OTA entries, 49 percent, from 36 of 56 vendors, carry at least one confirmed defect. Vendors are anonymised; the mapping never leaves the measuring machine.
 
-## 2:05 Slide 7: examples (~24 s)
+## 2:10 Slide 7: examples (~24 s)
 
 *Visual: slide: SAFE-IoT — Two Column*
 
 The largest group: 132 entries serve a version or product with no compliance record. 45 are marked invalid while the same file is still served. 13 images carry a test vendor ID. And some records cannot be checked at all: 13 checksums are written in hex instead of base64, so a careful provider must refuse a legitimate update.
 
-## 2:29 Slide 8: baseline (~23 s)
+## 2:34 Slide 8: baseline (~23 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 
 To test the wiring we built 190 synthetic images with the Matter SDK's own tool and planted 16 kinds of defect. DCLWatch finds all of them with no false positives on clean controls. The SDK tool alone sees 3 kinds; the other 13 only show up when the image is compared with the ledger.
 
-## 2:52 Slide 9: continuous (~18 s)
+## 2:57 Slide 9: continuous (~18 s)
 
 *Visual: slide: SAFE-IoT — Light Content*
 
 One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least 24 hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear.
 
-## 3:10 Slide 10: limits (~25 s)
+## 3:15 Slide 10: limits (~25 s)
 
 *Visual: slide: SAFE-IoT — Dark Content*
 
 The limits are stated plainly. 302 of 393 payloads are encrypted, so content checks say unverifiable. We do not verify vendor signatures, and we measure from one vantage point. DCLWatch reads only public data, sends only GET requests, touches no device and never runs image content. Per-vendor results will go to the vendors and the Alliance after the event.
 
-## 3:35 Slide 11: close (~12 s)
+## 3:40 Slide 11: close (~12 s)
 
 *Visual: slide: SAFE-IoT — Section Divider*
 
