@@ -115,3 +115,7 @@ Short record of design decisions. Each entry states the decision and the reason.
   vendor name inside "Development" made the leak check refuse the first findings file. Measured on run 1: D11 found
   the same three files (development DAC key and certificate plus the development PAI) in every matching image; D13
   found no version strings at all, reported as `NONE-FOUND` with the limitation stated.
+- **D19 — The pitch video link is data, not README text.** `data/video.json` holds the unlisted YouTube URL, the
+  measured length and the SHA-256 of the uploaded file. `docs/gen_readme.py` writes the README link row (video first,
+  "▶︎ Demo video (3 min 48 s)") and the form's video row from it; without a URL the row falls back to the demo report.
+  A local test compares length and hash with the render record when it exists; a new upload means editing one file.
