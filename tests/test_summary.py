@@ -22,6 +22,10 @@ class Summary(unittest.TestCase):
             "softwareVersionValid": False}}).encode())
         r[f"{v}/4"] = otabuild.ok(json.dumps({"modelVersion": {"vid": 65521, "pid": 32769, "softwareVersion": 4,
                                                                "otaUrl": OTA}}).encode())
+        first = next(k for k in r if "/dcl/model/models?" in k)
+        r[first] = otabuild.ok(json.dumps({"model": [{"vid": 65521, "pid": 32769}, {"vid": 65521, "pid": 32770}],
+                                           "pagination": {"total": "2"}}).encode())
+        r[f"{BASE}/dcl/model/versions/65521/32770"] = otabuild.ok(status=404)
         r["http://dead.test/robots.txt"] = otabuild.ok(status=404)
         r[DEAD] = otabuild.ok(status=404)
         self.fake = RecordingTransport(r)
@@ -43,7 +47,11 @@ class Summary(unittest.TestCase):
 
     def test_coverage_counts_and_ratios(self):
         meta, cov = self.summarise()
-        self.assertEqual((cov["models_total"], cov["models_crawled"], cov["versions"]), (1, 1, 3))
+        self.assertEqual((cov["models_total"], cov["models_crawled"], cov["versions"]), (2, 2, 3))
+        self.assertEqual(cov["models_without_versions"], 1)
+        self.assertEqual(meta["crawl"]["by_status"].get("404"), 1)
+        self.assertEqual(meta["crawl"]["errors"], sum(n for k, n in meta["crawl"]["by_status"].items()
+                                                      if not k.isdigit() or int(k) >= 400))
         self.assertEqual((cov["ota_entries"], cov["ota_urls_unique"], cov["ota_downloaded"]), (3, 2, 1))
         self.assertEqual(cov["ota_live_ratio"], 0.5)
         self.assertEqual(cov["ota_entries_live_ratio"], round(2 / 3, 4))

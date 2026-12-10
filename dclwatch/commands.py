@@ -33,7 +33,10 @@ def update_meta(path: Path, stage: str, counters: dict, extra: dict) -> dict:
     extra.pop("started_at", None)
     old = meta.get(stage, {})
     merged = {k: old.get(k, 0) + counters.get(k, 0) for k in ("requests", "bytes", "errors")}
-    meta[stage] = {**old, **extra, **merged, "invocations": old.get("invocations", 0) + 1}
+    statuses = dict(old.get("by_status", {}))
+    for key, n in counters.get("by_status", {}).items():
+        statuses[key] = statuses.get(key, 0) + n
+    meta[stage] = {**old, **extra, **merged, "by_status": statuses, "invocations": old.get("invocations", 0) + 1}
     dcl.write_json(path, meta)
     return meta
 

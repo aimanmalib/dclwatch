@@ -18,6 +18,7 @@ from dclwatch.fetch import dir_size, url_key
 DEFINITIONS = {
     "models_total": "pagination total reported by the DCL for /dcl/model/models",
     "models_crawled": "models whose software-version list was read in this run",
+    "models_without_versions": "models whose software-version list answered 404 (no version published)",
     "versions": "software-version records read (one GET each)",
     "ota_entries": "software-version records with a non-empty otaUrl",
     "ota_urls_unique": "distinct otaUrl values (each fetched once)",
@@ -31,10 +32,14 @@ def _ratio(num: int, den: int) -> float | None:
     return round(num / den, 4) if den else None
 
 
+def _not_found(folder: Path) -> int:
+    return sum(1 for p in folder.glob("*.json") if "_http_status" in json.loads(p.read_text(encoding="utf-8")))
+
+
 def _stage(meta: dict, name: str) -> dict:
     stage = meta.get(name, {})
     return {k: stage.get(k, 0) for k in ("requests", "bytes", "errors", "invocations")} | {
-        "started_at": stage.get("started_at"), "finished_at": stage.get("finished_at"), "complete": stage.get("complete")}
+        "finished_at": stage.get("finished_at"), "complete": stage.get("complete"), "by_status": stage.get("by_status", {})}
 
 
 def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, dict]:
@@ -71,6 +76,7 @@ def build(run_dir: Path, run: int, cache: Path) -> tuple[dict, dict]:
         "run": run, "definitions": DEFINITIONS,
         "models_total": crawl.get("models_total"), "models_crawled": crawl.get("models_crawled"),
         "crawl_complete": bool(crawl.get("complete")),
+        "models_without_versions": _not_found(run_dir / "ledger" / "versions"),
         "vendors_with_models": len({int(v["vid"]) for v in versions}),
         "versions": len(versions), "versions_missing": crawl.get("versions_missing", 0),
         "versions_valid_false": sum(1 for v in versions if v.get("softwareVersionValid") is False),

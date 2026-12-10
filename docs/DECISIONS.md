@@ -27,4 +27,6 @@ Short record of design decisions. Each entry states the decision and the reason.
   host; at the policy rate of 2 requests per second a full crawl then takes hours instead of most of a day. A run's
   `started_at` is written before its first request and never replaced, and a `timeout` stop is recorded as partial, so
   the 24-hour gap between two runs is measured from the real start. Run summaries (`dclwatch summary`) contain counts
-  only and are refused if any private vendor name or OTA host would be written.
+  only and are refused if any private vendor name or OTA host would be written. A model whose version list answers 404
+  (no version published) counts as a request error in `meta.json`; `models_without_versions` in the coverage file
+  reports how many there are, and `by_status` keeps the per-status request counts from the next invocation on.
