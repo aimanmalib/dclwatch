@@ -184,6 +184,26 @@ class Commands(unittest.TestCase):
         self.assertEqual(json.loads(Path(self.tmp.name, "runs/1/meta.json").read_text())["started_at"],
                          "2026-12-01T00:00:00Z")
 
+    def test_interrupted_fetch_records_partial_counters(self):
+        self.assertEqual(run("--cache", self.tmp.name, "crawl", "--run", "1")[0], 0)
+        real_get = self.fake.get
+
+        def stop(url, *, max_bytes, timeout):
+            if url == OTA:
+                raise KeyboardInterrupt
+            return real_get(url, max_bytes=max_bytes, timeout=timeout)
+        self.fake.get = stop
+        rc, _, err = run("--cache", self.tmp.name, "fetch", "--run", "1")
+        self.assertEqual(rc, commands.EXIT_PARTIAL, err)
+        meta = json.loads(Path(self.tmp.name, "runs/1/meta.json").read_text())
+        self.assertFalse(meta["fetch"]["complete"])
+        self.assertGreaterEqual(meta["fetch"]["requests"], 1)  # the robots.txt GET before the stop is counted
+        del self.fake.get
+        self.assertEqual(run("--cache", self.tmp.name, "fetch", "--run", "1")[0], 0)
+        meta = json.loads(Path(self.tmp.name, "runs/1/meta.json").read_text())
+        self.assertTrue(meta["fetch"]["complete"])
+        self.assertEqual(meta["fetch"]["invocations"], 2)
+
     def test_sigterm_becomes_keyboard_interrupt(self):
         with self.assertRaises(KeyboardInterrupt):
             cli._stop(15, None)

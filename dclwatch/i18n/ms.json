@@ -28,5 +28,6 @@
   "cli.summary_help": "tulis ringkasan larian tanpanama (run<n>_meta.json, run<n>_coverage.json)",
   "cli.summary_output_help": "folder keluaran (lalai: results)",
   "summary.wrote": "Ditulis {path}",
-  "summary.refused": "Ringkasan tidak ditulis: {error}"
+  "summary.refused": "Ringkasan tidak ditulis: {error}",
+  "fetch.interrupted": "Muat turun terhenti; rekod yang sudah dimuat turun disimpan, jalankan arahan yang sama untuk menyambung."
 }

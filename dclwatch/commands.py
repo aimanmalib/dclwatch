@@ -114,10 +114,16 @@ def fetch(args: argparse.Namespace, msg: Messages) -> int:
                       max_redirects=vh["max_redirects"], min_free_bytes=pol["cache"]["min_free_disk_bytes"],
                       cache_max_bytes=pol["cache"]["max_bytes"], retry_outcomes=vh["retry_outcomes"])
     urls = ota_urls(versions)
-    summary = fetcher.run(rdir, urls, args.limit,
-                          progress=lambda i, n: print(msg("fetch.progress", done=i, total=n), file=sys.stderr) if i % 25 == 0 else None)
+    try:
+        summary = fetcher.run(rdir, urls, args.limit, progress=lambda i, n: print(
+            msg("fetch.progress", done=i, total=n), file=sys.stderr) if i % 25 == 0 else None)
+    except KeyboardInterrupt:  # timeout's SIGTERM: records written so far stay; the next fetch resumes
+        print(msg("fetch.interrupted"), file=sys.stderr)
+        update_meta(rdir / "meta.json", "fetch", getter.counters.as_dict(), {"started_at": started, "complete": False})
+        return EXIT_PARTIAL
     update_meta(rdir / "meta.json", "fetch", getter.counters.as_dict(), {
-        "started_at": started, "finished_at": utcnow(), "urls": summary["urls"], "outcomes": summary["outcomes"]})
+        "started_at": started, "finished_at": utcnow(), "complete": args.limit is None, "urls": summary["urls"],
+        "outcomes": summary["outcomes"]})
     print(msg("fetch.done", urls=summary["urls"], ok=summary["outcomes"].get("ok", 0)))
     return EXIT_OK
 

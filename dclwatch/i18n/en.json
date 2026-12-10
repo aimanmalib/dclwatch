@@ -28,5 +28,6 @@
   "cli.summary_help": "write the anonymised run summary (run<n>_meta.json, run<n>_coverage.json)",
   "cli.summary_output_help": "output folder (default: results)",
   "summary.wrote": "Wrote {path}",
-  "summary.refused": "Summary not written: {error}"
+  "summary.refused": "Summary not written: {error}",
+  "fetch.interrupted": "Fetch interrupted; downloaded records are kept, run the same command again to resume."
 }
