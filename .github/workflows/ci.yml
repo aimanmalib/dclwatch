@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: uv sync
+      - name: Test (no network)
+        run: uv run python -m unittest discover -s tests -t .
+      - name: Pipeline harness, quick run
+        run: bash safeiot/pipeline_harness/dclwatch/run.sh quick
+
+  harness-bash32:
+    # macOS ships bash 3.2: run the quick harness reviewers are told to run under the system /bin/bash.
+    # Only on the public repository, where macOS runner minutes are free.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: run.sh quick under /bin/bash 3.2
+        run: |
+          /bin/bash --version | head -1
+          /bin/bash safeiot/pipeline_harness/dclwatch/run.sh quick

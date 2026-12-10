@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] - 2026-12-10
+
+First release, submitted to the SafeIoT Hackathon 2026 (Track 1).
+
+### Added
+
+- Ledger client for the public DCL REST interface: models, software versions and compliance records, cached per run,
+  resumable, rate-limited.
+- Polite fetcher: `robots.txt` per host, GET only, per-host rate limit, size cap, SHA-256 and fetch record per URL.
+- Matter OTA header parser (magic, TLV fields, payload digest) with reasoned `UNVERIFIABLE` results for unknown formats.
+- Checks D1 to D10 with `CONFIRMED`, `NEEDS-REVIEW`, `UNVERIFIABLE` and `NONE-FOUND` labels and reason codes.
+- Anonymised findings (JSON) and reports in English and Malay.
+- Synthetic OTA benchmark with mutation operators, clean controls and the reference OTA image tool as baseline.
+- SafeIoT Track 1 pipeline folders and the `run.sh quick|full|clean-clone` harness.
+- Paper, slides on the official template, and the README generator that reads `results/`.

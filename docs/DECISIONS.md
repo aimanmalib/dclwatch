@@ -94,3 +94,11 @@ Short record of design decisions. Each entry states the decision and the reason.
   cover a chart. The harness narration no longer quotes the recorded seconds: the run on screen and
   `results/harness.json` are different runs. Media and the voice settings stay out of git; `video/narration.srt` is
   committed for players and uploads.
+- **D17 — README and submission form generated from the same macros as the paper.** `docs/gen_readme.py` fills the
+  marked blocks of `README.md` (headline sentence, key numbers, per-check label counts) and writes
+  `docs/BORANG-HOTCRP.md` (title, authors and abstract read from `paper/`, numbers from `paper/gen_numbers.py
+  collect`), so the README, the form and the PDF cannot disagree; `tests/test_readme.py` fails when either file is
+  stale or a local link is broken. The two README pictures are stills of the video renderer's frames of the recorded
+  fresh-clone harness run and of the report that run wrote (D16), scaled to 1280x720. The repository is named as
+  `owner/repo` on the code host (D14). CI runs the unit tests and the quick harness on Linux, and the quick harness
+  under the macOS system bash 3.2 once the repository is public.
