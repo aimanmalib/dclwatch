@@ -22,3 +22,9 @@ Short record of design decisions. Each entry states the decision and the reason.
   caps (ledger JSON, robots.txt, images), redirect limits, the cache size cap, the OTA file identifier and the header
   size cap come from `data/policy.json`. Tests run `crawl`/`fetch` with recording fakes and assert the values used
   equal the policy, so a hard-coded value in the code fails the suite.
+- **D10 — Kept-alive connections and an up-front start time.** The DCL gateway takes about 4 s to answer the first
+  request on a new TLS connection and about 0.2 s on a reused one (measured), so the transport keeps one connection per
+  host; at the policy rate of 2 requests per second a full crawl then takes hours instead of most of a day. A run's
+  `started_at` is written before its first request and never replaced, and a `timeout` stop is recorded as partial, so
+  the 24-hour gap between two runs is measured from the real start. Run summaries (`dclwatch summary`) contain counts
+  only and are refused if any private vendor name or OTA host would be written.
