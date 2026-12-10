@@ -6,10 +6,9 @@ recorded, rate-limited and checked against robots.txt. Tests replace :class:`Url
 
 from __future__ import annotations
 
+import http.client
 import ssl
 import time
-import urllib.error
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable, Protocol
 from urllib.parse import urlsplit
@@ -50,46 +49,88 @@ class RateLimiter:
         self._next[host] = now + 1.0 / rate
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401 - urllib hook
-        return None
-
-
 class UrllibTransport:
-    """Real transport (standard library). TLS certificates are always verified; there is no insecure fallback."""
+    """Real transport (standard library ``http.client``) with one kept-alive connection per scheme/host/port.
 
-    def __init__(self, user_agent: str, chunk: int = 64 * 1024) -> None:
+    Reusing the connection matters: the DCL REST gateway takes seconds to answer the first request on a new TLS
+    connection and well under a second on a reused one. TLS certificates are always verified (no insecure fallback).
+    A request that fails on a REUSED connection (the server closed it while idle) is retried once on a fresh one.
+    """
+
+    def __init__(self, user_agent: str, chunk: int = 64 * 1024,
+                 connect: Callable[[str, str, int | None, float], http.client.HTTPConnection] | None = None) -> None:
         self.user_agent = user_agent
         self.chunk = chunk
-        ctx = ssl.create_default_context()
-        self._opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
+        self._ctx = ssl.create_default_context()
+        self._connect = connect or self._open
+        self._pool: dict[tuple[str, str, int | None], http.client.HTTPConnection] = {}
+
+    def _open(self, scheme: str, host: str, port: int | None, timeout: float) -> http.client.HTTPConnection:
+        if scheme == "https":
+            return http.client.HTTPSConnection(host, port, timeout=timeout, context=self._ctx)
+        return http.client.HTTPConnection(host, port, timeout=timeout)
+
+    def _drop(self, key: tuple[str, str, int | None]) -> None:
+        conn = self._pool.pop(key, None)
+        if conn is not None:
+            conn.close()
+
+    def close(self) -> None:
+        for key in list(self._pool):
+            self._drop(key)
 
     def get(self, url: str, *, max_bytes: int, timeout: float) -> Response:
-        req = urllib.request.Request(url, method="GET", headers={"User-Agent": self.user_agent, "Accept": "*/*"})
+        parts = urlsplit(url)
+        scheme = parts.scheme.lower()
+        if scheme not in ("http", "https") or not parts.hostname:
+            return Response(url, 0, error="network", detail=f"unsupported URL scheme {scheme!r}")
         try:
-            resp = self._opener.open(req, timeout=timeout)
-        except urllib.error.HTTPError as exc:  # non-2xx, including unfollowed 3xx
-            body = exc.read(max_bytes) if exc.fp else b""
-            return Response(url, exc.code, {k.lower(): v for k, v in exc.headers.items()}, body)
-        except urllib.error.URLError as exc:
-            return _failed(url, exc.reason)
-        except (TimeoutError, OSError) as exc:
+            port = parts.port
+        except ValueError as exc:
             return _failed(url, exc)
-        with resp:
-            headers = {k.lower(): v for k, v in resp.headers.items()}
-            parts, size = [], 0
+        key = (scheme, parts.hostname.lower(), port)
+        target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+        headers = {"User-Agent": self.user_agent, "Accept": "*/*"}
+        for attempt in (0, 1):
+            reused = key in self._pool
+            conn = self._pool.get(key) or self._connect(scheme, parts.hostname, port, timeout)
+            self._pool[key] = conn
+            conn.timeout = timeout
+            if conn.sock is not None:
+                conn.sock.settimeout(timeout)
             try:
-                while True:
-                    block = resp.read(self.chunk)
-                    if not block:
-                        break
-                    size += len(block)
-                    if size > max_bytes:
+                conn.request("GET", target, headers=headers)
+                resp = conn.getresponse()
+            except (http.client.HTTPException, OSError) as exc:
+                self._drop(key)
+                if reused and attempt == 0 and not isinstance(exc, (TimeoutError, ssl.SSLError)):
+                    continue
+                return _failed(url, exc)
+            return self._read(key, url, resp, max_bytes)
+        raise AssertionError("unreachable")
+
+    def _read(self, key: tuple[str, str, int | None], url: str, resp: http.client.HTTPResponse,
+              max_bytes: int) -> Response:
+        headers = {k.lower(): v for k, v in resp.getheaders()}
+        parts, size = [], 0
+        try:
+            while True:
+                block = resp.read(self.chunk)
+                if not block:
+                    break
+                size += len(block)
+                parts.append(block)
+                if size > max_bytes:
+                    self._drop(key)  # the rest of the body is never read, so the connection cannot be reused
+                    if resp.status < 300:
                         return Response(url, resp.status, headers, b"", "too_large", f">{max_bytes} bytes", True)
-                    parts.append(block)
-            except (TimeoutError, OSError) as exc:
-                failed = _failed(url, exc)
-                return Response(url, resp.status, headers, b"".join(parts), failed.error, failed.detail, True)
+                    return Response(url, resp.status, headers, b"".join(parts)[:max_bytes], truncated=True)
+        except (http.client.HTTPException, OSError) as exc:
+            self._drop(key)
+            failed = _failed(url, exc)
+            return Response(url, resp.status, headers, b"".join(parts), failed.error, failed.detail, True)
+        if resp.will_close:
+            self._drop(key)
         return Response(url, resp.status, headers, b"".join(parts))
 
 
