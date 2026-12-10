@@ -142,3 +142,9 @@ Short record of design decisions. Each entry states the decision and the reason.
   therefore correct before and after the second run, and the switch is one regeneration. `changes_total` sums kinds,
   field changes and finding changes, so it is used only as the presence flag, never printed. A trial build with a
   synthetic diff (four-digit counts) kept the body at 5 pages.
+- **D23 — Slides and narration follow the same switch.** A segment in `slides/content.json` may carry a `run2` object
+  (`text`, `say`); `slides/build_slides.py` uses it in place of the one-run wording when the `RunTwo*` values exist
+  (D22). Only the "continuous" slide has one: it states the measured interval, versions added/removed, newly invalid
+  flags, URLs that stopped serving or changed file, and findings gained or lost. Before the second run the deck and
+  `video/narration.*` are byte-identical to the one-run build; after it, one rebuild of slides and narration picks up the
+  numbers and the video is re-voiced from the new narration.

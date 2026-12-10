@@ -34,6 +34,8 @@ def _texts(seg: dict) -> list[str]:
     out = [seg["say"], seg.get("screen", "")]
     for value in seg.get("text", {}).values():
         out += value if isinstance(value, list) else [value]
+    if "run2" in seg:  # second-run wording; its tokens are checked against a synthetic diff in test_run2_numbers.py
+        out += _texts({"say": "", **seg["run2"]})
     return out
 
 
@@ -52,7 +54,7 @@ class SlideContentTest(unittest.TestCase):
                 self.assertNotRegex(bare, r"\d", f"{seg['id']}: number outside a token in {text!r}")
 
     def test_every_token_resolves(self):
-        for seg in CONTENT["segments"]:
+        for seg in build.segments(CONTENT, self.values):
             for text in _texts(seg):
                 build.fill(text, self.values)  # raises KeyError on an unknown token
 

@@ -6,6 +6,7 @@ so the test does not depend on whether the real second run has happened yet.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import shutil
@@ -19,6 +20,11 @@ sys.path.insert(0, str(ROOT / "docs"))
 sys.path.insert(0, str(ROOT / "paper"))
 import gen_numbers  # noqa: E402
 import gen_readme  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("slides_build_run2", ROOT / "slides" / "build_slides.py")
+slides = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(slides)
+CONTENT = json.loads((ROOT / "slides" / "content.json").read_text("utf-8"))
 
 KINDS = json.loads((ROOT / "data" / "policy.json").read_text("utf-8"))["diff"]["kinds"]
 SECTIONS = [ROOT / "paper" / "main.tex", *sorted((ROOT / "paper" / "sections").glob("*.tex"))]
@@ -82,6 +88,43 @@ class RunTwoNumbersTest(unittest.TestCase):
         table = gen_readme.numbers_table(gen_readme.macros(self.results))
         self.assertIn("| Second full run, 26 h later (2026-01-02 01:30 UTC) |", table)
         self.assertIn("findings new on 5 and gone on 7 (version, check) pairs", table)
+
+
+    def continuous(self, values: dict[str, str]) -> dict:
+        return next(row for row in slides.timeline(CONTENT, values) if row["id"] == "continuous")
+
+    def test_slides_keep_the_one_run_wording_without_the_second_run(self):
+        values = slides.token_values(CONTENT, self.results, ROOT)
+        self.assertFalse(slides.has_second_run(values))
+        base = next(seg for seg in CONTENT["segments"] if seg["id"] == "continuous")
+        self.assertIn("run2", base)
+        self.assertEqual(self.continuous(values)["say"], slides.fill(base["say"], values))
+
+    def test_slides_and_narration_switch_to_the_diff_numbers(self):
+        self.with_diff()
+        values = slides.token_values(CONTENT, self.results, ROOT)
+        self.assertTrue(slides.has_second_run(values))
+        say = self.continuous(values)["say"]
+        self.assertIn("26 hours later", say)
+        self.assertIn("gained 2 versions and lost 3; 7 were newly marked invalid", say)
+        self.assertIn("10 links stopped serving their file and 12 now serve a different one", say)
+        self.assertIn("appeared on 5 version and check pairs and disappeared on 7", say)
+        rows = slides.timeline(CONTENT, values)  # every token in every segment resolves
+        self.assertLessEqual(slides.total_seconds(rows), CONTENT["max_seconds"])
+        self.assertNotIn("run2", json.dumps(rows))
+
+    @unittest.skipUnless(importlib.util.find_spec("pptx"), "python-pptx is a development dependency")
+    def test_built_deck_shows_the_diff_numbers(self):
+        from pptx import Presentation
+        self.with_diff()
+        values = slides.token_values(CONTENT, self.results, ROOT)
+        out = self.tmp / "deck.pptx"
+        slides.build_pptx(CONTENT, values, ROOT / "slides" / CONTENT["template"], self.results, out)
+        text = "\n".join(sh.text_frame.text for slide in Presentation(str(out)).slides
+                         for sh in slide.shapes if sh.has_text_frame)
+        self.assertIn("Run 2 started 26 hours after run 1", text)
+        self.assertIn("Findings: new on 5, gone on 7 (version, check) pairs", text)
+        self.assertNotIn("Run 2 starts at least", text)
 
 
 if __name__ == "__main__":

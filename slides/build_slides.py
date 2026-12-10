@@ -62,11 +62,29 @@ def words(text: str) -> int:
     return len(text.split())
 
 
+def has_second_run(values: dict[str, str]) -> bool:
+    """True once results/run2_diff.json exists (paper/gen_numbers.py then emits the RunTwo* macros)."""
+    return "nRunTwoChanges" in values
+
+
+def segments(content: dict, values: dict[str, str]) -> list[dict]:
+    """The segments to show: a segment's "run2" object (text, say) replaces its one-run wording after the second run."""
+    two = has_second_run(values)
+    out = []
+    for seg in content["segments"]:
+        alt = seg.get("run2")
+        merged = {k: v for k, v in seg.items() if k != "run2"}
+        if two and alt:
+            merged.update(alt)
+        out.append(merged)
+    return out
+
+
 def timeline(content: dict, values: dict[str, str]) -> list[dict]:
     """Start time and estimated length of every segment from its narration."""
     wpm, pause = float(content["words_per_minute"]), float(content["pause_s"])
     out, t = [], 0.0
-    for seg in content["segments"]:
+    for seg in segments(content, values):
         say = fill(seg["say"], values)
         dur = words(say) * 60.0 / wpm + pause
         visual = f"slide: {seg['layout']}" if "layout" in seg else f"screen: {fill(seg['screen'], values)}"
@@ -175,7 +193,7 @@ def build_pptx(content: dict, values: dict[str, str], template: Path, results: P
     _drop_sample_slides(prs)
     findings = json.loads((results / "run1_findings.json").read_text(encoding="utf-8"))
     count = 0
-    for seg in content["segments"]:
+    for seg in segments(content, values):
         if "layout" not in seg:
             continue
         slide = prs.slides.add_slide(layouts[seg["layout"]])

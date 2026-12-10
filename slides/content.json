@@ -166,7 +166,19 @@
           "The diff: new versions, dead URLs, flag and checksum changes, findings gained or lost"
         ]
       },
-      "say": "One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least {gapHours} hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear."
+      "say": "One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least {gapHours} hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear.",
+      "run2": {
+        "text": {
+          "0": "From snapshot to monitor",
+          "1": [
+            "Run 2 started {nRunTwoGapHours} hours after run 1, matched on vendor, product and version",
+            "Ledger: {nRunTwoVersionAdded} versions added, {nRunTwoVersionRemoved} removed, {nRunTwoValidFlagCleared} newly marked invalid",
+            "URLs: {nRunTwoUrlBecameUnreachable} stopped serving the file, {nRunTwoServedImageChanged} now serve a different file",
+            "Findings: new on {nRunTwoFindingsNew}, gone on {nRunTwoFindingsGone} (version, check) pairs"
+          ]
+        },
+        "say": "One run is a snapshot, so we ran it again {nRunTwoGapHours} hours later and compared record by record. The ledger gained {nRunTwoVersionAdded} versions and lost {nRunTwoVersionRemoved}; {nRunTwoValidFlagCleared} were newly marked invalid. {nRunTwoUrlBecameUnreachable} links stopped serving their file and {nRunTwoServedImageChanged} now serve a different one. Findings appeared on {nRunTwoFindingsNew} version and check pairs and disappeared on {nRunTwoFindingsGone}."
+      }
     },
     {
       "id": "limits",
