@@ -145,6 +145,14 @@ class Committed(unittest.TestCase):
             for name in ("findings.json", "report.md", "report.ms.md", "cases.json"):
                 self.assertEqual((example / name).read_text(), (latest / name).read_text(), name)
 
+    def test_recorded_clean_clone_result_has_the_measured_fields(self):
+        data = json.loads((ROOT / "results" / "harness.json").read_text())
+        self.assertEqual(set(data), {"commit", "rc", "quick_seconds", "clean_clone", "quick"})
+        self.assertIsInstance(data["quick_seconds"], (int, float))
+        self.assertEqual(set(data["clean_clone"]), {"uv", "venv_created_in_clone", "tree_clean_after", "dirty_paths"})
+        self.assertEqual(data["clean_clone"]["dirty_paths"] == 0, data["clean_clone"]["tree_clean_after"])
+        self.assertRegex(data["commit"], r"^[0-9a-f]{40}$")
+
     def test_outputs_name_no_numeric_vendor_or_product_id(self):
         example = PIPELINE / "4_analysis_output" / "dclwatch" / "example"
 

@@ -1,0 +1,26 @@
+{
+  "clean_clone": {
+    "dirty_paths": 0,
+    "tree_clean_after": true,
+    "uv": true,
+    "venv_created_in_clone": true
+  },
+  "commit": "a2e95483392fa4c0cbb93d364602aba39eb306af",
+  "quick": {
+    "cases_ok": 19,
+    "cases_total": 19,
+    "entries": 19,
+    "fetch_outcomes": {
+      "http_error": 1,
+      "ok": 18
+    },
+    "live": null,
+    "mode": "quick",
+    "python": "3.12.14",
+    "quick_seconds": 0.8,
+    "rc": 0,
+    "tool_version": "0.1.0"
+  },
+  "quick_seconds": 0.8,
+  "rc": 0
+}
