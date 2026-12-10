@@ -1,0 +1,297 @@
+{
+  "alias_format": "V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger",
+  "checks": {
+    "D1": {
+      "by_label": {
+        "CONFIRMED": 2,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 17,
+        "UNVERIFIABLE": 0
+      },
+      "by_reason": {
+        "CONFIRMED:http_gone": 1,
+        "CONFIRMED:plain_http": 1,
+        "NONE-FOUND:reachable": 17
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V002-P06/s1",
+          "V003-P06/s1"
+        ]
+      },
+      "title": "OTA URL reachability and transport"
+    },
+    "D10": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 7,
+        "UNVERIFIABLE": 12
+      },
+      "by_reason": {
+        "NONE-FOUND:plaintext": 7,
+        "UNVERIFIABLE:compressed_gzip": 5,
+        "UNVERIFIABLE:encrypted": 5,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "UNVERIFIABLE",
+      "class": null,
+      "examples": {
+        "UNVERIFIABLE": [
+          "V001-P03/s1",
+          "V002-P01/s1",
+          "V002-P02/s1",
+          "V002-P04/s1",
+          "V002-P05/s1"
+        ]
+      },
+      "title": "Payload class: plaintext, compressed or encrypted"
+    },
+    "D2": {
+      "by_label": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 17,
+        "UNVERIFIABLE": 1
+      },
+      "by_reason": {
+        "CONFIRMED:size_field_wrong": 1,
+        "NONE-FOUND:size_equal": 17,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V003-P03/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Image size differs from ledger otaFileSize"
+    },
+    "D3": {
+      "by_label": {
+        "CONFIRMED": 3,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 15,
+        "UNVERIFIABLE": 1
+      },
+      "by_reason": {
+        "CONFIRMED:checksum_hex_not_base64": 1,
+        "CONFIRMED:checksum_mismatch": 1,
+        "CONFIRMED:checksum_missing": 1,
+        "NONE-FOUND:checksum_equal": 15,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V002-P02/s1",
+          "V003-P04/s1",
+          "V004-P03/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Image digest differs from ledger otaChecksum, or checksum missing"
+    },
+    "D4": {
+      "by_label": {
+        "CONFIRMED": 2,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 16,
+        "UNVERIFIABLE": 1
+      },
+      "by_reason": {
+        "CONFIRMED:not_ota_image_unknown": 1,
+        "CONFIRMED:total_size_mismatch": 1,
+        "NONE-FOUND:header_valid": 16,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V002-P03/s1",
+          "V003-P05/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Malformed OTA header"
+    },
+    "D5": {
+      "by_label": {
+        "CONFIRMED": 4,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 13,
+        "UNVERIFIABLE": 2
+      },
+      "by_reason": {
+        "CONFIRMED:pid_mismatch": 1,
+        "CONFIRMED:version_mismatch": 1,
+        "CONFIRMED:version_string_mismatch": 1,
+        "CONFIRMED:vid_is_test_vendor": 1,
+        "NONE-FOUND:identity_equal": 13,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V001-P02/s1",
+          "V003-P02/s1",
+          "V004-P01/s1",
+          "V004-P02/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P05/s1",
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Header identity differs from ledger"
+    },
+    "D6": {
+      "by_label": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 16,
+        "UNVERIFIABLE": 2
+      },
+      "by_reason": {
+        "CONFIRMED:digest_mismatch": 1,
+        "NONE-FOUND:digest_equal": 16,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V002-P04/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P05/s1",
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Header payload digest differs from payload"
+    },
+    "D7": {
+      "by_label": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 16,
+        "UNVERIFIABLE": 2
+      },
+      "by_reason": {
+        "CONFIRMED:min_mismatch": 1,
+        "NONE-FOUND:header_range_absent": 1,
+        "NONE-FOUND:range_equal": 15,
+        "UNVERIFIABLE:no_valid_header": 1,
+        "UNVERIFIABLE:not_downloaded_http_error": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V002-P05/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V003-P05/s1",
+          "V003-P06/s1"
+        ]
+      },
+      "title": "Applicable version range differs from ledger"
+    },
+    "D8": {
+      "by_label": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 18,
+        "UNVERIFIABLE": 0
+      },
+      "by_reason": {
+        "CONFIRMED:invalid_served_same_artifact": 1,
+        "NONE-FOUND:version_valid": 18
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V001-P03/s1"
+        ]
+      },
+      "risk_label": "NEEDS-REVIEW",
+      "title": "Version marked invalid but still served"
+    },
+    "D9": {
+      "by_label": {
+        "CONFIRMED": 1,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 18,
+        "UNVERIFIABLE": 0
+      },
+      "by_reason": {
+        "CONFIRMED:served_product_not_certified": 1,
+        "NONE-FOUND:compliance_record_present": 17,
+        "NONE-FOUND:not_served": 1
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V001-P04/s1"
+        ]
+      },
+      "title": "Served version without compliance record, or revoked"
+    }
+  },
+  "entries": 19,
+  "entries_downloaded": 18,
+  "labels": [
+    "CONFIRMED",
+    "NEEDS-REVIEW",
+    "UNVERIFIABLE",
+    "NONE-FOUND"
+  ],
+  "payload_classes": {
+    "compressed_gzip": 5,
+    "encrypted": 5,
+    "plaintext": 7
+  },
+  "payload_share_range": {
+    "classes": {
+      "compressed_gzip": {
+        "entries": 5,
+        "max": 1.0,
+        "min": 1.0
+      },
+      "encrypted": {
+        "entries": 5,
+        "margin_to_threshold": 0.1,
+        "max": 1.0,
+        "min": 1.0
+      },
+      "plaintext": {
+        "entries": 7,
+        "margin_to_threshold": 0.9,
+        "max": 0.0,
+        "min": 0.0
+      }
+    },
+    "encrypted_random_share_min": 0.9
+  },
+  "run": 1,
+  "tool_version": "0.1.0",
+  "unit": "OTA entry: a software-version record with a non-empty otaUrl"
+}

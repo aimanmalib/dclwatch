@@ -65,5 +65,19 @@
   "class.insecure-update": "mekanisme kemas kini perisian tegar yang tidak selamat",
   "class.spec-impl": "ketidakselarasan spesifikasi–pelaksanaan",
   "class.default-creds": "kelayakan tertanam atau lalai",
-  "class.vulnerable-deps": "kebergantungan perisian yang diketahui terdedah"
+  "class.vulnerable-deps": "kebergantungan perisian yang diketahui terdedah",
+  "harness.stage1": "[1/4] objek analisis: {cases} kes sampel dari {path}",
+  "harness.stage2": "[2/4] prapemprosesan: bina lejar sampel dan imej OTA, muat turun melalui pengangkut dalam memori (tanpa rangkaian)",
+  "harness.fetched": "      {entries} entri OTA dimuat turun: {outcomes}",
+  "harness.stage3": "[3/4] analisis keselamatan: semakan D1-D10",
+  "harness.stage4": "[4/4] keluaran analisis: laporan Inggeris dan Melayu, jadual setiap kes",
+  "harness.col_case": "kes",
+  "harness.col_expected": "dijangka",
+  "harness.col_flagged": "ditanda",
+  "harness.col_payload": "muatan",
+  "harness.live": "langsung: {models} model pertama lejar awam (rangkaian, had sopan dari data/policy.json)",
+  "harness.recorded": "contoh keluaran dikemas kini dalam {path}",
+  "harness.done": "{ok}/{total} kes sampel ditanda seperti dijangka dalam {seconds} s; keluaran dalam {path}",
+  "harness.full": "larian penuh: penanda aras sintetik, kemudian larian lejar lengkap (crawl dan fetch mengambil berjam-jam)",
+  "harness.clean_clone": "klon bersih: rc {rc}, {seconds} s, pokok kerja bersih selepas itu: {clean}; ditulis {path}"
 }

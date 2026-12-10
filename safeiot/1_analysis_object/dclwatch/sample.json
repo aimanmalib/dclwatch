@@ -1,0 +1,83 @@
+{
+  "_comment": "Analysis object of the quick harness: a small synthetic DCL ledger and its OTA images. Each case is one benchmark case (bench/mutate.py): an image built from scratch with a Matter test vendor ID, a ledger record that matches it, then the named operator breaks one property (data/bench.json says which check it must trigger; a control breaks nothing). Seeds fix every byte, so every run builds the same sample. Add or remove cases here; nothing else changes.",
+  "run": 1,
+  "url_base": "https://ota.sample.invalid/",
+  "cases": [
+    {
+      "operator": "control",
+      "seed": 3000
+    },
+    {
+      "operator": "control",
+      "seed": 3001
+    },
+    {
+      "operator": "control",
+      "seed": 3002
+    },
+    {
+      "operator": "vid",
+      "seed": 3003
+    },
+    {
+      "operator": "pid",
+      "seed": 3004
+    },
+    {
+      "operator": "version",
+      "seed": 3005
+    },
+    {
+      "operator": "version_string",
+      "seed": 3006
+    },
+    {
+      "operator": "ledger_size",
+      "seed": 3007
+    },
+    {
+      "operator": "ledger_checksum",
+      "seed": 3008
+    },
+    {
+      "operator": "checksum_hex",
+      "seed": 3009
+    },
+    {
+      "operator": "checksum_missing",
+      "seed": 3010
+    },
+    {
+      "operator": "magic",
+      "seed": 3011
+    },
+    {
+      "operator": "total_size",
+      "seed": 3012
+    },
+    {
+      "operator": "header_digest",
+      "seed": 3013
+    },
+    {
+      "operator": "range",
+      "seed": 3014
+    },
+    {
+      "operator": "plain_http",
+      "seed": 3015
+    },
+    {
+      "operator": "dead_url",
+      "seed": 3016
+    },
+    {
+      "operator": "invalid_served",
+      "seed": 3017
+    },
+    {
+      "operator": "compliance",
+      "seed": 3018
+    }
+  ]
+}

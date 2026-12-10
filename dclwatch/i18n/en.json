@@ -65,5 +65,19 @@
   "class.insecure-update": "insecure firmware update mechanisms",
   "class.spec-impl": "specification–implementation inconsistencies",
   "class.default-creds": "hard-coded or default credentials",
-  "class.vulnerable-deps": "known vulnerable software dependencies"
+  "class.vulnerable-deps": "known vulnerable software dependencies",
+  "harness.stage1": "[1/4] analysis object: {cases} sample cases from {path}",
+  "harness.stage2": "[2/4] preprocess: build the sample ledger and OTA images, fetch them through the in-memory transport (no network)",
+  "harness.fetched": "      {entries} OTA entries fetched: {outcomes}",
+  "harness.stage3": "[3/4] security analysis: checks D1-D10",
+  "harness.stage4": "[4/4] analysis output: reports in English and Malay, per-case table",
+  "harness.col_case": "case",
+  "harness.col_expected": "expected",
+  "harness.col_flagged": "flagged",
+  "harness.col_payload": "payload",
+  "harness.live": "live: first {models} models of the public ledger (network, polite limits from data/policy.json)",
+  "harness.recorded": "example outputs refreshed in {path}",
+  "harness.done": "{ok}/{total} sample cases flagged as expected in {seconds} s; outputs in {path}",
+  "harness.full": "full run: synthetic benchmark, then a complete ledger run (crawl and fetch take hours)",
+  "harness.clean_clone": "clean clone: rc {rc}, {seconds} s, working tree clean afterwards: {clean}; wrote {path}"
 }

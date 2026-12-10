@@ -1,0 +1,15 @@
+{
+  "cases_ok": 19,
+  "cases_total": 19,
+  "entries": 19,
+  "fetch_outcomes": {
+    "http_error": 1,
+    "ok": 18
+  },
+  "live": null,
+  "mode": "quick",
+  "python": "3.12.14",
+  "quick_seconds": 0.4,
+  "rc": 0,
+  "tool_version": "0.1.0"
+}

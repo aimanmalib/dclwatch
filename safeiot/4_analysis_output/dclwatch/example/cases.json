@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "alias": "V001-P01/s1",
+      "case": "control-3000",
+      "d10": "plaintext",
+      "expected": [],
+      "flagged": [],
+      "ok": true,
+      "operator": "control"
+    },
+    {
+      "alias": "V002-P01/s1",
+      "case": "control-3001",
+      "d10": "encrypted",
+      "expected": [],
+      "flagged": [],
+      "ok": true,
+      "operator": "control"
+    },
+    {
+      "alias": "V003-P01/s1",
+      "case": "control-3002",
+      "d10": "compressed",
+      "expected": [],
+      "flagged": [],
+      "ok": true,
+      "operator": "control"
+    },
+    {
+      "alias": "V004-P01/s1",
+      "case": "vid-3003",
+      "d10": "plaintext",
+      "expected": [
+        "D5"
+      ],
+      "flagged": [
+        "D5"
+      ],
+      "ok": true,
+      "operator": "vid"
+    },
+    {
+      "alias": "V004-P02/s1",
+      "case": "pid-3004",
+      "d10": "encrypted",
+      "expected": [
+        "D5"
+      ],
+      "flagged": [
+        "D5"
+      ],
+      "ok": true,
+      "operator": "pid"
+    },
+    {
+      "alias": "V003-P02/s1",
+      "case": "version-3005",
+      "d10": "compressed",
+      "expected": [
+        "D5"
+      ],
+      "flagged": [
+        "D5"
+      ],
+      "ok": true,
+      "operator": "version"
+    },
+    {
+      "alias": "V001-P02/s1",
+      "case": "version_string-3006",
+      "d10": "plaintext",
+      "expected": [
+        "D5"
+      ],
+      "flagged": [
+        "D5"
+      ],
+      "ok": true,
+      "operator": "version_string"
+    },
+    {
+      "alias": "V003-P03/s1",
+      "case": "ledger_size-3007",
+      "d10": "encrypted",
+      "expected": [
+        "D2"
+      ],
+      "flagged": [
+        "D2"
+      ],
+      "ok": true,
+      "operator": "ledger_size"
+    },
+    {
+      "alias": "V003-P04/s1",
+      "case": "ledger_checksum-3008",
+      "d10": "compressed",
+      "expected": [
+        "D3"
+      ],
+      "flagged": [
+        "D3"
+      ],
+      "ok": true,
+      "operator": "ledger_checksum"
+    },
+    {
+      "alias": "V004-P03/s1",
+      "case": "checksum_hex-3009",
+      "d10": "plaintext",
+      "expected": [
+        "D3"
+      ],
+      "flagged": [
+        "D3"
+      ],
+      "ok": true,
+      "operator": "checksum_hex"
+    },
+    {
+      "alias": "V002-P02/s1",
+      "case": "checksum_missing-3010",
+      "d10": "encrypted",
+      "expected": [
+        "D3"
+      ],
+      "flagged": [
+        "D3"
+      ],
+      "ok": true,
+      "operator": "checksum_missing"
+    },
+    {
+      "alias": "V003-P05/s1",
+      "case": "magic-3011",
+      "d10": null,
+      "expected": [
+        "D4"
+      ],
+      "flagged": [
+        "D4"
+      ],
+      "ok": true,
+      "operator": "magic"
+    },
+    {
+      "alias": "V002-P03/s1",
+      "case": "total_size-3012",
+      "d10": "plaintext",
+      "expected": [
+        "D4"
+      ],
+      "flagged": [
+        "D4"
+      ],
+      "ok": true,
+      "operator": "total_size"
+    },
+    {
+      "alias": "V002-P04/s1",
+      "case": "header_digest-3013",
+      "d10": "encrypted",
+      "expected": [
+        "D6"
+      ],
+      "flagged": [
+        "D6"
+      ],
+      "ok": true,
+      "operator": "header_digest"
+    },
+    {
+      "alias": "V002-P05/s1",
+      "case": "range-3014",
+      "d10": "compressed",
+      "expected": [
+        "D7"
+      ],
+      "flagged": [
+        "D7"
+      ],
+      "ok": true,
+      "operator": "range"
+    },
+    {
+      "alias": "V002-P06/s1",
+      "case": "plain_http-3015",
+      "d10": "plaintext",
+      "expected": [
+        "D1"
+      ],
+      "flagged": [
+        "D1"
+      ],
+      "ok": true,
+      "operator": "plain_http"
+    },
+    {
+      "alias": "V003-P06/s1",
+      "case": "dead_url-3016",
+      "d10": null,
+      "expected": [
+        "D1"
+      ],
+      "flagged": [
+        "D1"
+      ],
+      "ok": true,
+      "operator": "dead_url"
+    },
+    {
+      "alias": "V001-P03/s1",
+      "case": "invalid_served-3017",
+      "d10": "compressed",
+      "expected": [
+        "D8"
+      ],
+      "flagged": [
+        "D8"
+      ],
+      "ok": true,
+      "operator": "invalid_served"
+    },
+    {
+      "alias": "V001-P04/s1",
+      "case": "compliance-3018",
+      "d10": "plaintext",
+      "expected": [
+        "D9"
+      ],
+      "flagged": [
+        "D9"
+      ],
+      "ok": true,
+      "operator": "compliance"
+    }
+  ],
+  "sample": "1_analysis_object/dclwatch/sample.json"
+}

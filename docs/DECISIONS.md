@@ -53,3 +53,12 @@ Short record of design decisions. Each entry states the decision and the reason.
   instead of an empty baseline. Every benchmark case passes through the real fetcher and checks over an in-memory
   transport, so the benchmark exercises the code that judged the live ledger. A first version counted dead-URL cases
   as D10 misclassifications; they are now `not_classified` (no image, nothing to classify).
+- **D13 — The quick harness runs a committed sample through the real fetch path, without network.** The SafeIoT
+  pipeline asks for an entry point that takes a fresh clone to a result. A live ledger run needs hours and depends on
+  vendor hosts, and OTA images may not be committed, so `run.sh quick` builds a small sample instead: benchmark cases
+  listed by operator and seed in `safeiot/1_analysis_object/dclwatch/sample.json`, written in the crawl's ledger
+  layout and served to the real `Fetcher` by an in-memory transport (no socket, no listening server). Stage 3 is the
+  unchanged `dclwatch check`, so the sample shows exactly what a live run produces, and the harness fails (exit 1)
+  when a case is not flagged as its operator requires. `--live N` adds a small real ledger run; `full` lists and runs
+  the steps behind `results/`. The committed `example/` is bound to a fresh run by a test. `results/harness.json` is
+  written by `run.sh clean-clone` from a clone of the commit in a temporary folder with a fresh environment.
