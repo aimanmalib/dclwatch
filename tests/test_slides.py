@@ -91,7 +91,7 @@ class DeckTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.values = build.token_values(CONTENT, ROOT / "results", ROOT)
-        cls.layout_segments = [s for s in CONTENT["segments"] if "layout" in s]
+        cls.layout_segments = [s for s in build.segments(CONTENT, cls.values) if "layout" in s]
         cls.tmp = tempfile.TemporaryDirectory()
         cls.built = Path(cls.tmp.name) / "deck.pptx"
         build.build_pptx(CONTENT, cls.values, SLIDES / CONTENT["template"], ROOT / "results", cls.built)

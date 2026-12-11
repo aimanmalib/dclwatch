@@ -1,0 +1,116 @@
+{
+  "changes": {
+    "compliance_status_changed": {
+      "count": 1,
+      "examples": [
+        "V342-P02/s1"
+      ]
+    },
+    "ota_entry_added": {
+      "count": 8,
+      "examples": [
+        "V006-P13/s1",
+        "V009-P13/s3",
+        "V009-P13/s4",
+        "V009-P13/s5",
+        "V009-P13/s6"
+      ]
+    },
+    "ota_entry_removed": {
+      "count": 0,
+      "examples": []
+    },
+    "ota_url_withdrawn": {
+      "count": 0,
+      "examples": []
+    },
+    "product_added": {
+      "count": 12,
+      "examples": [
+        "V006-P13/s1",
+        "V017-P35/s1",
+        "V109-P28/s1",
+        "V442-P01/s1",
+        "V443-P01/s1"
+      ]
+    },
+    "product_removed": {
+      "count": 0,
+      "examples": []
+    },
+    "served_image_changed": {
+      "count": 2,
+      "examples": [
+        "V120-P07/s2",
+        "V312-P01/s2"
+      ]
+    },
+    "url_became_reachable": {
+      "count": 0,
+      "examples": []
+    },
+    "url_became_unreachable": {
+      "count": 0,
+      "examples": []
+    },
+    "valid_flag_cleared": {
+      "count": 0,
+      "examples": []
+    },
+    "valid_flag_set": {
+      "count": 0,
+      "examples": []
+    },
+    "version_added": {
+      "count": 19,
+      "examples": [
+        "V006-P13/s1",
+        "V009-P13/s3",
+        "V009-P13/s4",
+        "V009-P13/s5",
+        "V009-P13/s6"
+      ]
+    },
+    "version_removed": {
+      "count": 0,
+      "examples": []
+    }
+  },
+  "changes_total": 42,
+  "interval_seconds": 86462,
+  "label_transitions": {},
+  "labels": [
+    "CONFIRMED",
+    "NEEDS-REVIEW",
+    "UNVERIFIABLE",
+    "NONE-FOUND"
+  ],
+  "ledger_fields_compared": [
+    "otaUrl",
+    "otaFileSize",
+    "otaChecksum",
+    "otaChecksumType",
+    "softwareVersionValid",
+    "softwareVersionString",
+    "minApplicableSoftwareVersion",
+    "maxApplicableSoftwareVersion",
+    "cdVersionNumber",
+    "releaseNotesUrl"
+  ],
+  "match_key": "(vid, pid, softwareVersion); aliases are the new run's, or the old run's for removals",
+  "new_run": 2,
+  "old_run": 1,
+  "ota_entries": {
+    "new": 457,
+    "old": 449
+  },
+  "started_at": {
+    "new": "2026-12-11T00:38:13Z",
+    "old": "2026-12-10T00:37:11Z"
+  },
+  "tool_version": "0.1.0",
+  "versions": {
+    "new": 6326,
+    "old": 6307
+  }
+}

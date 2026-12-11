@@ -6,7 +6,7 @@
 
 <p align="center"><b>Check that every Matter OTA image matches what the ledger says about it.</b> · <i>Semak setiap imej OTA Matter sepadan dengan rekodnya dalam lejar.</i><br>
 <!-- links:start -->
-<a href="https://youtu.be/Ts4KfzlL61Y">▶︎ Demo video (3 min 48 s)</a> · <a href="safeiot/4_analysis_output/dclwatch/example/report.md">Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands-for-judges">Run in 3 commands</a> · <a href="#limitations">Limitations</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://youtu.be/Ts4KfzlL61Y">▶︎ Demo video (3 min 52 s)</a> · <a href="safeiot/4_analysis_output/dclwatch/example/report.md">Demo report</a> · <a href="paper/main.pdf">Paper (PDF)</a> · <a href="#run-in-3-commands-for-judges">Run in 3 commands</a> · <a href="#limitations">Limitations</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 <!-- links:end -->
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · Sasa Teguh</p>
 
@@ -46,6 +46,7 @@ All figures are generated from [`results/`](results/) by `docs/gen_readme.py`, t
 | Synthetic benchmark | 190 images (160 with a seeded defect, 30 clean controls), 16 defect types: precision and recall 1.0 for all 9 checks, control false-positive rate 0.0 |
 | Reference OTA image tool, which does not read the ledger | sees 3 of 16 defect types |
 | Pipeline harness `run.sh quick` from a clean clone | 19 of 19 sample cases as expected in 0.8 s, no network |
+| Second full run, 24 h later (2026-12-11 00:38 UTC) | 19 versions added and 0 removed; 0 newly marked invalid; 0 URLs stopped serving the file, 2 serve a different file; findings new on 0 and gone on 0 (version, check) pairs |
 <!-- numbers:end -->
 
 ## Run in 3 commands (for judges)
@@ -172,8 +173,9 @@ A new ledger source (another DCL network) is a base URL in `data/policy.json`; t
 
 ## Limitations
 
-- **One snapshot.** The numbers above come from one full run. A second run 24 hours later and the comparison
-  between them are what make DCLWatch a monitor.
+- **Two snapshots, one day apart.** The headline numbers come from the first full run. The second run a day later
+  (table above) shows how the ledger moves within a day, not over a release cycle; any later run can be compared the
+  same way with `dclwatch diff`.
 - **Encrypted payloads.** Most payloads are encrypted, so checks on image content can only report `UNVERIFIABLE`.
   We never try to decrypt.
 - **No signature check.** Payload signing is vendor-specific and not described in the ledger; D6 checks only the

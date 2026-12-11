@@ -271,81 +271,85 @@ only show up when the image is compared with
 the ledger.
 
 69
-00:02:57,700 --> 00:02:59,108
-One run is a snapshot.
+00:02:57,700 --> 00:03:00,460
+One run is a snapshot, so we ran it again 24
 
 70
-00:02:59,108 --> 00:03:01,700
-Each run caches the ledger records and image
+00:03:00,460 --> 00:03:02,840
+hours later and compared record by record.
 
 71
-00:03:01,700 --> 00:03:04,567
-digests, so a second run at least 24 hours
+00:03:02,840 --> 00:03:06,468
+The ledger gained 19 versions and lost 0; 0
 
 72
-00:03:04,567 --> 00:03:06,860
-later can be compared record by record:
+00:03:06,468 --> 00:03:08,180
+were newly marked invalid.
 
 73
-00:03:06,860 --> 00:03:09,442
-new versions, dead links, changed flags or
+00:03:08,180 --> 00:03:11,020
+0 links stopped serving their file and 2 now
 
 74
-00:03:09,442 --> 00:03:11,596
-checksums, and findings that appear or
+00:03:11,020 --> 00:03:12,110
+serve a different one.
 
 75
-00:03:11,596 --> 00:03:12,350
-disappear.
+00:03:12,148 --> 00:03:14,940
+Findings appeared on 0 version and check pairs
 
 76
-00:03:13,167 --> 00:03:14,857
-The limits are stated plainly.
+00:03:14,940 --> 00:03:16,430
+and disappeared on 0.
 
 77
-00:03:15,327 --> 00:03:19,213
-302 of 393 payloads are encrypted, so content
+00:03:17,233 --> 00:03:18,923
+The limits are stated plainly.
 
 78
-00:03:19,213 --> 00:03:20,980
-checks say unverifiable.
+00:03:19,393 --> 00:03:23,279
+302 of 393 payloads are encrypted, so content
 
 79
-00:03:20,980 --> 00:03:23,297
-We do not verify vendor signatures, and we
+00:03:23,279 --> 00:03:25,046
+checks say unverifiable.
 
 80
-00:03:23,297 --> 00:03:25,087
-measure from one vantage point.
+00:03:25,046 --> 00:03:27,363
+We do not verify vendor signatures, and we
 
 81
-00:03:25,087 --> 00:03:28,227
-DCLWatch reads only public data, sends only
+00:03:27,363 --> 00:03:29,153
+measure from one vantage point.
 
 82
-00:03:28,227 --> 00:03:31,474
-GET requests, touches no device and never runs
+00:03:29,153 --> 00:03:32,293
+DCLWatch reads only public data, sends only
 
 83
-00:03:31,474 --> 00:03:33,907
-image content. Per-vendor results will go to
+00:03:32,293 --> 00:03:35,540
+GET requests, touches no device and never runs
 
 84
-00:03:33,907 --> 00:03:36,617
-the vendors and the Alliance after the event.
+00:03:35,540 --> 00:03:37,973
+image content. Per-vendor results will go to
 
 85
-00:03:37,433 --> 00:03:40,533
-DCLWatch is open source under the MIT licence
+00:03:37,973 --> 00:03:40,683
+the vendors and the Alliance after the event.
 
 86
-00:03:40,533 --> 00:03:43,443
-and ships as a SafeIoT pipeline stage.
+00:03:41,500 --> 00:03:44,600
+DCLWatch is open source under the MIT licence
 
 87
-00:03:43,446 --> 00:03:46,233
-Clone the repository and run the quick harness
+00:03:44,600 --> 00:03:47,510
+and ships as a SafeIoT pipeline stage.
 
 88
-00:03:46,233 --> 00:03:47,923
+00:03:47,513 --> 00:03:50,300
+Clone the repository and run the quick harness
+
+89
+00:03:50,300 --> 00:03:51,990
 to see every check fire.

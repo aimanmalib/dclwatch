@@ -1,6 +1,6 @@
 {
   "url": "https://youtu.be/Ts4KfzlL61Y",
-  "seconds": 228.0,
-  "sha256": "f0d03fea0aec617a0410a2f05fd0fa39db122f57be74efe5c6e6d72761de89f9",
+  "seconds": 232.1,
+  "sha256": "73afee6e5ecf7e2422ff58b9cce13a9b975e485f51aa8945ab30f98412d55100",
   "note": "Pitch video (unlisted). seconds and sha256 are measured on the uploaded file; docs/gen_readme.py builds the README link row and the form's video row from this file."
 }

@@ -154,3 +154,9 @@ Short record of design decisions. Each entry states the decision and the reason.
   README, the deck, the narration and the captions all change wording, so it is committed together with that rebuild
   and the re-voiced video, never alone. `dclwatch diff 1 2` is deterministic over the two cached runs, so the rebuild
   regenerates it rather than carrying a copy.
+- **D25 — The second-run rebuild and the video record.** `results/run2_diff.json` (42 flagged changes) is committed with
+  the rebuilt paper, README, form, deck, narration and captions. The terminal segment of the re-voiced video is
+  recorded from a fresh clone with the harness cache inside the clone, so no machine-specific path appears on screen.
+  `data/video.json` describes the file prepared for upload: `seconds` and `sha256` follow the new render, while `url`
+  keeps the published link until the new file replaces it; then only `url` changes and the README is regenerated.
+  The README limitation "one snapshot" became "two snapshots, one day apart".

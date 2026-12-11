@@ -1,7 +1,7 @@
 {
   "schema": "dclwatch.narration/1",
   "words_per_minute": 150,
-  "estimated_seconds": 238.8,
+  "estimated_seconds": 244.0,
   "max_seconds": 270,
   "segments": [
     {
@@ -70,20 +70,20 @@
     {
       "id": "continuous",
       "start": 183.8,
-      "seconds": 18.2,
-      "say": "One run is a snapshot. Each run caches the ledger records and image digests, so a second run at least 24 hours later can be compared record by record: new versions, dead links, changed flags or checksums, and findings that appear or disappear.",
+      "seconds": 23.4,
+      "say": "One run is a snapshot, so we ran it again 24 hours later and compared record by record. The ledger gained 19 versions and lost 0; 0 were newly marked invalid. 0 links stopped serving their file and 2 now serve a different one. Findings appeared on 0 version and check pairs and disappeared on 0.",
       "visual": "slide: SAFE-IoT — Light Content"
     },
     {
       "id": "limits",
-      "start": 202.0,
+      "start": 207.2,
       "seconds": 24.6,
       "say": "The limits are stated plainly. 302 of 393 payloads are encrypted, so content checks say unverifiable. We do not verify vendor signatures, and we measure from one vantage point. DCLWatch reads only public data, sends only GET requests, touches no device and never runs image content. Per-vendor results will go to the vendors and the Alliance after the event.",
       "visual": "slide: SAFE-IoT — Dark Content"
     },
     {
       "id": "close",
-      "start": 226.6,
+      "start": 231.8,
       "seconds": 12.2,
       "say": "DCLWatch is open source under the MIT licence and ships as a SafeIoT pipeline stage. Clone the repository and run the quick harness to see every check fire.",
       "visual": "slide: SAFE-IoT — Section Divider"
