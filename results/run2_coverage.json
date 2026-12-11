@@ -1,0 +1,46 @@
+{
+  "crawl_complete": true,
+  "definitions": {
+    "models_crawled": "models whose software-version list was read in this run",
+    "models_total": "pagination total reported by the DCL for /dcl/model/models",
+    "models_without_versions": "models whose software-version list answered 404 (no version published)",
+    "ota_downloaded": "distinct otaUrl values that returned HTTP 200 with a body within the size limit",
+    "ota_entries": "software-version records with a non-empty otaUrl",
+    "ota_entries_live_ratio": "ota_entries whose otaUrl was downloaded / ota_entries",
+    "ota_live_ratio": "ota_downloaded / ota_urls_unique",
+    "ota_urls_unique": "distinct otaUrl values (each fetched once)",
+    "versions": "software-version records read (one GET each)"
+  },
+  "downloaded_header": {
+    "header_bad_magic": 13,
+    "valid_header": 394
+  },
+  "fetch_outcomes": {
+    "http_error": 16,
+    "ok": 407,
+    "robots_disallowed": 13,
+    "too_large": 14
+  },
+  "images_kept": 397,
+  "models_crawled": 5713,
+  "models_total": 5713,
+  "models_without_versions": 875,
+  "ota_downloaded": 407,
+  "ota_entries": 457,
+  "ota_entries_live_ratio": 0.9059,
+  "ota_entries_with_checksum": 451,
+  "ota_entries_with_size": 457,
+  "ota_hosts_distinct": 71,
+  "ota_live_ratio": 0.9044,
+  "ota_url_schemes": {
+    "https": 450
+  },
+  "ota_urls_fetched": 450,
+  "ota_urls_unique": 450,
+  "run": 2,
+  "vendors_with_models": 443,
+  "vendors_with_ota": 56,
+  "versions": 6326,
+  "versions_missing": 0,
+  "versions_valid_false": 83
+}

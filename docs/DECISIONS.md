@@ -148,3 +148,9 @@ Short record of design decisions. Each entry states the decision and the reason.
   flags, URLs that stopped serving or changed file, and findings gained or lost. Before the second run the deck and
   `video/narration.*` are byte-identical to the one-run build; after it, one rebuild of slides and narration picks up the
   numbers and the video is re-voiced from the new narration.
+- **D24 — The second-run data lands before the material that quotes it.** The second full run (crawl, fetch, checks)
+  is committed as `results/run2_meta.json`, `run2_coverage.json`, `run2_findings.json` and `run2_payload.json`. The
+  comparison file `results/run2_diff.json` is the switch of D22/D23: once it is in `results/`, the paper numbers, the
+  README, the deck, the narration and the captions all change wording, so it is committed together with that rebuild
+  and the re-voiced video, never alone. `dclwatch diff 1 2` is deterministic over the two cached runs, so the rebuild
+  regenerates it rather than carrying a copy.

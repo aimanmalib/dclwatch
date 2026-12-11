@@ -1,0 +1,624 @@
+{
+  "alias_format": "V<vendor>-P<product>/s<n>: n-th software version of that product in this run's ledger",
+  "checks": {
+    "D1": {
+      "by_label": {
+        "CONFIRMED": 4,
+        "NEEDS-REVIEW": 12,
+        "NONE-FOUND": 428,
+        "UNVERIFIABLE": 13
+      },
+      "by_reason": {
+        "CONFIRMED:http_gone": 4,
+        "NEEDS-REVIEW:http_4xx_refused": 7,
+        "NEEDS-REVIEW:http_5xx": 5,
+        "NONE-FOUND:reachable": 428,
+        "UNVERIFIABLE:robots_disallowed": 13
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V009-P13/s1",
+          "V009-P13/s2",
+          "V075-P01/s1",
+          "V078-P02/s4"
+        ],
+        "NEEDS-REVIEW": [
+          "V009-P01/s1",
+          "V009-P01/s2",
+          "V009-P01/s3",
+          "V009-P15/s1",
+          "V009-P15/s2"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V073-P01/s2",
+          "V073-P02/s2"
+        ]
+      },
+      "title": "OTA URL reachability and transport"
+    },
+    "D10": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 87,
+        "UNVERIFIABLE": 370
+      },
+      "by_reason": {
+        "NONE-FOUND:plaintext": 87,
+        "UNVERIFIABLE:compressed_xz": 4,
+        "UNVERIFIABLE:encrypted": 302,
+        "UNVERIFIABLE:image_not_kept": 8,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "UNVERIFIABLE",
+      "class": null,
+      "examples": {
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V005-P01/s2",
+          "V005-P01/s3",
+          "V005-P01/s4"
+        ]
+      },
+      "title": "Payload class: plaintext, compressed or encrypted"
+    },
+    "D11": {
+      "by_label": {
+        "CONFIRMED": 16,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 71,
+        "UNVERIFIABLE": 370
+      },
+      "by_reason": {
+        "CONFIRMED:test_private_key": 16,
+        "NONE-FOUND:no_test_credential": 71,
+        "UNVERIFIABLE:compressed_xz": 4,
+        "UNVERIFIABLE:encrypted": 302,
+        "UNVERIFIABLE:image_not_kept": 8,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "default-creds",
+      "examples": {
+        "CONFIRMED": [
+          "V006-P12/s1",
+          "V006-P12/s2",
+          "V020-P03/s2",
+          "V020-P03/s3",
+          "V020-P04/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V005-P01/s2",
+          "V005-P01/s3",
+          "V005-P01/s4"
+        ]
+      },
+      "title": "CSA test certificate or key in plaintext payload"
+    },
+    "D12": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 8,
+        "NONE-FOUND": 79,
+        "UNVERIFIABLE": 370
+      },
+      "by_reason": {
+        "NEEDS-REVIEW:passcode_near_discriminator": 8,
+        "NONE-FOUND:no_default_passcode": 57,
+        "NONE-FOUND:passcode_only": 22,
+        "UNVERIFIABLE:compressed_xz": 4,
+        "UNVERIFIABLE:encrypted": 302,
+        "UNVERIFIABLE:image_not_kept": 8,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "NEEDS-REVIEW",
+      "class": "default-creds",
+      "examples": {
+        "NEEDS-REVIEW": [
+          "V020-P05/s4",
+          "V101-P01/s1",
+          "V101-P01/s2",
+          "V101-P02/s1",
+          "V101-P02/s2"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V005-P01/s2",
+          "V005-P01/s3",
+          "V005-P01/s4"
+        ]
+      },
+      "title": "Default test passcode and discriminator"
+    },
+    "D13": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 87,
+        "UNVERIFIABLE": 370
+      },
+      "by_reason": {
+        "NONE-FOUND:no_version_string": 87,
+        "UNVERIFIABLE:compressed_xz": 4,
+        "UNVERIFIABLE:encrypted": 302,
+        "UNVERIFIABLE:image_not_kept": 8,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "NEEDS-REVIEW",
+      "class": "vulnerable-deps",
+      "examples": {
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V005-P01/s2",
+          "V005-P01/s3",
+          "V005-P01/s4"
+        ]
+      },
+      "title": "Old Matter SDK / mbedTLS version with known CVEs"
+    },
+    "D2": {
+      "by_label": {
+        "CONFIRMED": 26,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 388,
+        "UNVERIFIABLE": 43
+      },
+      "by_reason": {
+        "CONFIRMED:size_field_wrong": 16,
+        "CONFIRMED:size_mismatch": 4,
+        "CONFIRMED:size_missing": 6,
+        "NONE-FOUND:size_equal": 388,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V019-P03/s4",
+          "V019-P03/s5",
+          "V019-P04/s4",
+          "V019-P04/s5",
+          "V019-P05/s4"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Image size differs from ledger otaFileSize"
+    },
+    "D3": {
+      "by_label": {
+        "CONFIRMED": 28,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 386,
+        "UNVERIFIABLE": 43
+      },
+      "by_reason": {
+        "CONFIRMED:checksum_hex_not_base64": 13,
+        "CONFIRMED:checksum_mismatch": 7,
+        "CONFIRMED:checksum_missing": 6,
+        "CONFIRMED:checksum_type_missing": 2,
+        "NONE-FOUND:checksum_equal": 386,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V020-P10/s1",
+          "V020-P11/s1",
+          "V040-P02/s2",
+          "V043-P16/s1",
+          "V043-P31/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Image digest differs from ledger otaChecksum, or checksum missing"
+    },
+    "D4": {
+      "by_label": {
+        "CONFIRMED": 9,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 400,
+        "UNVERIFIABLE": 48
+      },
+      "by_reason": {
+        "CONFIRMED:not_ota_image_zip": 8,
+        "CONFIRMED:total_size_mismatch": 1,
+        "NONE-FOUND:header_valid": 400,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14,
+        "UNVERIFIABLE:served_other_content_html": 1,
+        "UNVERIFIABLE:served_other_content_unknown": 4
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V020-P01/s1",
+          "V020-P01/s2",
+          "V020-P01/s7",
+          "V020-P01/s8",
+          "V020-P01/s9"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Malformed OTA header"
+    },
+    "D5": {
+      "by_label": {
+        "CONFIRMED": 48,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 353,
+        "UNVERIFIABLE": 56
+      },
+      "by_reason": {
+        "CONFIRMED:pid_mismatch": 10,
+        "CONFIRMED:version_mismatch": 3,
+        "CONFIRMED:version_string_mismatch": 16,
+        "CONFIRMED:vid_is_test_vendor": 13,
+        "CONFIRMED:vid_mismatch": 6,
+        "NONE-FOUND:identity_equal": 353,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V004-P03/s2",
+          "V004-P03/s3",
+          "V006-P13/s1",
+          "V020-P04/s2",
+          "V020-P05/s2"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Header identity differs from ledger"
+    },
+    "D6": {
+      "by_label": {
+        "CONFIRMED": 3,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 398,
+        "UNVERIFIABLE": 56
+      },
+      "by_reason": {
+        "CONFIRMED:digest_mismatch": 3,
+        "NONE-FOUND:digest_equal": 398,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V043-P17/s1",
+          "V043-P17/s2",
+          "V051-P09/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Header payload digest differs from payload"
+    },
+    "D7": {
+      "by_label": {
+        "CONFIRMED": 0,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 401,
+        "UNVERIFIABLE": 56
+      },
+      "by_reason": {
+        "NONE-FOUND:header_range_absent": 390,
+        "NONE-FOUND:range_equal": 11,
+        "UNVERIFIABLE:no_valid_header": 13,
+        "UNVERIFIABLE:not_downloaded_http_error": 16,
+        "UNVERIFIABLE:not_downloaded_robots_disallowed": 13,
+        "UNVERIFIABLE:not_downloaded_too_large": 14
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V009-P01/s1",
+          "V009-P01/s2"
+        ]
+      },
+      "title": "Applicable version range differs from ledger"
+    },
+    "D8": {
+      "by_label": {
+        "CONFIRMED": 45,
+        "NEEDS-REVIEW": 2,
+        "NONE-FOUND": 410,
+        "UNVERIFIABLE": 0
+      },
+      "by_reason": {
+        "CONFIRMED:invalid_served_same_artifact": 45,
+        "NEEDS-REVIEW:invalid_served_artifact_not_compared": 2,
+        "NONE-FOUND:invalid_not_served": 1,
+        "NONE-FOUND:version_valid": 409
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "insecure-update",
+      "examples": {
+        "CONFIRMED": [
+          "V006-P01/s1",
+          "V006-P04/s1",
+          "V006-P06/s1",
+          "V006-P06/s2",
+          "V006-P07/s1"
+        ],
+        "NEEDS-REVIEW": [
+          "V020-P01/s6",
+          "V020-P02/s4"
+        ]
+      },
+      "risk_label": "NEEDS-REVIEW",
+      "title": "Version marked invalid but still served"
+    },
+    "D9": {
+      "by_label": {
+        "CONFIRMED": 140,
+        "NEEDS-REVIEW": 0,
+        "NONE-FOUND": 304,
+        "UNVERIFIABLE": 13
+      },
+      "by_reason": {
+        "CONFIRMED:served_product_not_certified": 52,
+        "CONFIRMED:served_version_not_certified": 88,
+        "NONE-FOUND:compliance_record_present": 288,
+        "NONE-FOUND:not_served": 16,
+        "UNVERIFIABLE:not_fetched_robots_disallowed": 13
+      },
+      "catalogue_label": "CONFIRMED",
+      "class": "spec-impl",
+      "examples": {
+        "CONFIRMED": [
+          "V004-P02/s1",
+          "V004-P03/s2",
+          "V004-P03/s3",
+          "V005-P01/s2",
+          "V006-P02/s1"
+        ],
+        "UNVERIFIABLE": [
+          "V004-P01/s2",
+          "V004-P03/s1",
+          "V007-P01/s1",
+          "V073-P01/s2",
+          "V073-P02/s2"
+        ]
+      },
+      "title": "Served version without compliance record, or revoked"
+    }
+  },
+  "concentration": {
+    "by_check": {
+      "D1": {
+        "confirmed": 4,
+        "top_vendor_share": 0.5,
+        "vendors": 3
+      },
+      "D10": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D11": {
+        "confirmed": 16,
+        "top_vendor_share": 0.6875,
+        "vendors": 5
+      },
+      "D12": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D13": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D2": {
+        "confirmed": 26,
+        "top_vendor_share": 0.3846,
+        "vendors": 9
+      },
+      "D3": {
+        "confirmed": 28,
+        "top_vendor_share": 0.3571,
+        "vendors": 12
+      },
+      "D4": {
+        "confirmed": 9,
+        "top_vendor_share": 0.8889,
+        "vendors": 2
+      },
+      "D5": {
+        "confirmed": 48,
+        "top_vendor_share": 0.2292,
+        "vendors": 16
+      },
+      "D6": {
+        "confirmed": 3,
+        "top_vendor_share": 0.6667,
+        "vendors": 2
+      },
+      "D7": {
+        "confirmed": 0,
+        "top_vendor_share": null,
+        "vendors": 0
+      },
+      "D8": {
+        "confirmed": 45,
+        "top_vendor_share": 0.5333,
+        "vendors": 5
+      },
+      "D9": {
+        "confirmed": 140,
+        "top_vendor_share": 0.3,
+        "vendors": 25
+      }
+    },
+    "definitions": {
+      "entries_any_confirmed": "OTA entries with at least one CONFIRMED label in any check",
+      "top_vendor_share": "share of the check's CONFIRMED entries that belong to its most frequent vendor",
+      "vendors": "distinct vendors whose entries carry that CONFIRMED label"
+    },
+    "entries_any_confirmed": 232,
+    "vendors_any_confirmed": 36,
+    "vendors_with_entries": 56
+  },
+  "entries": 457,
+  "entries_downloaded": 414,
+  "labels": [
+    "CONFIRMED",
+    "NEEDS-REVIEW",
+    "UNVERIFIABLE",
+    "NONE-FOUND"
+  ],
+  "payload_classes": {
+    "compressed_xz": 4,
+    "encrypted": 302,
+    "plaintext": 87
+  },
+  "payload_scan": {
+    "D11_credentials": {
+      "Matter-Development-DAC-FFF1-8000-Cert.der": 2,
+      "Matter-Development-DAC-FFF1-8000-Key.der": 2,
+      "Matter-Development-DAC-FFF1-8001-Cert.der": 3,
+      "Matter-Development-DAC-FFF1-8001-Key.der": 3,
+      "Matter-Development-DAC-FFF1-8006-Cert.der": 11,
+      "Matter-Development-DAC-FFF1-8006-Key.der": 11,
+      "Matter-Development-PAI-FFF1-noPID-Cert.der": 16
+    },
+    "D11_kinds": {
+      "certificate": 32,
+      "key": 16
+    },
+    "D12_distance_bytes": {
+      "entries": 8,
+      "max": 48,
+      "min": 10
+    },
+    "D13_versions": [],
+    "credential_catalogue_files": 368,
+    "entries_scanned": 87,
+    "images_by_label": {
+      "D11": {
+        "CONFIRMED": 15,
+        "NONE-FOUND": 67
+      },
+      "D12": {
+        "NEEDS-REVIEW": 8,
+        "NONE-FOUND": 74
+      },
+      "D13": {
+        "NONE-FOUND": 82
+      }
+    },
+    "images_scanned": 82,
+    "labels_on_scanned": {
+      "D11": {
+        "CONFIRMED": 16,
+        "NONE-FOUND": 71
+      },
+      "D12": {
+        "NEEDS-REVIEW": 8,
+        "NONE-FOUND": 79
+      },
+      "D13": {
+        "NONE-FOUND": 87
+      }
+    },
+    "max_distance_bytes": 64,
+    "scope": "OTA entries whose payload D10 classed as plaintext; other entries are UNVERIFIABLE for D11-D13"
+  },
+  "payload_share_range": {
+    "classes": {
+      "compressed_xz": {
+        "entries": 4,
+        "max": 1.0,
+        "min": 1.0
+      },
+      "encrypted": {
+        "entries": 302,
+        "margin_to_threshold": 0.0272,
+        "max": 1.0,
+        "min": 0.9272
+      },
+      "plaintext": {
+        "entries": 87,
+        "margin_to_threshold": 0.0719,
+        "max": 0.8281,
+        "min": 0.0
+      }
+    },
+    "encrypted_random_share_min": 0.9
+  },
+  "run": 2,
+  "tool_version": "0.1.0",
+  "unit": "OTA entry: a software-version record with a non-empty otaUrl"
+}

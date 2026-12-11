@@ -1,0 +1,47 @@
+{
+  "bytes_total": 555925398,
+  "cache_bytes": 1124144873,
+  "crawl": {
+    "by_status": {
+      "200": 11188,
+      "404": 875,
+      "501": 1
+    },
+    "bytes": 19391131,
+    "complete": true,
+    "errors": 876,
+    "finished_at": "2026-12-11T02:19:09Z",
+    "invocations": 1,
+    "requests": 12064
+  },
+  "errors_total": 947,
+  "fetch": {
+    "by_status": {
+      "200": 440,
+      "301": 1,
+      "302": 8,
+      "400": 2,
+      "401": 1,
+      "403": 32,
+      "404": 31,
+      "502": 5
+    },
+    "bytes": 536534267,
+    "complete": true,
+    "errors": 71,
+    "finished_at": "2026-12-11T02:36:40Z",
+    "invocations": 1,
+    "requests": 520
+  },
+  "finished_at": "2026-12-11T02:36:40Z",
+  "policy": {
+    "dcl_max_rps": 2,
+    "max_image_bytes": 20971520,
+    "user_agent": "DCLWatch/0.1 (research)",
+    "vendor_max_rps_per_host": 1
+  },
+  "requests_total": 12584,
+  "run": 2,
+  "started_at": "2026-12-11T00:38:13Z",
+  "tool_version": "0.1.0"
+}
