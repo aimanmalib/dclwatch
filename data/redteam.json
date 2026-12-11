@@ -30,11 +30,6 @@
       "where": "README.md",
       "literal": "20",
       "reason": "repeats the argument of the --live 20 example on the same line"
-    },
-    {
-      "where": "README.md",
-      "literal": "24",
-      "reason": "the planned interval between runs (design constant, not a measurement)"
     }
   ],
   "wording": [

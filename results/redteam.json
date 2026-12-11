@@ -8,7 +8,7 @@
     "numbers": {
       "status": "pass",
       "material": 0,
-      "review": 5,
+      "review": 4,
       "info": 0,
       "items": [
         {
@@ -34,12 +34,6 @@
           "where": "README.md",
           "what": "hand-typed number '20'",
           "context": "er data, add : it also reads the first 20 models of the public ledger and downloa"
-        },
-        {
-          "level": "review",
-          "where": "README.md",
-          "what": "hand-typed number '24'",
-          "context": "ve come from one full run. A second run 24 hours later and the comparison betwee"
         }
       ]
     },
